@@ -1,0 +1,292 @@
+{
+  "fetchedAt": "2026-11-13T01:27:47.934Z",
+  "queries": {
+    "topic:agent-skills": {
+      "status": 200,
+      "total": 42514,
+      "items": [
+        {
+          "full_name": "morluto/rea",
+          "stars": 455340,
+          "pushed": "2026-11-13",
+          "archived": false,
+          "fork": false,
+          "topics": [
+            "agent-skills",
+            "ai",
+            "android",
+            "claude-code",
+            "cli",
+            "cpp"
+          ],
+          "desc": "Reverse engineer anything with agents, from app behavior down to native binaries"
+        },
+        {
+          "full_name": "anthropics/skills",
+          "stars": 193705,
+          "pushed": "2026-11-06",
+          "archived": false,
+          "fork": false,
+          "topics": [
+            "agent-skills"
+          ],
+          "desc": "Public repository for Agent Skills"
+        },
+        {
+          "full_name": "DietrichGebert/ponytail",
+          "stars": 189800,
+          "pushed": "2026-10-29",
+          "archived": false,
+          "fork": false,
+          "topics": [
+            "agent-skills",
+            "ai-agents",
+            "claude",
+            "claude-code",
+            "claude-code-plugin",
+            "cursor-rules"
+          ],
+          "desc": "Makes your AI agent think like the laziest senior dev in the room. The best code"
+        },
+        {
+          "full_name": "addyosmani/agent-skills",
+          "stars": 116683,
+          "pushed": "2026-11-01",
+          "archived": false,
+          "fork": false,
+          "topics": [
+            "agent-skills",
+            "antigravity",
+            "claude-code",
+            "codex",
+            "cursor",
+            "skills"
+          ],
+          "desc": "Production-grade engineering skills for AI coding agents."
+        },
+        {
+          "full_name": "Leonxlnx/taste-skill",
+          "stars": 114317,
+          "pushed": "2026-11-08",
+          "archived": false,
+          "fork": false,
+          "topics": [
+            "agent-skills",
+            "ai-agents",
+            "anti-slop",
+            "claude-code",
+            "codex",
+            "cursor"
+          ],
+          "desc": "Agent skills that give coding agents taste: art direction, reference images and "
+        },
+        {
+          "full_name": "paperclipai/paperclip",
+          "stars": 113405,
+          "pushed": "2026-11-13",
+          "archived": false,
+          "fork": false,
+          "topics": [
+            "acpx",
+            "agent-orchestration",
+            "agent-skills",
+            "agentic-ai",
+            "ai-agents",
+            "ai-engineering"
+          ],
+          "desc": "The open-source app everyone uses to manage agents at work"
+        },
+        {
+          "full_name": "pbakaus/impeccable",
+          "stars": 109003,
+          "pushed": "2026-11-12",
+          "archived": false,
+          "fork": false,
+          "topics": [
+            "agent-skills",
+            "ai",
+            "anti-slop",
+            "design",
+            "slop"
+          ],
+          "desc": "The design vocabulary for your coding agent. Steer with polish and bolder, revie"
+        },
+        {
+          "full_name": "nexu-io/open-design",
+          "stars": 107379,
+          "pushed": "2026-11-13",
+          "archived": false,
+          "fork": false,
+          "topics": [
+            "agent-skills",
+            "ai-design",
+            "byok",
+            "claude-code-for-design",
+            "claude-design",
+            "codex-design"
+          ],
+          "desc": "The 1st Collaborative AI Design Agent Workspace. Local-first and open source. Cr"
+        }
+      ]
+    },
+    "topic:claude-skills": {
+      "status": 200,
+      "total": 15704,
+      "items": [
+        {
+          "full_name": "thedotmack/claude-mem",
+          "stars": 116579,
+          "pushed": "2026-11-13",
+          "archived": false,
+          "fork": false,
+          "topics": [
+            "ai",
+            "ai-agents",
+            "ai-memory",
+            "anthropic",
+            "artificial-intelligence",
+            "chromadb"
+          ],
+          "desc": "Persistent Context Across Sessions for Every Agent –  Captures everything your a"
+        },
+        {
+          "full_name": "paperclipai/paperclip",
+          "stars": 113405,
+          "pushed": "2026-11-13",
+          "archived": false,
+          "fork": false,
+          "topics": [
+            "acpx",
+            "agent-orchestration",
+            "agent-skills",
+            "agentic-ai",
+            "ai-agents",
+            "ai-engineering"
+          ],
+          "desc": "The open-source app everyone uses to manage agents at work"
+        },
+        {
+          "full_name": "tt-a1i/archify",
+          "stars": 95937,
+          "pushed": "2026-11-13",
+          "archived": false,
+          "fork": false,
+          "topics": [
+            "agent-skills",
+            "ai-agents",
+            "architecture-diagram",
+            "claude-code",
+            "claude-skills",
+            "codex"
+          ],
+          "desc": "Turn any idea, plan, or codebase into a beautiful interactive diagram. An agent "
+        },
+        {
+          "full_name": "Egonex-AI/Understand-Anything",
+          "stars": 92399,
+          "pushed": "2026-11-11",
+          "archived": false,
+          "fork": false,
+          "topics": [
+            "antigravity-skills",
+            "business-knowledge",
+            "claude-code",
+            "claude-skills",
+            "codebase-analysis",
+            "codex"
+          ],
+          "desc": "Graphs that teach > graphs that impress. Turn any code into an interactive knowl"
+        },
+        {
+          "full_name": "code-yeongyu/oh-my-openagent",
+          "stars": 70882,
+          "pushed": "2026-11-13",
+          "archived": false,
+          "fork": false,
+          "topics": [
+            "ai",
+            "ai-agents",
+            "anthropic",
+            "chatgpt",
+            "claude",
+            "claude-skills"
+          ],
+          "desc": "OmO: Just type \"mass ulw\" keyword with your prompt. Now you are the master of gr"
+        },
+        {
+          "full_name": "ayghri/i-have-adhd",
+          "stars": 61022,
+          "pushed": "2026-10-19",
+          "archived": false,
+          "fork": false,
+          "topics": [
+            "adhd",
+            "claude-",
+            "claude-code-plugin",
+            "claude-skills",
+            "developer-tools",
+            "productivity"
+          ],
+          "desc": "A skill to stop your coding agent from burying the answer. ADHD-friendly output."
+        },
+        {
+          "full_name": "coreyhaines31/marketingskills",
+          "stars": 59974,
+          "pushed": "2026-11-11",
+          "archived": false,
+          "fork": false,
+          "topics": [
+            "agent-skills",
+            "ai-agents",
+            "ai-seo",
+            "claude",
+            "claude-code",
+            "claude-code-plugin"
+          ],
+          "desc": "Marketing skills for Claude Code and AI agents. CRO, copywriting, SEO, analytics"
+        },
+        {
+          "full_name": "K-Dense-AI/scientific-agent-skills",
+          "stars": 56970,
+          "pushed": "2026-11-09",
+          "archived": false,
+          "fork": false,
+          "topics": [
+            "agent-skills",
+            "ai-scientist",
+            "bioinformatics",
+            "chemoinformatics",
+            "claude",
+            "claude-skills"
+          ],
+          "desc": "Turn any AI agent into an AI Scientist. The #1 Agent Skills library for science,"
+        }
+      ]
+    },
+    "topic:skills": {
+      "status": 403,
+      "message": "API rate limit exceeded for 218.26.154.103. (But here's the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.)"
+    },
+    "agent skill in:name,description stars:>30": {
+      "status": 403,
+      "message": "API rate limit exceeded for 218.26.154.103. (But here's the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.)"
+    },
+    "claude skill in:name,description stars:>30": {
+      "status": 403,
+      "message": "API rate limit exceeded for 218.26.154.103. (But here's the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.)"
+    },
+    "awesome claude skills in:name,description": {
+      "status": 403,
+      "message": "API rate limit exceeded for 218.26.154.103. (But here's the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.)"
+    },
+    "skill in:name stars:>100": {
+      "status": 403,
+      "message": "API rate limit exceeded for 218.26.154.103. (But here's the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.)"
+    }
+  },
+  "codeSearch": {
+    "status": 401,
+    "message": "Requires authentication",
+    "items": []
+  }
+}

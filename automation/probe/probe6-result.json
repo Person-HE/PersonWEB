@@ -1,0 +1,259 @@
+{
+  "fetchedAt": "2026-11-13T01:15:22.291Z",
+  "github": {
+    "topic:llm stars:>5000": {
+      "status": 200,
+      "total": 480,
+      "items": [
+        {
+          "full_name": "affaan-m/ECC",
+          "stars": 302029,
+          "language": "JavaScript",
+          "pushed_at": "2026-11-09T04:56:24Z",
+          "archived": false,
+          "fork": false,
+          "description": "The agent harness performance optimization system. Skills, instincts, memory, security, an",
+          "url": "https://github.com/affaan-m/ECC"
+        },
+        {
+          "full_name": "NousResearch/hermes-agent",
+          "stars": 262976,
+          "language": "Python",
+          "pushed_at": "2026-11-13T01:15:16Z",
+          "archived": false,
+          "fork": false,
+          "description": "The agent that grows with you",
+          "url": "https://github.com/NousResearch/hermes-agent"
+        },
+        {
+          "full_name": "firecrawl/firecrawl",
+          "stars": 201295,
+          "language": "TypeScript",
+          "pushed_at": "2026-11-12T23:05:35Z",
+          "archived": false,
+          "fork": false,
+          "description": "Supercharge your AI agents with data from the web and beyond. Building the library for sup",
+          "url": "https://github.com/firecrawl/firecrawl"
+        },
+        {
+          "full_name": "DietrichGebert/ponytail",
+          "stars": 189796,
+          "language": "JavaScript",
+          "pushed_at": "2026-10-29T11:59:31Z",
+          "archived": false,
+          "fork": false,
+          "description": "Makes your AI agent think like the laziest senior dev in the room. The best code is the co",
+          "url": "https://github.com/DietrichGebert/ponytail"
+        },
+        {
+          "full_name": "Significant-Gravitas/AutoGPT",
+          "stars": 188012,
+          "language": "Python",
+          "pushed_at": "2026-11-13T01:12:13Z",
+          "archived": false,
+          "fork": false,
+          "description": "AutoGPT is the vision of accessible AI for everyone, to use and to build on. Our mission i",
+          "url": "https://github.com/Significant-Gravitas/AutoGPT"
+        },
+        {
+          "full_name": "ollama/ollama",
+          "stars": 186818,
+          "language": "Go",
+          "pushed_at": "2026-11-13T00:02:20Z",
+          "archived": false,
+          "fork": false,
+          "description": "Get up and running with Kimi, GLM, MiniMax, DeepSeek, gpt-oss, Qwen, Gemma and other model",
+          "url": "https://github.com/ollama/ollama"
+        },
+        {
+          "full_name": "f/prompts.chat",
+          "stars": 177009,
+          "language": "MDX",
+          "pushed_at": "2026-11-12T08:47:33Z",
+          "archived": false,
+          "fork": false,
+          "description": "f.k.a. Awesome ChatGPT Prompts. Share, discover, and collect prompts from the community. F",
+          "url": "https://github.com/f/prompts.chat"
+        },
+        {
+          "full_name": "huggingface/transformers",
+          "stars": 168928,
+          "language": "Python",
+          "pushed_at": "2026-11-12T23:09:38Z",
+          "archived": false,
+          "fork": false,
+          "description": "🤗 Transformers: the model-definition framework for state-of-the-art machine learning mode",
+          "url": "https://github.com/huggingface/transformers"
+        },
+        {
+          "full_name": "langgenius/dify",
+          "stars": 161060,
+          "language": "Python",
+          "pushed_at": "2026-11-13T00:46:21Z",
+          "archived": false,
+          "fork": false,
+          "description": "Build Agentic workflows, RAG pipelines, with rich AI model and tool support on one collabo",
+          "url": "https://github.com/langgenius/dify"
+        },
+        {
+          "full_name": "open-webui/open-webui",
+          "stars": 158507,
+          "language": "Svelte",
+          "pushed_at": "2026-11-12T14:24:23Z",
+          "archived": false,
+          "fork": false,
+          "description": "User-friendly AI Interface (Supports Ollama, OpenAI API, ...)",
+          "url": "https://github.com/open-webui/open-webui"
+        }
+      ]
+    },
+    "topic:ai-agent stars:>2000": {
+      "status": 200,
+      "total": 210,
+      "items": [
+        {
+          "full_name": "NousResearch/hermes-agent",
+          "stars": 262976,
+          "language": "Python",
+          "pushed_at": "2026-11-13T01:15:16Z",
+          "archived": false,
+          "fork": false,
+          "description": "The agent that grows with you",
+          "url": "https://github.com/NousResearch/hermes-agent"
+        },
+        {
+          "full_name": "Panniantong/Agent-Reach",
+          "stars": 111360,
+          "language": "Python",
+          "pushed_at": "2026-11-08T02:17:48Z",
+          "archived": false,
+          "fork": false,
+          "description": "Give your AI agent eyes to see the entire internet. Read & search Twitter, Reddit, YouTube",
+          "url": "https://github.com/Panniantong/Agent-Reach"
+        },
+        {
+          "full_name": "career-ops-hq/career-ops",
+          "stars": 82222,
+          "language": "JavaScript",
+          "pushed_at": "2026-11-12T22:28:16Z",
+          "archived": false,
+          "fork": false,
+          "description": "Open-source AI job search agent and job finder: scan job boards, score each job 1-5 agains",
+          "url": "https://github.com/career-ops-hq/career-ops"
+        },
+        {
+          "full_name": "shareAI-lab/learn-claude-code",
+          "stars": 80338,
+          "language": "Python",
+          "pushed_at": "2026-10-27T04:47:00Z",
+          "archived": false,
+          "fork": false,
+          "description": "Bash is all you need -  A nano claude code–like 「agent harness」, built from 0 to 1",
+          "url": "https://github.com/shareAI-lab/learn-claude-code"
+        },
+        {
+          "full_name": "hugohe3/ppt-master",
+          "stars": 76297,
+          "language": "Python",
+          "pushed_at": "2026-11-12T06:12:56Z",
+          "archived": false,
+          "fork": false,
+          "description": "AI turns documents or topics into real, native PowerPoint decks—with native shapes, transi",
+          "url": "https://github.com/hugohe3/ppt-master"
+        },
+        {
+          "full_name": "thedaviddias/Front-End-Checklist",
+          "stars": 74711,
+          "language": "MDX",
+          "pushed_at": "2026-10-31T05:44:22Z",
+          "archived": false,
+          "fork": false,
+          "description": "🗂 The essential checklist for modern web development, for humans and AI agents",
+          "url": "https://github.com/thedaviddias/Front-End-Checklist"
+        },
+        {
+          "full_name": "ZhuLinsen/daily_stock_analysis",
+          "stars": 71086,
+          "language": "Python",
+          "pushed_at": "2026-11-12T15:19:55Z",
+          "archived": false,
+          "fork": false,
+          "description": "LLM 驱动的多市场股票智能分析系统：多源行情、实时新闻、决策看板与自动推送，支持零成本定时运行。  LLM-powered multi-market stock analysis",
+          "url": "https://github.com/ZhuLinsen/daily_stock_analysis"
+        },
+        {
+          "full_name": "bojieli/ai-agent-book",
+          "stars": 57869,
+          "language": "Python",
+          "pushed_at": "2026-10-08T15:06:27Z",
+          "archived": false,
+          "fork": false,
+          "description": "《深入理解 AI Agent：设计原理与工程实践》（李博杰 著）开源主仓库：全书正文、编译版 PDF 与按章配套代码",
+          "url": "https://github.com/bojieli/ai-agent-book"
+        },
+        {
+          "full_name": "HKUDS/nanobot",
+          "stars": 50045,
+          "language": "Python",
+          "pushed_at": "2026-11-12T15:27:24Z",
+          "archived": false,
+          "fork": false,
+          "description": "Your lightweight open-source personal agent.",
+          "url": "https://github.com/HKUDS/nanobot"
+        },
+        {
+          "full_name": "zhayujie/CowAgent",
+          "stars": 47900,
+          "language": "Python",
+          "pushed_at": "2026-11-12T09:51:05Z",
+          "archived": false,
+          "fork": false,
+          "description": "Open-source personal AI assistant & Agent Harness. Plans tasks, runs tools and skills, sel",
+          "url": "https://github.com/zhayujie/CowAgent"
+        }
+      ]
+    },
+    "topic:mcp-server stars:>1000": {
+      "status": 403,
+      "message": "API rate limit exceeded for 218.26.154.103. (But here's the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.)"
+    }
+  },
+  "platformState": {
+    "bili": {
+      "status": 200,
+      "bytes": 338508,
+      "hasBiliState": true,
+      "hasDouyinState": false,
+      "hasXhsState": false,
+      "titleHits": 679,
+      "loginWall": true
+    },
+    "douyin": {
+      "status": 200,
+      "bytes": 72914,
+      "hasBiliState": false,
+      "hasDouyinState": false,
+      "hasXhsState": false,
+      "titleHits": 1,
+      "loginWall": false
+    },
+    "xhs": {
+      "status": 200,
+      "bytes": 60795,
+      "hasBiliState": true,
+      "hasDouyinState": false,
+      "hasXhsState": true,
+      "titleHits": 76,
+      "loginWall": true
+    },
+    "sogou": {
+      "status": 200,
+      "bytes": 30892,
+      "hasBiliState": false,
+      "hasDouyinState": false,
+      "hasXhsState": false,
+      "titleHits": 123,
+      "loginWall": true
+    }
+  }
+}

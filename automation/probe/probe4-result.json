@@ -1,0 +1,188 @@
+{
+  "fetchedAt": "2026-11-13T01:01:16.326Z",
+  "sources": {
+    "OpenAI": {
+      "tier": "official",
+      "url": "https://openai.com/news/rss.xml",
+      "ok": true,
+      "total": 1385,
+      "in48h": 6,
+      "latest": "Thu, 12 Nov 2026 20:00:00 GMT (5h前)",
+      "top": [
+        {
+          "title": "How Amplitude ships product improvements in 1–2 days with OpenAI",
+          "when": "5h前"
+        },
+        {
+          "title": "Gondola doubles revenue as its team builds more with Codex",
+          "when": "13h前"
+        },
+        {
+          "title": "Holiday Extras is rethinking what it can build with Codex",
+          "when": "16h前"
+        }
+      ]
+    },
+    "Anthropic": {
+      "tier": "official",
+      "url": "https://www.anthropic.com/feed.xml",
+      "ok": false,
+      "error": "HTTP 404"
+    },
+    "Google AI Blog": {
+      "tier": "official",
+      "url": "https://blog.google/technology/ai/rss/",
+      "ok": true,
+      "total": 20,
+      "in48h": 4,
+      "latest": "Thu, 12 Nov 2026 18:00:00 +0000 (7h前)",
+      "top": [
+        {
+          "title": "Google Search gets a major upgrade with Gemini 4 Hydrogen",
+          "when": "7h前"
+        },
+        {
+          "title": "Gemini Decisions API: Fast, calibrated multimodal decisions",
+          "when": "1d前"
+        },
+        {
+          "title": "Try Tabletop: Customizable, collaborative spaces for groups to plan, play and do more together.",
+          "when": "1d前"
+        }
+      ]
+    },
+    "DeepMind": {
+      "tier": "official",
+      "url": "https://deepmind.google/blog/feed/basic/",
+      "ok": true,
+      "total": 100,
+      "in48h": 2,
+      "latest": "Thu, 12 Nov 2026 18:00:50 +0000 (7h前)",
+      "top": [
+        {
+          "title": "Introducing Gemini 4 Hydrogen",
+          "when": "7h前"
+        },
+        {
+          "title": "AlphaGenome 2: Deciphering how cells read DNA to better understand disease",
+          "when": "1d前"
+        },
+        {
+          "title": "Gemini 4 Carbon is now available",
+          "when": "2d前"
+        }
+      ]
+    },
+    "Microsoft AI": {
+      "tier": "official",
+      "url": "https://blogs.microsoft.com/ai/feed/",
+      "ok": false,
+      "error": "HTTP 410"
+    },
+    "Meta AI": {
+      "tier": "official",
+      "url": "https://ai.meta.com/blog/rss/",
+      "ok": false,
+      "error": "This operation was aborted"
+    },
+    "Mistral AI": {
+      "tier": "official",
+      "url": "https://mistral.ai/rss.xml",
+      "ok": false,
+      "error": "This operation was aborted"
+    },
+    "VentureBeat AI": {
+      "tier": "media",
+      "url": "https://venturebeat.com/category/ai/feed/",
+      "ok": false,
+      "error": "HTTP 429"
+    },
+    "TechCrunch AI": {
+      "tier": "media",
+      "url": "https://techcrunch.com/category/artificial-intelligence/feed/",
+      "ok": true,
+      "total": 20,
+      "in48h": 20,
+      "latest": "Thu, 12 Nov 2026 22:42:51 +0000 (2h前)",
+      "top": [
+        {
+          "title": "Democrats launch Nvidia investigation, write scathing letter on Huang&#8217;s &#8216;scheme&#8217; with Trump",
+          "when": "2h前"
+        },
+        {
+          "title": "Muse can now place calls to US businesses — if you pay",
+          "when": "3h前"
+        },
+        {
+          "title": "The unfolding Jensen Huang scandal: a timeline",
+          "when": "3h前"
+        }
+      ]
+    },
+    "The Verge AI": {
+      "tier": "media",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/rss/index.xml",
+      "ok": false,
+      "error": "HTTP 404"
+    },
+    "Latent Space": {
+      "tier": "newsletter",
+      "url": "https://www.latent.space/feed",
+      "ok": true,
+      "total": 20,
+      "in48h": 4,
+      "latest": "Thu, 12 Nov 2026 05:26:54 GMT (20h前)",
+      "top": [
+        {
+          "title": "[AINews] D-Day (Decision Models Day)",
+          "when": "20h前"
+        },
+        {
+          "title": "The Jev Revolution: What Engineers Are Already Building with System One Models",
+          "when": "20h前"
+        },
+        {
+          "title": "[AINews] Mercor $750m Series D at $20B valuation, $3B run rate",
+          "when": "2d前"
+        }
+      ]
+    },
+    "The Batch": {
+      "tier": "newsletter",
+      "url": "https://www.deeplearning.ai/the-batch/feed/",
+      "ok": false,
+      "error": "HTTP 404"
+    },
+    "Simon Willison": {
+      "tier": "blogger",
+      "url": "https://simonwillison.net/atom/everything/",
+      "ok": true,
+      "total": 30,
+      "in48h": 6,
+      "latest": "2026-11-12T22:55:19+00:00 (2h前)",
+      "top": [
+        {
+          "title": "llm-gemini 0.37",
+          "when": "2h前"
+        },
+        {
+          "title": "Gemini Decisions API",
+          "when": "1d前"
+        },
+        {
+          "title": "aws-emulator",
+          "when": "1d前"
+        }
+      ]
+    },
+    "arXiv cs.AI": {
+      "tier": "research",
+      "url": "http://export.arxiv.org/rss/cs.AI",
+      "ok": true,
+      "total": 0,
+      "in48h": 0,
+      "latest": "无日期",
+      "top": []
+    }
+  }
+}

@@ -1,0 +1,1035 @@
+{
+  "fetchedAt": "2026-11-13T00:51:58.139Z",
+  "ph": {
+    "total": 50,
+    "aiMatched": 22,
+    "sample": [
+      {
+        "title": "Spacefast by Automattic",
+        "url": "https://www.producthunt.com/products/spacefast-by-automattic",
+        "summary": "<p> Give your AI agents a place to build, run, and ship </p> <p> <a href=\"https://www.producthunt.com/products/spacefast-by-automattic?utm_campaign=producthunt-atom-posts-feed&amp;utm_medium=rss-feed&amp;utm_source=producthunt-atom-posts-feed\">Discussion</a> | <a href=\"https://www.producthunt.com/r/p/1310674?app_id=339\">Link</a> </p>",
+        "when": "3d前",
+        "ai": true
+      },
+      {
+        "title": "Sendr V4: Lovable for GTM",
+        "url": "https://www.producthunt.com/products/sendr",
+        "summary": "<p> Your AI GTM engineer to build signal based go-to-market </p> <p> <a href=\"https://www.producthunt.com/products/sendr?utm_campaign=producthunt-atom-posts-feed&amp;utm_medium=rss-feed&amp;utm_source=producthunt-atom-posts-feed\">Discussion</a> | <a href=\"https://www.producthunt.com/r/p/1267000?app_id=339\">Link</a> </p>",
+        "when": "42d前",
+        "ai": true
+      },
+      {
+        "title": "Insight7 Voice AI Agents",
+        "url": "https://www.producthunt.com/products/insight7",
+        "summary": "<p> AI voice agents that call your customers for you </p> <p> <a href=\"https://www.producthunt.com/products/insight7?utm_campaign=producthunt-atom-posts-feed&amp;utm_medium=rss-feed&amp;utm_source=producthunt-atom-posts-feed\">Discussion</a> | <a href=\"https://www.producthunt.com/r/p/1312833?app_id=339\">Link</a> </p>",
+        "when": "1d前",
+        "ai": true
+      },
+      {
+        "title": "Crossfade",
+        "url": "https://www.producthunt.com/products/crossfade",
+        "summary": "<p> Let your coding agent design in your open Figma file </p> <p> <a href=\"https://www.producthunt.com/products/crossfade?utm_campaign=producthunt-atom-posts-feed&amp;utm_medium=rss-feed&amp;utm_source=producthunt-atom-posts-feed\">Discussion</a> | <a href=\"https://www.producthunt.com/r/p/1313559?app_id=339\">Link</a> </p>",
+        "when": "22h前",
+        "ai": true
+      },
+      {
+        "title": "Adobe AI Assistant",
+        "url": "https://www.producthunt.com/products/adobe-ai-assistant",
+        "summary": "<p> Create and edit faster with AI across Adobe apps </p> <p> <a href=\"https://www.producthunt.com/products/adobe-ai-assistant?utm_campaign=producthunt-atom-posts-feed&amp;utm_medium=rss-feed&amp;utm_source=producthunt-atom-posts-feed\">Discussion</a> | <a href=\"https://www.producthunt.com/r/p/1311866?app_id=339\">Link</a> </p>",
+        "when": "2d前",
+        "ai": true
+      },
+      {
+        "title": "Plurai Simulation",
+        "url": "https://www.producthunt.com/products/plurai",
+        "summary": "<p> A simulated world that makes your agent improve on every run </p> <p> <a href=\"https://www.producthunt.com/products/plurai?utm_campaign=producthunt-atom-posts-feed&amp;utm_medium=rss-feed&amp;utm_source=producthunt-atom-posts-feed\">Discussion</a> | <a href=\"https://www.producthunt.com/r/p/1305854?app_id=339\">Link</a> </p>",
+        "when": "7d前",
+        "ai": true
+      },
+      {
+        "title": "three.dev",
+        "url": "https://www.producthunt.com/products/three-dev",
+        "summary": "<p> Find out how your AI agent fails. Before your users do. </p> <p> <a href=\"https://www.producthunt.com/products/three-dev?utm_campaign=producthunt-atom-posts-feed&amp;utm_medium=rss-feed&amp;utm_source=producthunt-atom-posts-feed\">Discussion</a> | <a href=\"https://www.producthunt.com/r/p/1311740?app_id=339\">Link</a> </p>",
+        "when": "2d前",
+        "ai": true
+      },
+      {
+        "title": "Toki Matter",
+        "url": "https://www.producthunt.com/products/toki-ai",
+        "summary": "<p> The Al agent that advances your matters </p> <p> <a href=\"https://www.producthunt.com/products/toki-ai?utm_campaign=producthunt-atom-posts-feed&amp;utm_medium=rss-feed&amp;utm_source=producthunt-atom-posts-feed\">Discussion</a> | <a href=\"https://www.producthunt.com/r/p/1303858?app_id=339\">Link</a> </p>",
+        "when": "9d前",
+        "ai": true
+      }
+    ]
+  },
+  "skills": {
+    "E·skills claude in:name": {
+      "query": "skills claude in:name",
+      "totalCount": 14264,
+      "top": [
+        {
+          "name": "ComposioHQ/awesome-claude-skills",
+          "stars": 79354,
+          "desc": "A curated list of awesome Claude Skills, resources, and tools for customizing Claude AI wo",
+          "topics": [
+            "agent-skills",
+            "ai-agents",
+            "antigravity",
+            "automation",
+            "claude",
+            "claude-code",
+            "codex",
+            "composio",
+            "cursor",
+            "developer-tools",
+            "gemini-cli",
+            "mcp",
+            "openai-codex",
+            "rube",
+            "saas",
+            "skill",
+            "workflow-automation"
+          ]
+        },
+        {
+          "name": "alirezarezvani/claude-skills",
+          "stars": 29715,
+          "desc": "410 Claude Code skills & agent skills & plugins (120+ Agents, custom commands, 410+ skills",
+          "topics": [
+            "agent-plugins",
+            "agent-skills",
+            "agentic-ai",
+            "ai-coding-agent",
+            "anthropic-claude",
+            "claude-ai",
+            "claude-code",
+            "claude-code-plugins",
+            "claude-code-skills",
+            "claude-skills",
+            "codex-skills",
+            "coding-agent-plugins",
+            "cursor-skills",
+            "developer-tools",
+            "gemini-cli-skills",
+            "openai-codex",
+            "openclaw",
+            "openclaw-plugins",
+            "openclaw-skills",
+            "prompt-engineering"
+          ]
+        },
+        {
+          "name": "travisvn/awesome-claude-skills",
+          "stars": 15797,
+          "desc": "A curated list of awesome Claude Skills, resources, and tools for customizing Claude AI wo",
+          "topics": [
+            "agentic-coding",
+            "anthropic",
+            "awesome",
+            "awesome-list",
+            "awesome-lists",
+            "claude",
+            "claude-ai",
+            "claude-code",
+            "claude-desktop",
+            "claude-skills",
+            "claudeskills"
+          ]
+        },
+        {
+          "name": "Jeffallan/claude-skills",
+          "stars": 12342,
+          "desc": "67 Specialized Skills for Full-Stack Developers. Transform Claude Code into your expert pa",
+          "topics": [
+            "ai-agents",
+            "claude",
+            "claude-code",
+            "claude-marketplace",
+            "claude-skills"
+          ]
+        },
+        {
+          "name": "BehiSecc/awesome-claude-skills",
+          "stars": 10411,
+          "desc": "A curated list of Claude Skills.",
+          "topics": []
+        },
+        {
+          "name": "zLanqing/codex-claude-academic-skills",
+          "stars": 5923,
+          "desc": "本仓库包含三个面向学术科研人员的Skills，覆盖从文献阅读、论文写作到科学计算的完整研究工作流。office-academic-skill 负责论文阅读报告与学术 PPT/Wor",
+          "topics": []
+        },
+        {
+          "name": "tradermonty/claude-trading-skills",
+          "stars": 3812,
+          "desc": "Claude Code skills for equity investors and traders — market analysis, technical charting,",
+          "topics": []
+        },
+        {
+          "name": "aiwithremy/claude-skills-llm-council",
+          "stars": 3020,
+          "desc": "LLM Council — a Claude Code skill that runs your decisions through 5 AI advisors with peer",
+          "topics": []
+        },
+        {
+          "name": "mrgoonie/claudekit-skills",
+          "stars": 2242,
+          "desc": "All powerful skills of ClaudeKit.cc!",
+          "topics": []
+        },
+        {
+          "name": "zhuyansen/awesome-claude-video-skills",
+          "stars": 1972,
+          "desc": "Open-source skills and toolkits that let Claude Code, Codex and other coding agents make v",
+          "topics": [
+            "agent-skills",
+            "awesome-list",
+            "claude-code",
+            "claude-skills",
+            "codex",
+            "hyperframes",
+            "motion-graphics",
+            "opus-5-5",
+            "remotion",
+            "video"
+          ]
+        }
+      ]
+    },
+    "A·topic:agent-skills": {
+      "query": "topic:agent-skills",
+      "totalCount": 42507,
+      "top": [
+        {
+          "name": "morluto/rea",
+          "stars": 455291,
+          "desc": "Reverse engineer anything with agents, from app behavior down to native binaries.",
+          "topics": [
+            "agent-skills",
+            "ai",
+            "android",
+            "claude-code",
+            "cli",
+            "cpp",
+            "dsh-plugin",
+            "html",
+            "java",
+            "javascript",
+            "linux",
+            "mcp",
+            "nodejs",
+            "python",
+            "rea",
+            "react",
+            "rust",
+            "security",
+            "touhou",
+            "typescript"
+          ]
+        },
+        {
+          "name": "anthropics/skills",
+          "stars": 193701,
+          "desc": "Public repository for Agent Skills",
+          "topics": [
+            "agent-skills"
+          ]
+        },
+        {
+          "name": "DietrichGebert/ponytail",
+          "stars": 189789,
+          "desc": "Makes your AI agent think like the laziest senior dev in the room. The best code is the co",
+          "topics": [
+            "agent-skills",
+            "ai-agents",
+            "claude",
+            "claude-code",
+            "claude-code-plugin",
+            "cursor-rules",
+            "developer-tools",
+            "llm",
+            "prompt-engineering",
+            "yagni"
+          ]
+        },
+        {
+          "name": "addyosmani/agent-skills",
+          "stars": 116670,
+          "desc": "Production-grade engineering skills for AI coding agents.",
+          "topics": [
+            "agent-skills",
+            "antigravity",
+            "claude-code",
+            "codex",
+            "cursor",
+            "skills"
+          ]
+        },
+        {
+          "name": "Leonxlnx/taste-skill",
+          "stars": 114304,
+          "desc": "Agent skills that give coding agents taste: art direction, reference images and a browser ",
+          "topics": [
+            "agent-skills",
+            "ai-agents",
+            "anti-slop",
+            "claude-code",
+            "codex",
+            "cursor",
+            "design-system",
+            "frontend",
+            "landing-page",
+            "ui-design",
+            "web-design"
+          ]
+        },
+        {
+          "name": "paperclipai/paperclip",
+          "stars": 113402,
+          "desc": "The open-source app everyone uses to manage agents at work",
+          "topics": [
+            "acpx",
+            "agent-orchestration",
+            "agent-skills",
+            "agentic-ai",
+            "ai-agents",
+            "ai-engineering",
+            "ai-governance",
+            "ai-tools",
+            "autonomous-agents",
+            "claude",
+            "claude-code",
+            "claude-skills",
+            "codex",
+            "hermes",
+            "llm",
+            "mcp",
+            "multi-agent",
+            "openclaw",
+            "project-management",
+            "workflow-automation"
+          ]
+        },
+        {
+          "name": "pbakaus/impeccable",
+          "stars": 108994,
+          "desc": "The design vocabulary for your coding agent. Steer with polish and bolder, review with cri",
+          "topics": [
+            "agent-skills",
+            "ai",
+            "anti-slop",
+            "design",
+            "slop"
+          ]
+        },
+        {
+          "name": "nexu-io/open-design",
+          "stars": 107375,
+          "desc": "The 1st Collaborative AI Design Agent Workspace. Local-first and open source. Create motio",
+          "topics": [
+            "agent-skills",
+            "ai-design",
+            "byok",
+            "claude-code-for-design",
+            "claude-design",
+            "codex-design",
+            "cursor-design",
+            "deepseek",
+            "deepseek-harness",
+            "design-systems",
+            "desktop-app",
+            "desktop-apps",
+            "dsh",
+            "dsh-plugin",
+            "figma-alternative",
+            "hermes-agent",
+            "local-first",
+            "prototyping",
+            "ui-generator",
+            "vibe-coding"
+          ]
+        },
+        {
+          "name": "tt-a1i/archify",
+          "stars": 95927,
+          "desc": "Turn any idea, plan, or codebase into a beautiful interactive diagram. An agent skill for ",
+          "topics": [
+            "agent-skills",
+            "ai-agents",
+            "architecture-diagram",
+            "claude-code",
+            "claude-skills",
+            "codex",
+            "coding-agents",
+            "deepseek-harness",
+            "developer-tools",
+            "diagrams",
+            "diagrams-as-code",
+            "dsh-plugin",
+            "flowchart",
+            "llm",
+            "mermaid",
+            "opencode",
+            "sequence-diagram",
+            "software-architecture",
+            "system-design",
+            "visualization"
+          ]
+        },
+        {
+          "name": "career-ops-hq/career-ops",
+          "stars": 82221,
+          "desc": "Open-source AI job search agent and job finder: scan job boards, score each job 1-5 agains",
+          "topics": [
+            "agent-skills",
+            "ai-agent",
+            "ai-job-search",
+            "ats",
+            "career",
+            "career-ops",
+            "claude-code",
+            "claude-code-plugin",
+            "claude-plugin",
+            "cover-letter",
+            "cv",
+            "good-first-issue",
+            "interview-preparation",
+            "interview-questions",
+            "job-application",
+            "job-hunting",
+            "job-search",
+            "latex",
+            "open-source",
+            "resume"
+          ]
+        }
+      ]
+    },
+    "C·agent-skill in:name": {
+      "query": "agent-skill in:name,description",
+      "totalCount": 152011,
+      "top": [
+        {
+          "name": "mattpocock/skills",
+          "stars": 323013,
+          "desc": "Skills for Real Engineers. Straight from my .agents directory.",
+          "topics": []
+        },
+        {
+          "name": "obra/superpowers",
+          "stars": 316775,
+          "desc": "An agentic skills framework & software development methodology that works.",
+          "topics": [
+            "ai",
+            "brainstorming",
+            "coding",
+            "obra",
+            "sdlc",
+            "skills",
+            "subagent-driven-development",
+            "superpowers"
+          ]
+        },
+        {
+          "name": "affaan-m/ECC",
+          "stars": 302023,
+          "desc": "The agent harness performance optimization system. Skills, instincts, memory, security, an",
+          "topics": [
+            "ai-agents",
+            "anthropic",
+            "claude",
+            "claude-code",
+            "developer-tools",
+            "llm",
+            "mcp",
+            "productivity"
+          ]
+        },
+        {
+          "name": "anthropics/skills",
+          "stars": 193701,
+          "desc": "Public repository for Agent Skills",
+          "topics": [
+            "agent-skills"
+          ]
+        },
+        {
+          "name": "Shubhamsaboo/awesome-llm-apps",
+          "stars": 144516,
+          "desc": "100+ AI Agents, Agent Skills and RAG Apps - Free and Open Source.",
+          "topics": [
+            "agents",
+            "llms",
+            "python",
+            "rag"
+          ]
+        },
+        {
+          "name": "JuliusBrussee/caveman",
+          "stars": 119433,
+          "desc": "🪨 why use many token when few token do trick. Viral skill + proxy for coding agents that ",
+          "topics": [
+            "ai",
+            "anthropic",
+            "caveman",
+            "claude",
+            "claude-code",
+            "llm",
+            "meme",
+            "prompt-engineering",
+            "skill",
+            "tokens"
+          ]
+        },
+        {
+          "name": "addyosmani/agent-skills",
+          "stars": 116670,
+          "desc": "Production-grade engineering skills for AI coding agents.",
+          "topics": [
+            "agent-skills",
+            "antigravity",
+            "claude-code",
+            "codex",
+            "cursor",
+            "skills"
+          ]
+        },
+        {
+          "name": "Leonxlnx/taste-skill",
+          "stars": 114304,
+          "desc": "Agent skills that give coding agents taste: art direction, reference images and a browser ",
+          "topics": [
+            "agent-skills",
+            "ai-agents",
+            "anti-slop",
+            "claude-code",
+            "codex",
+            "cursor",
+            "design-system",
+            "frontend",
+            "landing-page",
+            "ui-design",
+            "web-design"
+          ]
+        },
+        {
+          "name": "tt-a1i/archify",
+          "stars": 95927,
+          "desc": "Turn any idea, plan, or codebase into a beautiful interactive diagram. An agent skill for ",
+          "topics": [
+            "agent-skills",
+            "ai-agents",
+            "architecture-diagram",
+            "claude-code",
+            "claude-skills",
+            "codex",
+            "coding-agents",
+            "deepseek-harness",
+            "developer-tools",
+            "diagrams",
+            "diagrams-as-code",
+            "dsh-plugin",
+            "flowchart",
+            "llm",
+            "mermaid",
+            "opencode",
+            "sequence-diagram",
+            "software-architecture",
+            "system-design",
+            "visualization"
+          ]
+        },
+        {
+          "name": "OpenMontageInc/OpenMontage",
+          "stars": 80021,
+          "desc": "World's first open-source, agentic video production system. 12 production pipelines, 100+ ",
+          "topics": [
+            "agent",
+            "agentic-ai",
+            "ai",
+            "claude",
+            "copilot",
+            "cursor",
+            "elevenlabs",
+            "ffmpeg",
+            "flux",
+            "image-generation",
+            "open-source",
+            "openai",
+            "python",
+            "remotion",
+            "stable-diffusion",
+            "text-to-speech",
+            "text-to-video",
+            "video-generation",
+            "video-production"
+          ]
+        }
+      ]
+    },
+    "B·topic:claude-skills": {
+      "query": "topic:claude-skills",
+      "totalCount": 15700,
+      "top": [
+        {
+          "name": "thedotmack/claude-mem",
+          "stars": 116576,
+          "desc": "Persistent Context Across Sessions for Every Agent –  Captures everything your agent does ",
+          "topics": [
+            "ai",
+            "ai-agents",
+            "ai-memory",
+            "anthropic",
+            "artificial-intelligence",
+            "chromadb",
+            "claude",
+            "claude-agent-sdk",
+            "claude-agents",
+            "claude-code",
+            "claude-code-plugin",
+            "claude-skills",
+            "embeddings",
+            "long-term-memory",
+            "mem0",
+            "memory-engine",
+            "openmemory",
+            "rag",
+            "sqlite",
+            "supermemory"
+          ]
+        },
+        {
+          "name": "paperclipai/paperclip",
+          "stars": 113402,
+          "desc": "The open-source app everyone uses to manage agents at work",
+          "topics": [
+            "acpx",
+            "agent-orchestration",
+            "agent-skills",
+            "agentic-ai",
+            "ai-agents",
+            "ai-engineering",
+            "ai-governance",
+            "ai-tools",
+            "autonomous-agents",
+            "claude",
+            "claude-code",
+            "claude-skills",
+            "codex",
+            "hermes",
+            "llm",
+            "mcp",
+            "multi-agent",
+            "openclaw",
+            "project-management",
+            "workflow-automation"
+          ]
+        },
+        {
+          "name": "tt-a1i/archify",
+          "stars": 95927,
+          "desc": "Turn any idea, plan, or codebase into a beautiful interactive diagram. An agent skill for ",
+          "topics": [
+            "agent-skills",
+            "ai-agents",
+            "architecture-diagram",
+            "claude-code",
+            "claude-skills",
+            "codex",
+            "coding-agents",
+            "deepseek-harness",
+            "developer-tools",
+            "diagrams",
+            "diagrams-as-code",
+            "dsh-plugin",
+            "flowchart",
+            "llm",
+            "mermaid",
+            "opencode",
+            "sequence-diagram",
+            "software-architecture",
+            "system-design",
+            "visualization"
+          ]
+        },
+        {
+          "name": "Egonex-AI/Understand-Anything",
+          "stars": 92399,
+          "desc": "Graphs that teach > graphs that impress. Turn any code into an interactive knowledge graph",
+          "topics": [
+            "antigravity-skills",
+            "business-knowledge",
+            "claude-code",
+            "claude-skills",
+            "codebase-analysis",
+            "codex",
+            "codex-skills",
+            "developer-tools-ai-agent",
+            "gemini-cli-skills",
+            "karpathy-llm-wiki",
+            "knowledge-base",
+            "knowledge-graph",
+            "memory",
+            "opencode-skills",
+            "pi-agent",
+            "understandcode",
+            "vibe-coding"
+          ]
+        },
+        {
+          "name": "code-yeongyu/oh-my-openagent",
+          "stars": 70881,
+          "desc": "OmO: Just type \"mass ulw\" keyword with your prompt. Now you are the master of graph engine",
+          "topics": [
+            "ai",
+            "ai-agents",
+            "anthropic",
+            "chatgpt",
+            "claude",
+            "claude-skills",
+            "codex",
+            "cursor",
+            "gemini",
+            "ide",
+            "openai",
+            "opencode",
+            "orchestration",
+            "tui",
+            "typescript"
+          ]
+        },
+        {
+          "name": "ayghri/i-have-adhd",
+          "stars": 61019,
+          "desc": "A skill to stop your coding agent from burying the answer. ADHD-friendly output.",
+          "topics": [
+            "adhd",
+            "claude-",
+            "claude-code-plugin",
+            "claude-skills",
+            "developer-tools",
+            "productivity"
+          ]
+        },
+        {
+          "name": "coreyhaines31/marketingskills",
+          "stars": 59971,
+          "desc": "Marketing skills for Claude Code and AI agents. CRO, copywriting, SEO, analytics, and grow",
+          "topics": [
+            "agent-skills",
+            "ai-agents",
+            "ai-seo",
+            "claude",
+            "claude-code",
+            "claude-code-plugin",
+            "claude-skills",
+            "codex",
+            "content-marketing",
+            "conversion-rate-optimization",
+            "copywriting",
+            "cursor",
+            "email-marketing",
+            "generative-engine-optimization",
+            "growth-marketing",
+            "marketing",
+            "marketing-automation",
+            "saas-marketing",
+            "seo",
+            "skill-md"
+          ]
+        },
+        {
+          "name": "K-Dense-AI/scientific-agent-skills",
+          "stars": 56967,
+          "desc": "Turn any AI agent into an AI Scientist. The #1 Agent Skills library for science, used by 2",
+          "topics": [
+            "agent-skills",
+            "ai-scientist",
+            "bioinformatics",
+            "chemoinformatics",
+            "claude",
+            "claude-skills",
+            "claudecode",
+            "clinical-research",
+            "computational-biology",
+            "data-analysis",
+            "drug-discovery",
+            "genomics",
+            "materials-science",
+            "metabolomics",
+            "proteomics",
+            "scientific-computing",
+            "scientific-visualization"
+          ]
+        },
+        {
+          "name": "wshobson/agents",
+          "stars": 42453,
+          "desc": "Plugins, agents, skills, and commands for Claude Code, Codex CLI, Cursor, OpenCode, Antigr",
+          "topics": [
+            "agent-skills",
+            "agentic-ai",
+            "ai-agents",
+            "anthropic",
+            "antigravity",
+            "claude",
+            "claude-code",
+            "claude-code-marketplace",
+            "claude-code-plugin",
+            "claude-skills",
+            "codex",
+            "coding-agents",
+            "cursor",
+            "cursor-rules",
+            "github-copilot",
+            "mcp",
+            "multi-agent",
+            "opencode",
+            "pi-coding-agent",
+            "subagents"
+          ]
+        },
+        {
+          "name": "alchaincyf/nuwa-skill",
+          "stars": 38151,
+          "desc": "你想蒸馏的下一个员工，何必是同事。蒸馏任何人的思维方式——心智模型、决策启发式、表达DNA。Distill how anyone thinks.",
+          "topics": [
+            "agent-skills",
+            "ai-agents",
+            "claude-code",
+            "claude-code-skills",
+            "claude-skills",
+            "codex",
+            "cursor",
+            "decision-making",
+            "deepseek-harness",
+            "dsh-plugin",
+            "gemini-cli",
+            "hermes-agent",
+            "huashu-skills",
+            "mental-models",
+            "nuwa-skill",
+            "openclaw",
+            "opencode",
+            "persona",
+            "prompt-engineering",
+            "skills"
+          ]
+        }
+      ]
+    },
+    "D·SKILL.md in:readme": {
+      "query": "SKILL.md in:readme",
+      "totalCount": 1983716,
+      "top": [
+        {
+          "name": "public-apis/public-apis",
+          "stars": 498538,
+          "desc": "A collective list of free APIs",
+          "topics": [
+            "api",
+            "apis",
+            "dataset",
+            "development",
+            "free",
+            "list",
+            "lists",
+            "open-source",
+            "public",
+            "public-api",
+            "public-apis",
+            "resources",
+            "software"
+          ]
+        },
+        {
+          "name": "morluto/rea",
+          "stars": 455291,
+          "desc": "Reverse engineer anything with agents, from app behavior down to native binaries.",
+          "topics": [
+            "agent-skills",
+            "ai",
+            "android",
+            "claude-code",
+            "cli",
+            "cpp",
+            "dsh-plugin",
+            "html",
+            "java",
+            "javascript",
+            "linux",
+            "mcp",
+            "nodejs",
+            "python",
+            "rea",
+            "react",
+            "rust",
+            "security",
+            "touhou",
+            "typescript"
+          ]
+        },
+        {
+          "name": "openclaw/openclaw",
+          "stars": 394413,
+          "desc": "The AI that really does things. Any OS. Any Platform. The lobster way. 🦞 ",
+          "topics": [
+            "ai",
+            "assistant",
+            "crustacean",
+            "molty",
+            "openclaw",
+            "own-your-data",
+            "personal"
+          ]
+        },
+        {
+          "name": "awesome-selfhosted/awesome-selfhosted",
+          "stars": 336468,
+          "desc": "A list of Free Software network services and web applications which can be hosted on your ",
+          "topics": [
+            "awesome",
+            "awesome-list",
+            "cloud",
+            "free-software",
+            "hosting",
+            "privacy",
+            "self-hosted",
+            "selfhosted"
+          ]
+        },
+        {
+          "name": "mattpocock/skills",
+          "stars": 323013,
+          "desc": "Skills for Real Engineers. Straight from my .agents directory.",
+          "topics": []
+        },
+        {
+          "name": "obra/superpowers",
+          "stars": 316775,
+          "desc": "An agentic skills framework & software development methodology that works.",
+          "topics": [
+            "ai",
+            "brainstorming",
+            "coding",
+            "obra",
+            "sdlc",
+            "skills",
+            "subagent-driven-development",
+            "superpowers"
+          ]
+        },
+        {
+          "name": "affaan-m/ECC",
+          "stars": 302023,
+          "desc": "The agent harness performance optimization system. Skills, instincts, memory, security, an",
+          "topics": [
+            "ai-agents",
+            "anthropic",
+            "claude",
+            "claude-code",
+            "developer-tools",
+            "llm",
+            "mcp",
+            "productivity"
+          ]
+        },
+        {
+          "name": "practical-tutorials/project-based-learning",
+          "stars": 289631,
+          "desc": "Curated list of project-based tutorials",
+          "topics": [
+            "beginner-project",
+            "cpp",
+            "golang",
+            "javascript",
+            "project",
+            "python",
+            "tutorial",
+            "webdevelopment"
+          ]
+        },
+        {
+          "name": "NousResearch/hermes-agent",
+          "stars": 262972,
+          "desc": "The agent that grows with you",
+          "topics": [
+            "ai",
+            "ai-agent",
+            "ai-agents",
+            "anthropic",
+            "chatgpt",
+            "claude",
+            "claude-code",
+            "codex",
+            "hermes",
+            "hermes-agent",
+            "llm",
+            "nous-research",
+            "openai"
+          ]
+        },
+        {
+          "name": "trimstray/the-book-of-secret-knowledge",
+          "stars": 258009,
+          "desc": "A collection of inspiring lists, manuals, cheatsheets, blogs, hacks, one-liners, cli/web t",
+          "topics": [
+            "awesome",
+            "awesome-list",
+            "bsd",
+            "cheatsheets",
+            "devops",
+            "guidelines",
+            "hacking",
+            "hacks",
+            "howtos",
+            "linux",
+            "lists",
+            "manuals",
+            "one-liners",
+            "pentesters",
+            "resources",
+            "search-engines",
+            "security",
+            "security-researchers",
+            "sysops"
+          ]
+        }
+      ]
+    }
+  },
+  "extra": {
+    "36氪 AI 频道页": {
+      "url": "https://36kr.com/information/AI/",
+      "ok": true,
+      "kind": "html",
+      "len": 25258,
+      "sampleHead": "<meta name=\"viewport\" content=\"width=device-width, i"
+    },
+    "AIBase 资讯": {
+      "url": "https://www.aibase.com/zh/news",
+      "ok": true,
+      "kind": "html",
+      "len": 149971,
+      "sampleHead": "<meta name=\"viewport\" content=\"width=device-width, initial-s"
+    },
+    "arXiv cs.AI 最新": {
+      "url": "http://export.arxiv.org/api/query?search_query=cat:cs.AI&sortBy=submittedDate&sortOrder=descending&max_results=10",
+      "ok": true,
+      "kind": "xml",
+      "len": 26970,
+      "sampleHead": "<feed xmlns:opensearch=\"http://a9.com/-/spec/opensearch/1.1/\" xmlns:arxiv=\"http:/"
+    },
+    "机器之心 RSSHub": {
+      "url": "https://rsshub.app/jiqizhixin/news",
+      "ok": false,
+      "error": "This operation was aborted"
+    },
+    "36氪快讯 RSSHub": {
+      "url": "https://rsshub.app/36kr/newsflashes",
+      "ok": false,
+      "error": "This operation was aborted"
+    }
+  }
+}

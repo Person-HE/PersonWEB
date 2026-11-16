@@ -1,0 +1,50 @@
+name: auto-collect
+
+# 自动化采集：CI runner 出口与本地沙箱不同，HF/Reddit/SkillsMP 等被沙箱屏蔽的源
+# 在 GitHub 出口通常可达。采集脚本在 runner 上执行，再 POST /api/ingest 写入线上 KV。
+# 与 hourly-refresh（ping /cron 刷新 GitHub/blog 快照）职责分离。
+
+on:
+  schedule:
+    - cron: '0 */6 * * *'   # 每 6 小时一次（UTC）；热点类时效性高，6h 是额度与时效的折中
+  workflow_dispatch:        # 支持手动触发
+
+concurrency:
+  group: auto-collect
+  cancel-in-progress: false   # 采集不互相打断，避免半途写坏 KV
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: 校验写入凭据
+        env:
+          INGEST_TOKEN: ${{ secrets.INGEST_TOKEN }}
+        run: |
+          if [ -z "$INGEST_TOKEN" ]; then
+            echo "::error::缺少 INGEST_TOKEN。请在 GitHub 仓库 Settings→Secrets and variables→Actions 添加 secret INGEST_TOKEN（与 Cloudflare Worker 的 INGEST_TOKEN 一致）"
+            exit 1
+          fi
+
+      - name: 运行三管道采集并写入线上 KV
+        env:
+          SITE_URL: ${{ vars.SITE_URL || 'https://person-web-cwf.pages.dev' }}
+          INGEST_TOKEN: ${{ secrets.INGEST_TOKEN }}
+          GH_TOKEN: ${{ secrets.GH_TOKEN }}
+          DATAXAPI_KEY: ${{ secrets.DATAXAPI_KEY }}
+          AUTOMATION_NO_ENV_LOG: '1'
+        working-directory: ./automation
+        run: node src/index.mjs --pipeline=all
+
+      - name: 采集完成
+        if: always()
+        run: echo "auto-collect finished at $(date -u +%FT%TZ)"

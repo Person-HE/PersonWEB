@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>「阿维」个人IP站 · 高保真原型 v2.1（AI实验手账风格）</title>
+<style>
+/* ============ 设计 Token（与 DESIGN.md v2.1 一致） ============ */
+:root{
+  --paper:#FAF8F3; --panel:#FFFFFF; --panel-warm:#F5F1E8;
+  --ink:#17150F; --ink-soft:#57534E; --ink-mute:#A8A29E;
+  --lab:#0E9F6E; --lab-deep:#0B7A56; --flare:#FF6B2C;
+  --note:#FFE9A8; --note-line:#F2D57E;
+  --line:#E7E0D5; --line-strong:#17150F;
+  --term-bg:#1C1917; --term-ok:#4ADE80;
+  --r-card:12px; --r-btn:8px;
+  --sans:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  --mono:"JetBrains Mono","SFMono-Regular",Consolas,monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.6;font-size:15px}
+a{color:inherit;text-decoration:none;cursor:pointer}
+img{max-width:100%;display:block}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.mono{font-family:var(--mono)}
+.muted{color:var(--ink-soft)}
+.small{font-size:12px}
+
+/* ============ 原型导航条（仅原型用） ============ */
+#proto-nav{position:sticky;top:0;z-index:99;background:#17150F;color:#FAF8F3;padding:8px 20px;display:flex;gap:6px;flex-wrap:wrap;align-items:center;border-bottom:3px dashed #FF6B2C}
+#proto-nav b{font-family:var(--mono);font-size:11px;letter-spacing:1px;color:#FF6B2C;margin-right:8px}
+#proto-nav a{font-family:var(--mono);font-size:11px;padding:3px 9px;border:1px solid #57534E;border-radius:6px;color:#D6D3D1}
+#proto-nav a.on{background:#FF6B2C;color:#fff;border-color:#FF6B2C}
+
+/* ============ 组件 ============ */
+.badge{display:inline-block;font-family:var(--mono);font-size:10.5px;letter-spacing:.5px;padding:2px 8px;border-radius:4px;border:1px solid var(--line);background:#fff;color:var(--ink-soft);vertical-align:2px}
+.badge.lab{background:var(--lab);color:#fff;border-color:var(--lab)}
+.badge.hot{background:var(--flare);color:#fff;border-color:var(--flare)}
+.badge.new{background:var(--note);color:var(--ink);border-color:var(--note-line)}
+.badge.ghost{background:transparent}
+.badge.warm{background:var(--panel-warm)}
+.num{font-family:var(--mono);font-size:11px;color:var(--ink-mute);letter-spacing:1px}
+.btn{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:700;padding:9px 18px;border-radius:var(--r-btn);border:1.5px solid transparent;cursor:pointer;transition:.15s}
+.btn.primary{background:var(--flare);color:#fff}
+.btn.primary:hover{transform:translateY(-2px)}
+.btn.line{background:#fff;border-color:var(--line-strong);color:var(--ink)}
+.btn.line:hover{transform:translateY(-2px)}
+.btn.sm{padding:5px 12px;font-size:12px}
+.btn.ghost{padding:0;border:none;color:var(--lab-deep);font-weight:700;background:none}
+.btn.ghost:hover{text-decoration:underline}
+.card{background:var(--panel);border:1.5px solid var(--line);border-radius:var(--r-card);padding:18px;position:relative;transition:.15s;cursor:pointer}
+.card:hover{transform:translateY(-3px);border-color:var(--line-strong);box-shadow:0 6px 0 rgba(23,21,15,.08)}
+.card.topline{border-top:3px solid var(--line-strong)}
+.thumb{aspect-ratio:16/9;background:linear-gradient(135deg,#F5F1E8 0%,#EDE6D6 60%,#E7E0D5 100%);border-radius:8px;display:flex;align-items:center;justify-content:center;color:var(--ink-mute);font-family:var(--mono);font-size:11px;border:1px solid var(--line);margin-bottom:12px;overflow:hidden}
+.copy-block{background:var(--term-bg);border-radius:10px;overflow:hidden;margin:12px 0}
+.copy-head{display:flex;justify-content:space-between;align-items:center;padding:8px 14px;border-bottom:1px solid #292524}
+.copy-head span{font-family:var(--mono);font-size:11px;color:var(--term-ok)}
+.copy-btn{font-family:var(--mono);font-size:11px;color:#A8A29E;background:#292524;border:none;border-radius:5px;padding:4px 10px;cursor:pointer}
+.copy-btn:hover{color:#fff}
+.copy-body{padding:14px;font-family:var(--mono);font-size:12.5px;color:#E7E5E4;white-space:pre-wrap;line-height:1.7}
+.note-box{background:var(--note);border:1.5px solid var(--note-line);border-radius:10px;padding:14px 16px}
+.term-box{background:var(--panel-warm);border:1.5px dashed var(--ink);border-radius:10px;padding:14px 16px}
+.sec{padding:56px 0}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:26px;gap:16px;flex-wrap:wrap}
+.sec-head .t{font-size:26px;font-weight:900;letter-spacing:-.5px}
+.sec-head .d{color:var(--ink-soft);font-size:13.5px;margin-top:4px}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.chip{font-size:12.5px;padding:5px 14px;border-radius:99px;border:1.5px solid var(--line);background:#fff;cursor:pointer;color:var(--ink-soft)}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.tabs{display:inline-flex;background:#fff;border:1.5px solid var(--line-strong);border-radius:10px;overflow:hidden}
+.tabs a{padding:9px 22px;font-weight:700;font-size:14px;color:var(--ink-soft)}
+.tabs a.on{background:var(--ink);color:#fff}
+
+/* ============ 实验看板（v2.1 新列表模式） ============ */
+.searchbar{display:flex;align-items:center;gap:10px;background:#fff;border:1.5px solid var(--line-strong);border-radius:10px;padding:12px 16px;margin-bottom:14px;transition:.15s}
+.searchbar:focus-within{border-color:var(--lab);box-shadow:0 0 0 3px rgba(14,159,110,.12)}
+.searchbar .ic{font-family:var(--mono);color:var(--lab-deep);font-weight:700}
+.searchbar input{flex:1;border:none;outline:none;background:none;font-family:var(--mono);font-size:14px;color:var(--ink)}
+.searchbar input::placeholder{color:var(--ink-mute)}
+.searchbar .cnt{font-family:var(--mono);font-size:11px;color:var(--ink-mute);white-space:nowrap}
+.masonry{columns:3;column-gap:16px}
+.mcard{break-inside:avoid;margin-bottom:16px;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:16px;cursor:pointer;position:relative;transition:.18s;overflow:hidden}
+.mcard:nth-child(3n){transform:rotate(.5deg)}
+.mcard:nth-child(3n+1){transform:rotate(-.4deg)}
+.mcard:hover{transform:rotate(0) translateY(-4px);border-color:var(--line-strong);box-shadow:0 8px 0 rgba(23,21,15,.08);z-index:2}
+.mcard .actions{position:absolute;left:0;right:0;bottom:0;display:flex;gap:8px;padding:12px 14px;background:linear-gradient(transparent,#fff 35%);opacity:0;transform:translateY(8px);transition:.2s}
+.mcard:hover .actions{opacity:1;transform:none}
+.mcard::after{content:"";position:absolute;left:0;bottom:0;height:64px;right:0;background:linear-gradient(transparent,#fff);opacity:0;transition:.2s;pointer-events:none}
+.mcard:hover::after{opacity:1}
+.mcard .actions>*{position:relative;z-index:2}
+@media(hover:none){.mcard .actions{opacity:1;transform:none}}
+.mcard.featured{border-top:3px solid var(--line-strong)}
+.week-label{font-family:var(--mono);font-size:11px;color:var(--ink-mute);letter-spacing:2px;margin:18px 0 4px}
+.empty-box{border:1.5px dashed var(--line-strong);border-radius:12px;padding:34px;text-align:center}
+
+/* ============ Markdown 富文本（v2.1） ============ */
+.md{font-size:14.5px;color:var(--ink-soft);line-height:1.8}
+.md h2{font-size:19px;color:var(--ink);font-weight:900;margin:22px 0 10px;padding-bottom:6px;border-bottom:1.5px solid var(--line)}
+.md h3{font-size:15.5px;color:var(--ink);font-weight:800;margin:16px 0 8px}
+.md p{margin:10px 0}
+.md ul,.md ol{margin:10px 0;padding-left:22px}
+.md li{margin:4px 0}
+.md blockquote{border-left:3px solid var(--ink);background:#fff;border-radius:0 10px 10px 0;padding:10px 16px;margin:12px 0;color:var(--ink)}
+.md code{font-family:var(--mono);font-size:12.5px;background:var(--panel-warm);border:1px solid var(--line);border-radius:4px;padding:1px 6px;color:var(--lab-deep)}
+.md table{width:100%;border-collapse:collapse;margin:12px 0;background:#fff;border-radius:8px;overflow:hidden;border:1.5px solid var(--line)}
+.md th{background:var(--panel-warm);font-size:13px;text-align:left;padding:8px 12px;border-bottom:1.5px solid var(--line)}
+.md td{font-size:13px;padding:8px 12px;border-bottom:1px solid var(--line)}
+.md img{border-radius:8px;border:1px solid var(--line);margin:10px 0}
+.md .imgbox{background:linear-gradient(135deg,#F5F1E8,#E7E0D5);border:1px solid var(--line);border-radius:8px;padding:22px;text-align:center;color:var(--ink-mute);font-family:var(--mono);font-size:11px;margin:10px 0}
+
+/* ============ 导航栏 ============ */
+#site-nav{position:sticky;top:0;z-index:50;background:rgba(250,248,243,.92);backdrop-filter:blur(8px);border-bottom:1.5px solid var(--line)}
+#site-nav .in{display:flex;align-items:center;justify-content:space-between;height:60px}
+.logo{font-weight:900;font-size:16px}
+.logo em{font-style:normal;color:var(--flare)}
+.logo .dot{color:var(--lab)}
+#site-nav nav{display:flex;gap:2px}
+#site-nav nav a{font-size:13.5px;padding:6px 11px;border-radius:6px;color:var(--ink-soft);font-weight:500}
+#site-nav nav a:hover{background:#fff;color:var(--ink)}
+#site-nav nav a.on{color:var(--ink);font-weight:800;background:#fff;border:1px solid var(--line)}
+
+/* ============ 页面切换 ============ */
+.page{display:none}
+.page.on{display:block;animation:fade .25s}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* ============ 首页 ============ */
+.hero{padding:70px 0 50px}
+.hero-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:44px;align-items:center}
+.hero h1{font-size:44px;line-height:1.18;font-weight:900;letter-spacing:-1px;margin:14px 0 10px}
+.hero h1 em{font-style:normal;color:var(--flare)}
+.stats{display:flex;gap:34px;margin:22px 0 26px}
+.stats .v{font-size:30px;font-weight:900;color:var(--flare);font-family:var(--mono)}
+.stats .l{font-size:12px;color:var(--ink-soft)}
+.stack{position:relative;height:340px}
+.stackcard{position:absolute;width:92%;background:#fff;border:1.5px solid var(--line-strong);border-radius:14px;padding:16px;box-shadow:6px 6px 0 rgba(23,21,15,.12)}
+.stackcard.a{top:6px;right:0;transform:rotate(2deg);z-index:1}
+.stackcard.b{bottom:6px;left:0;transform:rotate(-2deg);z-index:2}
+.marquee{border-block:1.5px solid var(--line);background:var(--panel-warm);overflow:hidden;padding:10px 0;white-space:nowrap}
+.marquee span{font-family:var(--mono);font-size:12.5px;color:var(--ink-soft);display:inline-block;padding-left:100%;animation:mq 26s linear infinite}
+@keyframes mq{to{transform:translateX(-100%)}}
+.paincard{border-left:4px solid var(--flare)}
+.paincard .q{font-size:19px;font-weight:900;margin:8px 0 6px}
+.paincard .go{font-family:var(--mono);font-size:11.5px;color:var(--lab-deep);margin-top:12px}
+.leadzone{background:var(--note);border:1.5px solid var(--note-line);border-radius:16px;padding:36px;display:grid;grid-template-columns:1.4fr 1fr;gap:30px;align-items:center}
+.checkline{display:flex;gap:8px;align-items:center;padding:5px 0;font-size:13.5px}
+.checkline i{color:var(--lab-deep);font-style:normal;font-weight:900}
+.qr{width:130px;height:130px;background:#fff;border:1.5px solid var(--line-strong);border-radius:10px;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:10px;color:var(--ink-mute);text-align:center;flex-shrink:0}
+.groupcard{background:#fff;border:1.5px solid var(--note-line);border-radius:12px;padding:16px;display:flex;gap:12px;align-items:center}
+.groupcard .ic{font-size:24px}
+
+/* ============ Footer ============ */
+footer{background:var(--ink);color:#D6D3D1;padding:46px 0 26px;margin-top:60px}
+footer .cols{display:grid;grid-template-columns:1.4fr 1fr 1.2fr 1.2fr;gap:30px}
+footer h5{color:#fff;font-size:13px;margin-bottom:12px;letter-spacing:1px}
+footer a{display:block;font-size:12.5px;padding:3px 0;color:#A8A29E}
+footer a:hover{color:#fff}
+footer .copy{text-align:center;font-family:var(--mono);font-size:11px;color:#57534E;margin-top:36px;border-top:1px solid #292524;padding-top:18px}
+
+/* ============ 详情页 ============ */
+.detail-wrap{max-width:800px;margin:0 auto}
+.crumb{font-family:var(--mono);font-size:11px;color:var(--ink-mute);padding:26px 0 10px;cursor:pointer}
+.crumb b{color:var(--lab-deep)}
+.h1{font-size:30px;font-weight:900;line-height:1.3;letter-spacing:-.5px;margin:8px 0 14px}
+.metric-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0}
+.metric-strip .m{background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:14px;text-align:center}
+.metric-strip .v{font-family:var(--mono);font-size:19px;font-weight:700;color:var(--flare)}
+.quote{border-left:3px solid var(--ink);background:#fff;border-radius:0 10px 10px 0;padding:14px 18px;color:var(--ink-soft);margin:16px 0}
+.steps{counter-reset:st;margin:14px 0}
+.steps li{list-style:none;counter-increment:st;display:flex;gap:12px;padding:10px 0;border-bottom:1px dashed var(--line);font-size:14px}
+.steps li::before{content:counter(st,decimal-leading-zero);font-family:var(--mono);color:var(--lab-deep);font-weight:700}
+.faq{border:1.5px solid var(--line);border-radius:10px;background:#fff;margin-bottom:10px}
+.faq summary{padding:13px 16px;font-weight:700;font-size:14px;cursor:pointer}
+.faq p{padding:0 16px 14px;color:var(--ink-soft);font-size:13.5px}
+.fade-mask{position:relative}
+.fade-mask::after{content:"";position:absolute;left:0;right:0;bottom:0;height:110px;background:linear-gradient(180deg,transparent,var(--paper))}
+.action-box{background:#fff;border:1.5px solid var(--line-strong);border-radius:14px;padding:22px;display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center;margin:22px 0}
+
+/* ============ 弹窗 ============ */
+#mask{position:fixed;inset:0;background:rgba(23,21,15,.55);z-index:200;display:none;align-items:center;justify-content:center;padding:20px}
+#mask.on{display:flex}
+.modal{background:var(--paper);border-radius:16px;max-width:440px;width:100%;padding:28px;border-top:6px solid var(--flare);animation:fade .2s;position:relative}
+.modal h3{font-size:19px;font-weight:900;margin-bottom:6px}
+.modal .code{font-family:var(--mono);background:#fff;border:1.5px dashed var(--flare);color:var(--flare);font-weight:700;border-radius:8px;padding:8px 14px;display:inline-block;margin:8px 0;font-size:15px;letter-spacing:2px}
+.modal .step{display:flex;gap:10px;margin-top:14px;font-size:13.5px}
+.modal .step i{font-style:normal;font-family:var(--mono);color:var(--lab-deep);font-weight:700}
+.x{position:absolute;top:12px;right:16px;font-size:20px;color:var(--ink-mute);cursor:pointer}
+.scene-chips{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+.scene-chips .chip{font-size:11.5px;padding:4px 10px}
+
+/* ============ 平台主页卡（v2.1） ============ */
+.platcard{background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:14px;text-align:center;transition:.15s;cursor:pointer}
+.platcard:hover{transform:translateY(-3px);border-color:var(--line-strong)}
+.platcard .ic{font-size:20px}
+.platcard b{display:block;font-size:13px;margin:6px 0 2px}
+.platcard .qr{width:74px;height:74px;margin:8px auto;font-size:9px}
+
+@media(max-width:880px){
+  .hero-grid,.leadzone{grid-template-columns:1fr}
+  .grid3,.grid4,.grid2{grid-template-columns:1fr 1fr}
+  .masonry{columns:2}
+  #site-nav nav{display:none}
+  .stats{gap:20px}
+  footer .cols{grid-template-columns:1fr 1fr}
+}
+@media(max-width:560px){.grid3,.grid4,.grid2{grid-template-columns:1fr}.masonry{columns:1}.hero h1{font-size:32px}}
+</style>
+</head>
+<body>
+
+<!-- ======== 原型导航（非站点UI） ======== -->
+<div id="proto-nav">
+  <b>原型导航 v2.1</b>
+  <a data-go="p-home" class="on">首页</a>
+  <a data-go="p-products">产品看板</a>
+  <a data-go="p-product-detail">产品详情+MD</a>
+  <a data-go="p-hot">热点看板</a>
+  <a data-go="p-hot-detail">热点详情</a>
+  <a data-go="p-ideas">灵感看板</a>
+  <a data-go="p-idea-detail">灵感详情</a>
+  <a data-go="p-resources">资料看板</a>
+  <a data-go="p-resource-detail">资料详情</a>
+  <a data-go="p-media">内容矩阵v2</a>
+  <a data-go="p-bridge">桥页</a>
+  <a data-go="p-services">服务</a>
+  <a data-go="p-service-detail">服务详情</a>
+  <a data-go="p-about">关于</a>
+  <a onclick="openModal('add','qa')">▶加微弹窗</a>
+  <a onclick="openModal('add')">▶加微/进群</a>
+</div>
+
+<!-- ======== 站点导航栏 ======== -->
+<div id="site-nav"><div class="wrap in">
+  <a class="logo">阿维<em>.</em>AI实验室 <span class="dot mono" style="font-size:10px">●REC</span></a>
+  <nav>
+    <a data-go="p-home" class="on">首页</a>
+    <a data-go="p-products">产品</a>
+    <a data-go="p-hot">AI热点</a>
+    <a data-go="p-ideas">灵感库</a>
+    <a data-go="p-resources">资料库</a>
+    <a data-go="p-media">内容矩阵</a>
+    <a data-go="p-services">服务</a>
+    <a data-go="p-about">关于</a>
+  </nav>
+  <a class="btn primary sm" onclick="openModal('add','qa')">咨询</a>
+</div></div>
+
+<!-- ==================== 首页 ==================== -->
+<div class="page on" id="p-home">
+  <div class="wrap hero">
+    <div class="hero-grid">
+      <div>
+        <div class="mono small" style="color:var(--lab-deep);letter-spacing:2px">AI 实验手账 · 第 46 期更新中</div>
+        <h1>阿维 · 教你把 <em>AI</em><br>真正用起来</h1>
+        <p class="muted" style="max-width:430px">每个方法都亲测跑通，拒绝画饼。产品能直接玩，资料免费领，热点每周盘。</p>
+        <div class="stats">
+          <div><div class="v">12+</div><div class="l">在线产品可玩</div></div>
+          <div><div class="v">200+</div><div class="l">份免费资料</div></div>
+          <div><div class="v">1.2w</div><div class="l">公众号读者</div></div>
+        </div>
+        <div style="display:flex;gap:12px;flex-wrap:wrap">
+          <a class="btn primary" onclick="openModal('add','qa')">免费答疑咨询</a>
+          <a class="btn line" data-go="p-ideas">看看 AI 能干嘛 →</a>
+        </div>
+      </div>
+      <div class="stack">
+        <div class="stackcard a">
+          <div class="num">PRO-001 · 最新产品</div>
+          <div class="thumb">产品截图 · 简历重排器</div>
+          <b>简历一键重排器</b>
+          <div class="small muted">上传简历，AI 按岗位 JD 重排重点</div>
+          <a class="btn line sm" style="margin-top:10px" data-go="p-product-detail">在线体验 ↗</a>
+        </div>
+        <div class="stackcard b">
+          <div class="num">EXP-012 · 今日提示词</div>
+          <b style="font-size:14px">让 AI 帮你把周报写成「数据复盘」</b>
+          <div class="copy-block" style="margin:10px 0 0">
+            <div class="copy-head"><span>● 提示词</span><button class="copy-btn" onclick="copied(this)">复制</button></div>
+            <div class="copy-body" style="font-size:11.5px">基于以下材料写周报：本周完成 / 数据表现 / 问题与风险 / 下周计划…</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="marquee"><span>✦ 只发亲测有效的 ✦ 免费答疑 · 进群领资料 ✦ 拒绝画饼和套壳 ✦ 每个产品都能点开就用 ✦ 热点每周盘点 ✦ 阿维AI实验室</span></div>
+
+  <div class="wrap sec">
+    <div class="sec-head"><div><div class="num">LIVE-01</div><div class="t">热点速递</div><div class="d">最近 48 小时值得你看的</div></div><a class="btn ghost" data-go="p-hot">全部热点 →</a></div>
+    <div class="grid4">
+      <a class="card topline" data-go="p-hot-detail"><span class="badge hot">🔥4</span><span class="badge">新闻</span><b style="display:block;margin:8px 0 4px;font-size:14px">GPT-6 Astra 开放电脑操作，智能体进入「替你干活」阶段</b><div class="small muted">不会用智能体的人，新一轮差距从这周开始拉开</div><div class="num" style="margin-top:8px">36氪 · 11-10</div></a>
+      <a class="card topline" data-go="p-hot-detail"><span class="badge hot">🔥3</span><span class="badge">新闻</span><b style="display:block;margin:8px 0 4px;font-size:14px">Claude Skills 上线一周，社区已出现 300+ 实用技能包</b><div class="small muted">「会调技能包」正在变成新的办公技能</div><div class="num" style="margin-top:8px">官方 · 11-08</div></a>
+      <a class="card topline" data-go="p-hot-detail"><span class="badge hot">🔥4</span><span class="badge new">玩法</span><b style="display:block;margin:8px 0 4px;font-size:14px">3 步用 AI 批量做小红书封面（含模板提示词）</b><div class="small muted">零基础 · 做一张不到 1 分钟</div><div class="num" style="margin-top:8px">亲测 · 11-11</div></a>
+      <a class="card topline" data-go="p-hot-detail"><span class="badge hot">🔥3</span><span class="badge new">玩法</span><b style="display:block;margin:8px 0 4px;font-size:14px">把会议录音一键变成待办清单的工作流</b><div class="small muted">录音 → 转写 → AI 提取行动项</div><div class="num" style="margin-top:8px">亲测 · 11-09</div></a>
+    </div>
+  </div>
+
+  <div class="wrap" style="padding-bottom:56px">
+    <div class="sec-head"><div><div class="num">NAV-01</div><div class="t">你是不是也有这些困惑？</div></div></div>
+    <div class="grid4">
+      <a class="card paincard" data-go="p-ideas"><div class="num">Q-01</div><div class="q">不知道 AI 能干嘛？</div><div class="small muted">100+ 个场景，按你的身份和要干的活找</div><div class="go">去灵感库 →</div></a>
+      <a class="card paincard" data-go="p-resources"><div class="num">Q-02</div><div class="q">工具太多不会选？</div><div class="small muted">只收我亲测在用的，带效果截图和用法</div><div class="go">去资料库 →</div></a>
+      <a class="card paincard" data-go="p-hot"><div class="num">Q-03</div><div class="q">热点太多跟不上？</div><div class="small muted">每周盘点 + 值得跟的操作，说人话</div><div class="go">看 AI 热点 →</div></a>
+      <a class="card paincard" data-go="p-services"><div class="num">Q-04</div><div class="q">想用 AI 搞点事？</div><div class="small muted">配置 / 代做 / 定制 / 企业落地，明码标价</div><div class="go">看服务 →</div></a>
+    </div>
+  </div>
+
+  <div class="wrap sec" style="padding-top:0">
+    <div class="sec-head"><div><div class="num">PRO-00</div><div class="t">精选产品</div><div class="d">每一个都能点开就用，代码开源可查</div></div><a class="btn ghost" data-go="p-products">全部产品 →</a></div>
+    <div class="grid3">
+      <a class="card topline" data-go="p-product-detail"><span class="badge lab">在线可玩</span><span class="badge">自研</span><div class="thumb" style="margin-top:10px">截图 · 简历一键重排器</div><b>简历一键重排器</b><div class="small muted">上传简历 + 目标岗位 JD，AI 重排重点、补关键词</div><div style="display:flex;gap:8px;margin-top:12px"><span class="btn line sm">在线体验</span><span class="btn primary sm">获取资料</span></div></a>
+      <a class="card topline" data-go="p-product-detail"><span class="badge lab">在线可玩</span><span class="badge">开源</span><div class="thumb" style="margin-top:10px">截图 · 播客转图文</div><b>播客转图文工具</b><div class="small muted">一期播客自动变成可发布的小红书图文</div><div style="display:flex;gap:8px;margin-top:12px"><span class="btn line sm">在线体验</span><span class="btn primary sm">领取资料</span></div></a>
+      <a class="card topline" data-go="p-product-detail"><span class="badge">维护中</span><span class="badge">小工具</span><div class="thumb" style="margin-top:10px">截图 · 表格问答机器人</div><b>表格问答机器人</b><div class="small muted">把 Excel 丢进去，用大白话问它要结论</div><div style="display:flex;gap:8px;margin-top:12px"><span class="btn line sm">在线体验</span><span class="btn primary sm">获取资料</span></div></a>
+    </div>
+  </div>
+
+  <div class="wrap sec" style="padding-top:0;background:var(--panel-warm)">
+    <div class="sec-head"><div><div class="num">EXP-00</div><div class="t">灵感墙</div><div class="d">「原来 AI 还能干这个」</div></div><a class="btn ghost" data-go="p-ideas">全部灵感 →</a></div>
+    <div class="grid3">
+      <a class="card" data-go="p-idea-detail"><div style="display:flex;justify-content:space-between"><span class="num">EXP-012</span><span class="badge new">零基础</span></div><b style="display:block;margin:8px 0 4px">用 AI 写周报：45 分钟 → 10 分钟</b><div class="small muted">你是不是每周五下午，对着空白周报文档发呆？</div><div style="margin-top:10px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-family:var(--mono);font-size:12px;color:var(--flare)">每天省 40 分钟</div></a>
+      <a class="card" data-go="p-idea-detail"><div style="display:flex;justify-content:space-between"><span class="num">EXP-018</span><span class="badge new">零基础</span></div><b style="display:block;margin:8px 0 4px">用 AI 把竞品评价变成一张作战表</b><div class="small muted">你是不是想改详情页，却不知道用户到底在骂什么？</div><div style="margin-top:10px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-family:var(--mono);font-size:12px;color:var(--flare)">30 分钟出作战表</div></a>
+      <a class="card" data-go="p-idea-detail"><div style="display:flex;justify-content:space-between"><span class="num">EXP-023</span><span class="badge">进阶</span></div><b style="display:block;margin:8px 0 4px">用 Claude Skill 把会议录音变成待办</b><div class="small muted">开完会 10 分钟，行动项自动带负责人和截止时间</div><div style="margin-top:10px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-family:var(--mono);font-size:12px;color:var(--flare)">每次会省 20 分钟</div></a>
+    </div>
+  </div>
+
+  <div class="wrap sec" style="padding-top:40px">
+    <div class="sec-head"><div><div class="num">RES-00</div><div class="t">资料精选</div><div class="d">打破信息差，全部免费领</div></div><a class="btn ghost" data-go="p-resources">全部资料 →</a></div>
+    <div class="grid4">
+      <a class="card" data-go="p-resource-detail"><span class="badge">提示词</span><span class="badge hot">HOT</span><b style="display:block;margin:8px 0 4px;font-size:14px">周报提示词包 ×20</b><div class="small muted">按行业分好的周报模板，复制就能用</div></a>
+      <a class="card" data-go="p-resource-detail"><span class="badge">Skills</span><b style="display:block;margin:8px 0 4px;font-size:14px">会议纪要 Skill</b><div class="small muted">装进 Claude，录音转待办一条龙</div></a>
+      <a class="card" data-go="p-resource-detail"><span class="badge">工具·网站</span><span class="badge">免费</span><b style="display:block;margin:8px 0 4px;font-size:14px">PDF 对话工具</b><div class="small muted">百页合同丢进去直接问</div></a>
+      <a class="card" data-go="p-resource-detail"><span class="badge">开源</span><b style="display:block;margin:8px 0 4px;font-size:14px">提示词工程指南</b><div class="small muted">GitHub 3w+ 星，中文版</div></a>
+    </div>
+  </div>
+
+  <div class="wrap sec" style="padding-top:0">
+    <div class="sec-head"><div><div class="num">ART-00</div><div class="t">公众号最新</div><div class="d">长文看深度</div></div><a class="btn ghost" data-go="p-media">全部内容 →</a></div>
+    <div style="display:grid;grid-template-columns:1.5fr 1fr;gap:30px">
+      <div class="row-list" style="background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:6px 16px">
+        <a class="row-item" style="display:flex;gap:18px;align-items:baseline;padding:16px 6px;border-bottom:1.5px solid var(--line)" data-go="p-bridge"><span class="num">11-09</span><div style="flex:1"><b style="font-size:14.5px">我把周报写成了数据复盘，领导开始转发我的周报</b><div class="small muted">从流水账到结构化复盘的完整提示词</div></div><span class="btn ghost small">去公众号阅读 →</span></a>
+        <a class="row-item" style="display:flex;gap:18px;align-items:baseline;padding:16px 6px;border-bottom:1.5px solid var(--line)" data-go="p-bridge"><span class="num">11-02</span><div style="flex:1"><b style="font-size:14.5px">普通人第一单：闲鱼 AI 接单实录（赚了 89 块）</b><div class="small muted">从0到第一笔收入的全过程，含报价话术</div></div><span class="btn ghost small">去公众号阅读 →</span></a>
+        <a class="row-item" style="display:flex;gap:18px;align-items:baseline;padding:16px 6px" data-go="p-bridge"><span class="num">10-26</span><div style="flex:1"><b style="font-size:14.5px">别先学提示词，先学「把活拆清楚」</b><div class="small muted">90% 的人卡在第一步的三段式拆解法</div></div><span class="btn ghost small">去公众号阅读 →</span></a>
+      </div>
+      <div class="card" style="cursor:default"><div class="num" style="margin-bottom:10px">FOLLOW-00 · 全平台</div>
+        <div class="checkline"><i>◆</i> 公众号：阿维AI实验室（主阵地）</div>
+        <div class="checkline"><i>◆</i> 抖音 / 快手：操作演示</div>
+        <div class="checkline"><i>◆</i> 小红书：图文教程</div>
+        <div class="checkline"><i>◆</i> B站：长教程</div>
+        <div class="checkline"><i>◆</i> GitHub：Person-HE</div>
+        <a class="btn line sm" style="margin-top:12px" data-go="p-media">去内容矩阵 →</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap sec" style="padding-top:0">
+    <div class="sec-head"><div><div class="num">SRV-00</div><div class="t">不想自己折腾？</div><div class="d">明码标价，微信直达</div></div><a class="btn ghost" data-go="p-services">全部服务 →</a></div>
+    <div class="grid4">
+      <a class="card" data-go="p-service-detail"><span class="badge">工具配置</span><b style="display:block;margin:8px 0">AI 工具配置</b><div class="small muted">9.9 - 29.9 元 · 你不用折腾，我来搞定</div></a>
+      <a class="card" data-go="p-service-detail"><span class="badge">代做</span><b style="display:block;margin:8px 0">AI 成品代做</b><div class="small muted">9.9 - 99 元 · 直接给你做好的</div></a>
+      <a class="card" data-go="p-service-detail"><span class="badge">自动化</span><b style="display:block;margin:8px 0">AI 自动化</b><div class="small muted">99 - 999 元 · 重复活全自动</div></a>
+      <a class="card" data-go="p-service-detail"><span class="badge">企业</span><b style="display:block;margin:8px 0">企业落地</b><div class="small muted">3000 起 · 落到工位上能用的</div></a>
+    </div>
+  </div>
+
+  <div class="wrap" style="padding-bottom:30px">
+    <div class="leadzone">
+      <div>
+        <div class="num">GIFT-01 · 全站福利</div>
+        <div style="font-size:26px;font-weight:900;margin:8px 0">免费 AI 答疑咨询</div>
+        <div class="checkline"><i>✓</i> 不知道 AI 能干嘛？帮你按身份/任务拆场景</div>
+        <div class="checkline"><i>✓</i> 工具怎么选、怎么装？直接问我</div>
+        <div class="checkline"><i>✓</i> 想搞副业/提效？帮你出主意</div>
+        <div class="checkline"><i>✓</i> 全程免费 · 微信直接聊 · 通常 2 小时内回复</div>
+      </div>
+      <div style="display:flex;gap:16px;align-items:center">
+        <div class="qr">个人微信二维码<br>阿维</div>
+        <div><div class="small muted">添加时备注</div><div class="mono" style="font-size:18px;font-weight:700;color:var(--flare);border:1.5px dashed var(--flare);border-radius:8px;padding:6px 14px;display:inline-block;margin:6px 0">答疑</div><br><a class="btn primary sm" onclick="openModal('add','qa')">加微信答疑</a></div>
+      </div>
+    </div>
+    <div class="sec-head" style="margin:34px 0 14px"><div><div class="num">GIFT-02</div><div class="t" style="font-size:20px">免费答疑 · 私域社群</div><div class="d">加了就能进，全程免费</div></div></div>
+    <div class="grid2">
+      <div class="groupcard"><div class="ic">📗</div><div style="flex:1"><b style="font-size:14px">前沿资料分享群</b><div class="small muted">每周整理的 AI 资料 / 工具 / 提示词，第一时间发群里</div><div class="num" style="margin-top:4px">已 380+ 人</div></div><a class="btn line sm" onclick="openModal('add','group-res')">加微信拉群</a></div>
+      <div class="groupcard"><div class="ic">📘</div><div style="flex:1"><b style="font-size:14px">AI 交流群</b><div class="small muted">免费答疑 · 实操经验交流 · 不定时直播拆解</div><div class="num" style="margin-top:4px">已 520+ 人</div></div><a class="btn line sm" onclick="openModal('add','group-chat')">加微信拉群</a></div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== 产品看板 ==================== -->
+<div class="page" id="p-products">
+  <div class="wrap sec">
+    <div class="sec-head"><div><div class="num">PRO-BOARD</div><div class="t">产品与作品</div><div class="d">搜索 · 筛选 · 每一个都能点开就用</div></div></div>
+
+    <div class="searchbar"><span class="ic">⌕</span><input placeholder="搜产品名 / 功能 / 标签…  实时过滤" oninput="boardFilter('pro-board',this)"><span class="cnt" id="pro-count">12 / 12 条</span></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px">
+      <span class="chip on" onclick="chipOn(this);boardFilter('pro-board',document.querySelector('#p-products input'),1)">全部</span>
+      <span class="chip" onclick="chipOn(this)">自研产品</span><span class="chip">开源项目</span><span class="chip">小工具</span><span class="chip">在线Demo</span>
+      <span class="chip" style="border-color:var(--lab);color:var(--lab-deep)">只看「在线可玩」</span>
+    </div>
+
+    <div class="grid2" style="margin-bottom:20px">
+      <a class="card featured" data-go="p-product-detail" style="display:grid;grid-template-columns:1.1fr 1fr;gap:16px;align-items:center"><div><span class="badge lab">在线可玩</span><span class="badge hot">试玩台</span><b style="display:block;font-size:17px;margin:8px 0 4px">简历一键重排器</b><div class="small muted">上传简历 + 目标岗位 JD，AI 重排重点、补关键词、改写定位</div><div style="display:flex;gap:8px;margin-top:12px"><span class="btn primary sm">在线体验 ↗</span><span class="btn line sm">详情</span></div></div><div class="thumb" style="margin:0">大截图</div></a>
+      <a class="card featured" data-go="p-product-detail" style="display:grid;grid-template-columns:1.1fr 1fr;gap:16px;align-items:center"><div><span class="badge lab">在线可玩</span><span class="badge">开源</span><b style="display:block;font-size:17px;margin:8px 0 4px">播客转图文工具</b><div class="small muted">一期播客自动变成可发布的小红书图文，含封面</div><div style="display:flex;gap:8px;margin-top:12px"><span class="btn primary sm">在线体验 ↗</span><span class="btn line sm">详情</span></div></div><div class="thumb" style="margin:0">大截图</div></a>
+    </div>
+
+    <div class="masonry" id="pro-board">
+      <div class="mcard" data-k="表格问答机器人 excel 大白话 数据 小工具"><div style="display:flex;justify-content:space-between"><span class="num">PRO-003</span><span class="badge">维护中</span></div><div class="thumb" style="margin-top:8px">截图</div><b style="font-size:14px">表格问答机器人</b><div class="small muted">把 Excel 丢进去，用大白话问它要结论</div><div class="num" style="margin-top:8px">v2.1 · 下周恢复</div><div class="actions"><span class="btn line sm">详情 →</span><span class="btn line sm">获取资料</span></div></div>
+      <div class="mcard" data-k="卡密发货机器人 自动发货 开源 小工具"><div style="display:flex;justify-content:space-between"><span class="num">PRO-004</span><span class="badge lab">在线可玩</span></div><b style="display:block;margin-top:8px;font-size:14px">卡密发货机器人</b><div class="small muted">挂闲鱼自动发货，开源可自部署</div><div class="num" style="margin-top:8px;color:var(--flare)">24h 无人值守</div><div class="actions"><span class="btn line sm">在线体验</span><span class="btn primary sm">获取资料</span></div></div>
+      <div class="mcard" data-k="公众号桥页生成器 文章 落地页 开源"><div style="display:flex;justify-content:space-between"><span class="num">PRO-005</span><span class="badge lab">在线可玩</span></div><b style="display:block;margin-top:8px;font-size:14px">公众号桥页生成器</b><div class="small muted">把公众号文章一键变成可收录的网页导读</div><div class="num" style="margin-top:8px">本站在用</div><div class="actions"><span class="btn line sm">在线体验</span><span class="btn line sm">GitHub ↗</span></div></div>
+      <div class="mcard" data-k="周报汇总工作流 n8n 自动化 效率"><div style="display:flex;justify-content:space-between"><span class="num">PRO-006</span><span class="badge">在线Demo</span></div><b style="display:block;margin-top:8px;font-size:14px">周报自动汇总工作流</b><div class="small muted">n8n + AI，素材自动汇总成周报初稿</div><div class="num" style="margin-top:8px;color:var(--flare)">45min → 10min</div><div class="actions"><span class="btn line sm">详情 →</span><span class="btn primary sm">领取模板</span></div></div>
+      <div class="mcard" data-k="小红书封面批量生成 设计 AI绘图"><div style="display:flex;justify-content:space-between"><span class="num">PRO-007</span><span class="badge lab">在线可玩</span></div><div class="thumb" style="margin-top:8px">截图</div><b style="font-size:14px">小红书封面批量生成</b><div class="small muted">一次生成 9 张同风格封面，选一张直接用</div><div class="num" style="margin-top:8px;color:var(--flare)">一张不到 1 分钟</div><div class="actions"><span class="btn line sm">在线体验</span><span class="btn primary sm">获取资料</span></div></div>
+      <div class="mcard" data-k="竞品评价分析 数据 电商 店铺"><div style="display:flex;justify-content:space-between"><span class="num">PRO-008</span><span class="badge">在线Demo</span></div><b style="display:block;margin-top:8px;font-size:14px">竞品评价分析器</b><div class="small muted">粘贴竞品评价，30 分钟出「用户在骂什么」作战表</div><div class="num" style="margin-top:8px">配套灵感 EXP-018</div><div class="actions"><span class="btn line sm">详情 →</span><span class="btn line sm">在线体验</span></div></div>
+      <div class="mcard" data-k="AI OCR 票据识别 批量 开源"><div style="display:flex;justify-content:space-between"><span class="num">PRO-009</span><span class="badge lab">在线可玩</span></div><b style="display:block;margin-top:8px;font-size:14px">票据批量识别助手</b><div class="small muted">发票/收据拍照 → 自动汇总成 Excel</div><div class="num" style="margin-top:8px">开源 · 可商用需授权</div><div class="actions"><span class="btn line sm">在线体验</span><span class="btn line sm">GitHub ↗</span></div></div>
+      <div class="mcard" data-k="网站监控 降价监控 提醒 小工具"><div style="display:flex;justify-content:space-between"><span class="num">PRO-010</span><span class="badge">维护中</span></div><b style="display:block;margin-top:8px;font-size:14px">页面变化监控器</b><div class="small muted">盯竞品价格/库存变化，变了就微信提醒你</div><div class="num" style="margin-top:8px">v1 · 排期重写</div><div class="actions"><span class="btn line sm">详情 →</span></div></div>
+      <div class="mcard" data-k="AI 起名 商铺起名 品牌名 Demo"><div style="display:flex;justify-content:space-between"><span class="num">PRO-011</span><span class="badge lab">在线可玩</span></div><b style="display:block;margin-top:8px;font-size:14px">店铺起名助手</b><div class="small muted">输入行业和风格，一次出 20 个能注册的名字</div><div class="num" style="margin-top:8px">新 · 本周上线</div><div class="actions"><span class="btn line sm">在线体验</span><span class="btn primary sm">获取资料</span></div></div>
+    </div>
+    <div class="empty-box" id="pro-empty" style="display:none"><div class="num">EMPTY-01</div><b style="display:block;margin:6px 0">没有匹配的产品</b><div class="small muted">换个关键词，或者<a class="btn ghost" onclick="clearBoard('pro-board')">清除筛选</a></div></div>
+    <div class="note-box" style="margin-top:20px;text-align:center"><b>想要一个不存在的工具？</b> <span class="small muted">微信聊，很多「小工具」3 天就能给你做出来 →</span> <a class="btn line sm" data-go="p-service-detail">定制开发</a></div>
+  </div>
+</div>
+
+<!-- ==================== 产品详情（含 MD 富文本） ==================== -->
+<div class="page" id="p-product-detail">
+  <div class="wrap"><div class="detail-wrap">
+    <div class="crumb" data-go="p-products">/products <b>· 简历一键重排器</b></div>
+    <div class="h1">简历一键重排器</div>
+    <div style="display:flex;gap:8px;margin-bottom:14px"><span class="badge lab">在线可玩</span><span class="badge">自研产品</span><span class="badge ghost">React</span><span class="badge ghost">Cloudflare</span></div>
+    <p class="muted">上传简历 + 目标岗位 JD，AI 按岗位重排重点、补关键词、改写一句话定位。</p>
+    <div class="thumb" style="aspect-ratio:21/9;margin:18px 0">产品大图 · 界面截图</div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:8px">
+      <a class="btn primary" onclick="openModal('add','group-res')">进群领资料包（含部署教程）</a>
+      <a class="btn line">在线体验 ↗</a>
+      <a class="btn ghost">查看源码 GitHub ↗</a>
+    </div>
+    <div class="metric-strip">
+      <div class="m"><div class="v">45min→10min</div><div class="small muted">改一版简历</div></div>
+      <div class="m"><div class="v">×2</div><div class="small muted">HR 初筛通过率（自测 200 份）</div></div>
+      <div class="m"><div class="v">0 元</div><div class="small muted">自部署完全免费</div></div>
+    </div>
+
+    <div class="sec-head" style="margin:26px 0 4px"><div><div class="num">CONTENT · Markdown 渲染</div><div class="t" style="font-size:20px">详细介绍（富文本）</div></div><span class="badge warm">后台粘贴 md 文档即可</span></div>
+    <div class="md">
+      <h2>它解决什么问题</h2>
+      <p>帮你改了 <b>30 份简历</b>之后我发现，大家的简历内容都不差，问题出在同一个地方：<i>重点全埋在第二屏</i>。HR 平均看一份简历 <code>8 秒</code>，第二屏等于不存在。</p>
+      <h2>功能清单</h2>
+      <ul>
+        <li>按 JD 自动重排项目经历重点</li>
+        <li>补齐岗位关键词（机器筛简历的关键）</li>
+        <li>生成一句话自我定位（可选 3 种风格）</li>
+        <li>导出 <b>Word / PDF</b> 排版不乱</li>
+      </ul>
+      <h2>实测数据</h2>
+      <table>
+        <tr><th>指标</th><th>改前</th><th>改后</th></tr>
+        <tr><td>HR 回复率</td><td>11%</td><td><b>26%</b></td></tr>
+        <tr><td>平均修改耗时</td><td>45 分钟</td><td><b>10 分钟</b></td></tr>
+      </table>
+      <blockquote>为什么做它：帮同学改了 30 份简历发现大家的问题都一样——内容不差，重点全埋在第二屏。于是写了个工具，一晚上的事。</blockquote>
+      <h3>部署要求</h3>
+      <p>任何支持静态托管的服务即可，<code>npm run build</code> 后上传 <code>dist/</code> 目录。</p>
+      <div class="imgbox">🖼 效果截图（md 里的图片也正常渲染）</div>
+    </div>
+
+    <div class="action-box">
+      <div><b>需要同款？资料包免费领</b><div class="small muted" style="margin-top:4px">包含：部署教程 · 提示词全文 · 修改记录</div></div>
+      <a class="btn primary" onclick="openModal('add','group-res')">进群领取</a>
+    </div>
+    <a class="card" data-go="p-idea-detail" style="display:block;margin:16px 0 40px"><span class="badge">相关场景</span><b style="display:block;margin-top:8px">用 AI 优化简历 → 看这个灵感的完整步骤</b></a>
+  </div></div>
+</div>
+
+<!-- ==================== 热点看板 ==================== -->
+<div class="page" id="p-hot">
+  <div class="wrap sec">
+    <div class="sec-head">
+      <div><div class="num">HOT-BOARD</div><div class="t">AI 热点</div><div class="d">每周盘点 · 说人话 · 值得跟的才写</div></div>
+      <a class="btn line sm" onclick="openModal('follow')">订阅每周盘点（公众号）</a>
+    </div>
+    <div class="searchbar"><span class="ic">⌕</span><input placeholder="搜热点标题 / 关键词…  实时过滤" oninput="boardFilter('hot-board',this)"><span class="cnt" id="hot-count">6 / 6 条</span></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px"><span class="chip on">全部</span><span class="chip">📰 热点速递</span><span class="chip">🔥 热门玩法</span><span class="chip" style="border-color:var(--flare);color:var(--flare)">只看 🔥4+</span></div>
+
+    <div class="masonry" id="hot-board">
+      <div class="week-label" style="column-span:all">本周 · 第 46 周</div>
+      <div class="mcard featured" data-k="gpt-6 astra 智能体 电脑操作 新闻"><div style="display:flex;gap:8px;align-items:center"><span class="badge hot">🔥4</span><span class="badge">新闻</span><span class="num">11-10 · 36氪</span></div><b style="display:block;margin:10px 0 6px;font-size:15px">GPT-6 Astra 开放电脑操作，智能体进入「替你干活」阶段</b><div class="note-box" style="padding:10px 12px;font-size:12.5px"><b>为什么关注：</b>不会用智能体的人，新一轮差距从这周开始拉开</div><div class="actions"><span class="btn line sm">读我的解读 →</span><span class="btn ghost small">原报道 ↗</span></div></div>
+      <div class="mcard" data-k="claude skills 技能包 社区 新闻"><div style="display:flex;gap:8px;align-items:center"><span class="badge hot">🔥3</span><span class="badge">新闻</span><span class="num">11-08 · 官方</span></div><b style="display:block;margin:10px 0 6px;font-size:14.5px">Claude Skills 上线一周，社区已出现 300+ 实用技能包</b><div class="small muted">「会调技能包」正在变成新的办公技能</div><div class="actions"><span class="btn line sm">读我的解读 →</span><span class="btn ghost small">原报道 ↗</span></div></div>
+      <div class="mcard" data-k="小红书封面 批量 ai绘图 玩法"><div style="display:flex;gap:8px;align-items:center"><span class="badge hot">🔥4</span><span class="badge new">玩法</span><span class="num">11-11 · 亲测</span></div><b style="display:block;margin:10px 0 6px;font-size:14.5px">3 步用 AI 批量做小红书封面（含模板提示词）</b><div class="small muted">零基础 · 做一张不到 1 分钟</div><div class="actions"><span class="btn primary sm">跟做 →</span><span class="btn line sm">领模板</span></div></div>
+      <div class="mcard" data-k="会议录音 待办 工作流 玩法 纪要"><div style="display:flex;gap:8px;align-items:center"><span class="badge hot">🔥3</span><span class="badge new">玩法</span><span class="num">11-09 · 亲测</span></div><b style="display:block;margin:10px 0 6px;font-size:14.5px">把会议录音一键变成待办清单的工作流</b><div class="small muted">录音 → 转写 → AI 提取行动项（带负责人）</div><div class="actions"><span class="btn primary sm">跟做 →</span><span class="btn line sm">装 Skill</span></div></div>
+      <div class="week-label" style="column-span:all">上周 · 第 45 周</div>
+      <div class="mcard" data-k="国产模型 降价 api 成本 新闻"><div style="display:flex;gap:8px;align-items:center"><span class="badge hot">🔥2</span><span class="badge">新闻</span><span class="num">11-05 · 量子位</span></div><b style="display:block;margin:10px 0 6px;font-size:14.5px">国产模型集体降价，API 价格进入「按分计」时代</b><div class="small muted">个人搭自动化的成本再降一个量级</div><div class="actions"><span class="btn line sm">读我的解读 →</span></div></div>
+      <div class="mcard" data-k="闲鱼 ai副业 接单 数据 玩法"><div style="display:flex;gap:8px;align-items:center"><span class="badge hot">🔥4</span><span class="badge new">玩法</span><span class="num">11-02 · 亲测</span></div><b style="display:block;margin:10px 0 6px;font-size:14.5px">闲鱼 AI 接单第一单实录：从挂链接到收 89 块</b><div class="small muted">含报价话术和避坑清单</div><div class="actions"><span class="btn primary sm">跟做 →</span><span class="btn line sm">读长文 ↗</span></div></div>
+    </div>
+    <div class="empty-box" id="hot-empty" style="display:none"><div class="num">EMPTY-01</div><b style="display:block;margin:6px 0">没有匹配的热点</b><a class="btn ghost" onclick="clearBoard('hot-board')">清除筛选</a></div>
+  </div>
+</div>
+
+<!-- ==================== 热点详情 ==================== -->
+<div class="page" id="p-hot-detail">
+  <div class="wrap"><div class="detail-wrap">
+    <div class="crumb" data-go="p-hot">/hot/news <b>· GPT-6 Astra</b></div>
+    <div style="display:flex;gap:8px;margin-bottom:8px"><span class="badge hot">🔥4</span><span class="badge">新闻</span><span class="num">2026-11-10 · 36氪</span></div>
+    <div class="h1">GPT-6 Astra 开放电脑操作，智能体进入「替你干活」阶段</div>
+    <div class="note-box"><b>为什么值得关注：</b>上一轮差距是「会不会用对话框」，这一轮是「会不会把一整件事交给它盯着」。不会用智能体的人，新一轮差距从这周开始拉开。</div>
+    <div class="md" style="margin:18px 0">
+      <h2>更新了什么</h2>
+      <ul><li>可以直接接管浏览器和本地应用完成多步任务</li><li>任务中途会停下来向你要关键确认</li><li>所有操作可回看、可撤销</li></ul>
+      <h2>我的观点</h2>
+      <p>别急着 All in，先把一件你每周都重复 <code>3 次</code>以上的活交给它跑两周，看它哪里能用、哪里会错——这比追新功能重要。</p>
+    </div>
+    <div class="term-box"><b style="font-family:var(--mono);font-size:12px;letter-spacing:1px">TRY IT · 最小实验</b><div class="small muted" style="margin:6px 0">今晚就能做：把「整理本周下载文件夹按类型归档」交给它，全程看着它点。你会很快知道边界在哪。</div><div class="copy-block"><div class="copy-head"><span>● 交给智能体的指令</span><button class="copy-btn" onclick="copied(this)">复制</button></div><div class="copy-body">打开我的下载文件夹，把文件按「文档/图片/安装包/其他」分四个子文件夹归档。每移动 10 个文件停下来，向我汇报一次进度。不要删除任何文件。</div></div></div>
+    <div style="margin:18px 0"><a class="btn ghost">查看原报道 ↗</a></div>
+    <div class="sec-head" style="margin:26px 0 10px"><div class="t" style="font-size:20px">马上用起来</div></div>
+    <div class="grid3">
+      <a class="card" data-go="p-resource-detail"><span class="badge">智能体</span><b style="display:block;margin-top:8px;font-size:14px">电脑操作智能体配置包</b><div class="small muted">装好就能用，含安全边界设置</div></a>
+      <a class="card" data-go="p-resource-detail"><span class="badge">Skills</span><b style="display:block;margin-top:8px;font-size:14px">文件夹整理 Skill</b><div class="small muted">上面实验的完整版</div></a>
+      <a class="card" data-go="p-idea-detail"><span class="badge">灵感</span><b style="display:block;margin-top:8px;font-size:14px">用智能体盯流程的正确姿势</b><div class="small muted">先给边界再给任务</div></a>
+    </div>
+    <div class="leadzone" style="margin:30px 0 40px;padding:26px"><div><b style="font-size:18px">每周 AI 盘点，公众号第一时间发</b><div class="small muted" style="margin-top:4px">只写值得跟的，不凑数</div></div><div style="display:flex;gap:14px;align-items:center"><div class="qr">公众号二维码</div><a class="btn primary sm" onclick="openModal('follow')">关注</a></div></div>
+  </div></div>
+</div>
+
+<!-- ==================== 灵感看板 ==================== -->
+<div class="page" id="p-ideas">
+  <div class="wrap sec">
+    <div class="sec-head"><div><div class="num">EXP-BOARD</div><div class="t">不知道 AI 能干嘛？</div><div class="d">搜一搜，或按身份/任务筛。每条都能直接抄作业。</div></div></div>
+    <div class="searchbar"><span class="ic">⌕</span><input placeholder="搜场景 / 痛点 / 工具…  实时过滤" oninput="boardFilter('idea-board',this)"><span class="cnt" id="idea-count">6 / 6 条</span></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px"><span class="badge warm" style="align-self:center">我是：</span><span class="chip on">全部</span><span class="chip">打工人</span><span class="chip">学生</span><span class="chip">自媒体人</span><span class="chip">宝妈</span><span class="chip">实体店主</span><span class="chip">开发者</span></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px"><span class="badge warm" style="align-self:center">要干：</span><span class="chip on">全部</span><span class="chip">写作</span><span class="chip">办公</span><span class="chip">设计</span><span class="chip">视频</span><span class="chip">数据</span><span class="chip">副业</span></div>
+
+    <div class="masonry" id="idea-board">
+      <div class="mcard featured" data-k="周报 写作 打工人 复盘 办公"><div style="display:flex;justify-content:space-between"><span class="num">EXP-012</span><span class="badge new">零基础</span></div><b style="display:block;margin:8px 0 4px;font-size:15px">用 AI 写周报：45 分钟 → 10 分钟</b><div class="small muted">你是不是每周五下午，对着空白周报文档发呆？</div><div class="copy-block" style="margin:10px 0 0"><div class="copy-head"><span>● 提示词预览</span><button class="copy-btn" onclick="copied(this)">复制</button></div><div class="copy-body" style="font-size:11px">基于以下材料写周报：本周完成 / 数据表现 / 问题与风险 / 下周计划…</div></div><div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px"><span class="mono" style="font-size:12px;color:var(--flare);font-weight:700">每天省 40 分钟</span><span><span class="badge">打工人</span><span class="badge">办公</span></span></div><div class="actions"><span class="btn line sm">完整步骤 →</span><span class="btn primary sm">复制提示词</span></div></div>
+      <div class="mcard" data-k="竞品评价 作战表 店主 数据 电商"><div style="display:flex;justify-content:space-between"><span class="num">EXP-018</span><span class="badge new">零基础</span></div><b style="display:block;margin:8px 0 4px;font-size:14.5px">用 AI 把竞品评价变成一张作战表</b><div class="small muted">你是不是想改详情页，却不知道用户到底在骂什么？</div><div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px"><span class="mono" style="font-size:12px;color:var(--flare);font-weight:700">30 分钟出作战表</span><span><span class="badge">实体店主</span></span></div><div class="actions"><span class="btn line sm">完整步骤 →</span><span class="btn primary sm">复制提示词</span></div></div>
+      <div class="mcard" data-k="会议录音 待办 skill 进阶 办公"><div style="display:flex;justify-content:space-between"><span class="num">EXP-023</span><span class="badge">进阶</span></div><b style="display:block;margin:8px 0 4px;font-size:14.5px">用 Claude Skill 把会议录音变成待办</b><div class="small muted">行动项自动带负责人和截止时间</div><div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px"><span class="mono" style="font-size:12px;color:var(--flare);font-weight:700">每次会省 20 分钟</span><span><span class="badge">打工人</span></span></div><div class="actions"><span class="btn line sm">完整步骤 →</span><span class="btn line sm">装 Skill</span></div></div>
+      <div class="mcard" data-k="小红书封面 批量 自媒体 设计 爆款"><div style="display:flex;justify-content:space-between"><span class="num">EXP-031</span><span class="badge new">零基础</span></div><b style="display:block;margin:8px 0 4px;font-size:14.5px">用 AI 批量做小红书封面（3 步）</b><div class="small muted">你是不是一篇笔记封面要磨一小时？</div><div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px"><span class="mono" style="font-size:12px;color:var(--flare);font-weight:700">一张不到 1 分钟</span><span><span class="badge">自媒体人</span><span class="badge">设计</span></span></div><div class="actions"><span class="btn line sm">完整步骤 →</span><span class="btn primary sm">复制提示词</span></div></div>
+      <div class="mcard" data-k="闲鱼 副业 接单 第一单 报价"><div style="display:flex;justify-content:space-between"><span class="num">EXP-034</span><span class="badge new">零基础</span></div><b style="display:block;margin:8px 0 4px;font-size:14.5px">第一单副业：从闲鱼 AI 接单开始</b><div class="small muted">你是不是想搞副业，但不知道第一单从哪来？</div><div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px"><span class="mono" style="font-size:12px;color:var(--flare);font-weight:700">第一单 89 元实录</span><span><span class="badge">打工人</span><span class="badge">副业</span></span></div><div class="actions"><span class="btn line sm">完整步骤 →</span><span class="btn line sm">读长文 ↗</span></div></div>
+      <div class="mcard" data-k="论文 速读 学习 学生 四层结构"><div style="display:flex;justify-content:space-between"><span class="num">EXP-037</span><span class="badge">进阶</span></div><b style="display:block;margin:8px 0 4px;font-size:14.5px">用 AI 读 50 页论文，只花 5 分钟</b><div class="small muted">文献一堆看不完？四层结构总结法</div><div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px"><span class="mono" style="font-size:12px;color:var(--flare);font-weight:700">5 分钟判断精读</span><span><span class="badge">学生</span><span class="badge">学习</span></span></div><div class="actions"><span class="btn line sm">完整步骤 →</span><span class="btn primary sm">复制提示词</span></div></div>
+    </div>
+    <div class="empty-box" id="idea-empty" style="display:none"><div class="num">EMPTY-01</div><b style="display:block;margin:6px 0">没有匹配的场景</b><div class="small muted">想要但没收录的场景，进「AI 交流群」提 →</div><a class="btn ghost" onclick="clearBoard('idea-board')">清除筛选</a></div>
+    <div class="note-box" style="margin-top:20px;text-align:center"><b>场景每周上新。</b> <span class="small muted">关注公众号第一时间收到 →</span> <a class="btn line sm" onclick="openModal('follow')">关注</a></div>
+  </div>
+</div>
+
+<!-- ==================== 灵感详情 ==================== -->
+<div class="page" id="p-idea-detail">
+  <div class="wrap"><div class="detail-wrap">
+    <div class="crumb" data-go="p-ideas">/ideas <b>· 用 AI 写周报</b></div>
+    <div style="display:flex;gap:8px;margin-bottom:8px"><span class="badge">打工人</span><span class="badge">办公</span><span class="badge new">零基础</span></div>
+    <div class="h1">用 AI 写周报：45 分钟 → 10 分钟</div>
+    <div class="metric-strip"><div class="m"><div class="v">45→10min</div><div class="small muted">每周五的周报</div></div><div class="m"><div class="v">0 成本</div><div class="small muted">用现有 AI 即可</div></div><div class="m"><div class="v">复制即用</div><div class="small muted">提示词在下方</div></div></div>
+    <div class="quote">你是不是也这样：每周五下午，回忆这周干了啥，写成流水账「做了A做了B明天做C」，发出去心里还没底。</div>
+    <p class="muted" style="margin:14px 0"><b style="color:var(--ink)">方案：</b>平时随手记 2 分钟素材，周五让 AI 按「本周完成 / 数据表现 / 问题与风险 / 下周计划」四段生成初稿，你只做一件事：核对数字、改措辞。</p>
+    <div class="sec-head" style="margin:24px 0 4px"><div class="t" style="font-size:20px">怎么做（5 步）</div></div>
+    <ol class="steps">
+      <li>每天下班前花 2 分钟，把当天做的事、数字、进展记进一个备忘录</li>
+      <li>周五把备忘录内容 + 本周聊天记录里的关键数据一起复制下来</li>
+      <li>粘贴进 AI 对话框，用下面的提示词</li>
+      <li>检查四段结构：数字对不对、下周计划是不是你真打算做的</li>
+      <li>改措辞（删掉 AI 味排比句）发出</li>
+    </ol>
+    <div class="copy-block"><div class="copy-head"><span>● 提示词 · 复制就能用</span><button class="copy-btn" onclick="copied(this)">复制提示词</button></div><div class="copy-body">基于以下素材，写一份本周工作报告。
+
+结构要求：
+1. 本周完成（按重要性排序，每条带量化结果）
+2. 数据表现（列出关键数字及环比）
+3. 问题与风险（说清楚卡在哪、需要什么支持）
+4. 下周计划（不超过 3 条，可执行）
+
+风格：简洁务实，用数字说话，不要空话套话，总长不超过 600 字。
+
+素材如下：
+【粘贴你的随手记】</div></div>
+    <div class="sec-head" style="margin:24px 0 10px"><div class="t" style="font-size:20px">用到的工具/资料</div></div>
+    <div class="grid3">
+      <a class="card" data-go="p-resource-detail"><span class="badge">提示词</span><b style="display:block;margin-top:8px;font-size:14px">周报提示词包 ×20</b><div class="small muted">按行业分好的 20 个变体</div></a>
+      <a class="card" data-go="p-resource-detail"><span class="badge">Skills</span><b style="display:block;margin-top:8px;font-size:14px">自动汇总 Skill</b><div class="small muted">素材自动从聊天记录提取</div></a>
+      <a class="card" data-go="p-hot-detail"><span class="badge">热点</span><b style="display:block;margin-top:8px;font-size:14px">智能体接管电脑</b><div class="small muted">下一步：连记录都自动</div></a>
+    </div>
+    <div style="display:flex;gap:10px;margin-top:14px"><a class="btn line sm">深度阅读 → 公众号文章</a><a class="btn line sm">看视频演示 ▶</a></div>
+    <div class="leadzone" style="margin:30px 0 40px;padding:26px"><div><b style="font-size:18px">这样的场景每周上新</b><div class="small muted" style="margin-top:4px">关注公众号第一时间收到 · 附完整提示词</div></div><div style="display:flex;gap:14px;align-items:center"><div class="qr">公众号二维码</div><a class="btn primary sm" onclick="openModal('follow')">关注</a></div></div>
+  </div></div>
+</div>
+
+<!-- ==================== 资料看板 ==================== -->
+<div class="page" id="p-resources">
+  <div class="wrap sec">
+    <div class="sec-head"><div><div class="num">RES-BOARD</div><div class="t">打破信息差的 AI 资料库</div><div class="d">都是我亲测在用的 · 资料包免费领 · 卡上直接领</div></div></div>
+    <div class="searchbar"><span class="ic">⌕</span><input placeholder="搜资料名 / 效果 / 标签…  实时过滤" oninput="boardFilter('res-board',this)"><span class="cnt" id="res-count">6 / 6 条</span></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px">
+      <span class="chip on">全部</span><span class="chip">提示词 86</span><span class="chip">Skills 24</span><span class="chip">智能体 18</span><span class="chip">工具·网站 45</span><span class="chip">开源项目 27</span>
+      <span class="chip" style="border-color:var(--lab);color:var(--lab-deep)">只看免费</span><span class="chip">国内可用</span>
+    </div>
+    <div class="masonry" id="res-board">
+      <div class="mcard featured" data-k="周报 提示词 模板 行业 免费"><div style="display:flex;gap:8px"><span class="badge">提示词</span><span class="badge hot">HOT</span></div><b style="display:block;margin:10px 0 4px;font-size:15px">周报提示词包 ×20</b><div class="small muted">按行业分好的周报模板，复制就能用</div><div style="color:var(--flare);font-size:13px;font-weight:700;margin:8px 0">多数人不知道：周报可以写成「数据复盘」</div><div class="checkline"><i>✓</i> 20 个行业模板</div><div class="checkline"><i>✓</i> 3 个反面案例</div><div class="actions"><span class="btn primary sm">领取</span><span class="btn line sm">复制模板</span><span class="btn line sm">详情 →</span></div></div>
+      <div class="mcard" data-k="会议纪要 skill 录音 待办 claude"><div style="display:flex;gap:8px"><span class="badge">Skills</span></div><b style="display:block;margin:10px 0 4px;font-size:14.5px">会议纪要 Skill</b><div class="small muted">录音转待办，带负责人和截止时间</div><div style="color:var(--flare);font-size:13px;font-weight:700;margin:8px 0">装一次，每场会自动生效</div><div class="actions"><span class="btn line sm">复制安装命令</span><span class="btn line sm">详情 →</span></div></div>
+      <div class="mcard" data-k="pdf 对话 工具 免费 国内 合同"><div style="display:flex;gap:8px"><span class="badge">工具·网站</span><span class="badge">免费</span><span class="badge">国内可用</span></div><b style="display:block;margin:10px 0 4px;font-size:14.5px">PDF 对话工具</b><div class="small muted">百页合同/论文丢进去直接问</div><div style="color:var(--flare);font-size:13px;font-weight:700;margin:8px 0">不用注册，打开就能用</div><div class="actions"><span class="btn line sm">直达 ↗</span><span class="btn line sm">详情 →</span></div></div>
+      <div class="mcard" data-k="提示词工程指南 开源 github 中文 教材"><div style="display:flex;gap:8px"><span class="badge">开源项目</span></div><b style="display:block;margin:10px 0 4px;font-size:14.5px">提示词工程指南</b><div class="small muted">GitHub 3w+ 星 · 中文版</div><div style="color:var(--flare);font-size:13px;font-weight:700;margin:8px 0">系统学提示词的免费教材</div><div class="actions"><span class="btn line sm">GitHub ↗</span><span class="btn line sm">详情 →</span></div></div>
+      <div class="mcard" data-k="文件夹整理 智能体 安全 归档 新"><div style="display:flex;gap:8px"><span class="badge">智能体</span><span class="badge new">NEW</span></div><b style="display:block;margin:10px 0 4px;font-size:14.5px">文件夹整理智能体</b><div class="small muted">按类型归档下载文件夹</div><div style="color:var(--flare);font-size:13px;font-weight:700;margin:8px 0">含安全边界设置（不会误删）</div><div class="actions"><span class="btn primary sm">领取</span><span class="btn line sm">详情 →</span></div></div>
+      <div class="mcard" data-k="小红书 标题 公式 提示词 爆款"><div style="display:flex;gap:8px"><span class="badge">提示词</span></div><b style="display:block;margin:10px 0 4px;font-size:14.5px">小红书爆款标题公式</b><div class="small muted">6 套标题模板 + 反例对照</div><div style="color:var(--flare);font-size:13px;font-weight:700;margin:8px 0">直接套模板出标题</div><div class="actions"><span class="btn line sm">复制</span><span class="btn line sm">详情 →</span></div></div>
+    </div>
+    <div class="empty-box" id="res-empty" style="display:none"><div class="num">EMPTY-01</div><b style="display:block;margin:6px 0">没有匹配的资料</b><a class="btn ghost" onclick="clearBoard('res-board')">清除筛选</a></div>
+    <div class="leadzone" style="margin-top:24px;padding:26px"><div><b style="font-size:18px">不想一条条看？</b><div class="small muted" style="margin-top:4px">进「前沿资料分享群」，每周新资料直接发群里</div></div><div style="display:flex;gap:14px;align-items:center"><div class="qr">个人微信二维码</div><a class="btn primary sm" onclick="openModal('add','group-res')">加微信进群</a></div></div>
+  </div>
+</div>
+
+<!-- ==================== 资料详情 ==================== -->
+<div class="page" id="p-resource-detail">
+  <div class="wrap"><div class="detail-wrap">
+    <div class="crumb" data-go="p-resources">/resources <b>· 周报提示词包</b></div>
+    <div style="display:flex;gap:8px;margin-bottom:8px"><span class="badge">提示词</span><span class="badge hot">HOT</span><span class="num">更新于 2 天前</span></div>
+    <div class="h1">周报提示词包 ×20</div>
+    <p class="muted">按行业分好的周报提示词模板，复制就能用。</p>
+    <div class="note-box" style="margin:16px 0"><b>为什么大多数人不知道：</b>周报不是「记录干了什么」，是「向上管理的数据面板」。这套模板把周报改成了「数据复盘」结构——领导看完知道你在推进什么、卡在哪。网上流传的模板大多还是流水账结构。</div>
+    <div class="action-box">
+      <div><b>领取方式</b><div class="small muted" style="margin:4px 0">资料包含：20 个行业模板 · 使用说明 · 3 个反面案例</div><div class="mono" style="color:var(--flare);font-weight:700;font-size:14px">进「前沿资料分享群」免费领</div></div>
+      <a class="btn primary" onclick="openModal('add','group-res')">进群领取</a>
+    </div>
+    <div class="copy-block"><div class="copy-head"><span>● 模板预览 · 互联网运营版</span><button class="copy-btn" onclick="copied(this)">复制</button></div><div class="copy-body">基于以下素材，写一份运营岗周报：
+1. 本周完成（带数据：曝光/涨粉/转化）
+2. 数据表现（环比 + 归因：涨跌各说清为什么）
+3. 问题与风险（流量瓶颈 / 内容疲态）
+4. 下周计划（不超过 3 条，每条可执行）
+
+素材：【粘贴随手记】</div></div>
+    <div class="sec-head" style="margin:22px 0 8px"><div class="t" style="font-size:20px">怎么用（3 步）</div></div>
+    <ol class="steps"><li>找到你行业的模板（包里有目录）</li><li>复制 → 粘贴你的素材</li><li>核对数字，删掉 AI 味排比句，发出</li></ol>
+    <div class="sec-head" style="margin:22px 0 10px"><div class="t" style="font-size:20px">相关灵感</div></div>
+    <div class="grid2">
+      <a class="card" data-go="p-idea-detail"><span class="badge">灵感</span><b style="display:block;margin-top:8px;font-size:14px">用 AI 写周报：45 分钟 → 10 分钟</b></a>
+      <a class="card" data-go="p-idea-detail"><span class="badge">灵感</span><b style="display:block;margin-top:8px;font-size:14px">把周报写成数据复盘</b></a>
+    </div>
+    <div class="leadzone" style="margin:30px 0 40px;padding:26px"><div><b style="font-size:18px">有 AI 问题？免费答疑</b><div class="small muted">微信直接问 · 顺带拉你进资料群</div></div><div style="display:flex;gap:14px;align-items:center"><div class="qr">个人微信二维码</div><a class="btn primary sm" onclick="openModal('add','qa')">加微信</a></div></div>
+  </div></div>
+</div>
+
+<!-- ==================== 内容矩阵 v2 ==================== -->
+<div class="page" id="p-media">
+  <div class="wrap sec">
+    <div class="sec-head"><div><div class="num">MEDIA-00</div><div class="t">阿维AI实验室 · 全平台内容</div><div class="d">每一期内容都能在这里搜到 · 每个平台都能一键直达</div></div></div>
+
+    <div class="grid4" style="grid-template-columns:repeat(4,1fr);margin-bottom:8px">
+      <div class="platcard"><div class="ic">💬</div><b>公众号 · 阿维AI实验室</b><div class="small muted">主阵地 · 86 篇</div><div class="qr">公众号二维码</div><a class="btn line sm">去主页 ↗</a></div>
+      <div class="platcard"><div class="ic">🎵</div><b>抖音 · @阿维AI实验室</b><div class="small muted">操作演示 · 42 条</div><div class="qr">抖音二维码</div><a class="btn line sm">去主页 ↗</a></div>
+      <div class="platcard"><div class="ic">📕</div><b>小红书 · @阿维AI实验室</b><div class="small muted">图文教程 · 68 条</div><div class="qr">小红书二维码</div><a class="btn line sm">去主页 ↗</a></div>
+      <div class="platcard"><div class="ic">⚡</div><b>快手 · @阿维AI实验室</b><div class="small muted">操作演示 · 21 条</div><div class="qr">快手二维码</div><a class="btn line sm">去主页 ↗</a></div>
+    </div>
+    <div class="grid4" style="grid-template-columns:repeat(4,1fr);margin-bottom:26px">
+      <div class="platcard"><div class="ic">📺</div><b>B站 · @阿维AI实验室</b><div class="small muted">长教程 · 15 条</div><div class="qr">B站二维码</div><a class="btn line sm">去主页 ↗</a></div>
+      <div class="platcard"><div class="ic">💻</div><b>GitHub · Person-HE</b><div class="small muted">全部开源</div><div class="qr">GitHub</div><a class="btn line sm">去主页 ↗</a></div>
+      <div class="platcard"><div class="ic">📝</div><b>个人博客</b><div class="small muted">person-he.github.io</div><div class="qr">博客</div><a class="btn line sm">去主页 ↗</a></div>
+      <div class="platcard" style="border-style:dashed;background:var(--panel-warm)"><div class="ic">📗</div><b>进群领更多</b><div class="small muted">资料群 · 交流群</div><div class="qr" style="border-style:dashed">群</div><a class="btn line sm" onclick="openModal('add','group-res')">加微信拉群</a></div>
+    </div>
+
+    <div class="searchbar"><span class="ic">⌕</span><input placeholder="搜标题 / 平台 / 主题…  实时过滤" oninput="boardFilter('media-board',this)"><span class="cnt" id="media-count">6 / 6 条</span></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px"><span class="chip on">全部</span><span class="chip">📰 公众号文章</span><span class="chip">🎵 抖音</span><span class="chip">📕 小红书</span><span class="chip">⚡ 快手</span><span class="chip">📺 B站</span></div>
+
+    <div class="masonry" id="media-board">
+      <div class="mcard" data-k="周报 数据复盘 公众号 文章 长文"><div style="display:flex;justify-content:space-between"><span class="num">ART-086</span><span class="badge">公众号</span></div><b style="display:block;margin:8px 0 4px;font-size:14.5px">我把周报写成了数据复盘，领导开始转发我的周报</b><div class="small muted">从流水账到结构化复盘的完整提示词 · 11-09</div><div class="actions"><span class="btn line sm">先看导读 →</span><span class="btn primary sm">去公众号 ↗</span></div></div>
+      <div class="mcard" data-k="闲鱼 接单 副业 实录 公众号"><div style="display:flex;justify-content:space-between"><span class="num">ART-085</span><span class="badge">公众号</span></div><b style="display:block;margin:8px 0 4px;font-size:14.5px">普通人第一单：闲鱼 AI 接单实录（赚了 89 块）</b><div class="small muted">从0到第一笔收入的全过程 · 11-02</div><div class="actions"><span class="btn line sm">先看导读 →</span><span class="btn primary sm">去公众号 ↗</span></div></div>
+      <div class="mcard" data-k="小红书封面 教程 视频 抖音 批量"><div class="thumb" style="margin:0 0 10px">▶ 封面 · 3步批量做封面</div><div style="display:flex;justify-content:space-between"><span class="num">VID-042</span><span class="badge">抖音</span></div><b style="display:block;margin:8px 0 4px;font-size:14px">3 步批量做小红书封面（实拍全程）</b><div class="small muted">播放 2.1w · 赞 860 · 11-11</div><div class="actions"><span class="btn primary sm">去抖音看 ▶</span></div></div>
+      <div class="mcard" data-k="会议 待办 skill 演示 b站长教程"><div class="thumb" style="margin:0 0 10px">▶ 封面 · Skill 实操</div><div style="display:flex;justify-content:space-between"><span class="num">VID-015</span><span class="badge">B站</span></div><b style="display:block;margin:8px 0 4px;font-size:14px">Claude Skills 上手：把重复工作装进技能包</b><div class="small muted">12 分钟长教程 · 11-08</div><div class="actions"><span class="btn primary sm">去B站看 ▶</span></div></div>
+      <div class="mcard" data-k="图文 封面模板 小红书 提示词"><div class="thumb" style="margin:0 0 10px">图 · 封面模板合集</div><div style="display:flex;justify-content:space-between"><span class="num">VID-068</span><span class="badge">小红书</span></div><b style="display:block;margin:8px 0 4px;font-size:14px">9 张同风格封面模板（提示词自取）</b><div class="small muted">收藏 1200+ · 11-06</div><div class="actions"><span class="btn primary sm">去小红书看</span></div></div>
+      <div class="mcard" data-k="工具配置 装工具 快手 演示"><div class="thumb" style="margin:0 0 10px">▶ 封面 · 配置实录</div><div style="display:flex;justify-content:space-between"><span class="num">VID-021</span><span class="badge">快手</span></div><b style="display:block;margin:8px 0 4px;font-size:14px">5 分钟装好 AI 工具（完整流程）</b><div class="small muted">11-01</div><div class="actions"><span class="btn primary sm">去快手看 ▶</span></div></div>
+    </div>
+    <div class="empty-box" id="media-empty" style="display:none"><div class="num">EMPTY-01</div><b style="display:block;margin:6px 0">没有匹配的内容</b><a class="btn ghost" onclick="clearBoard('media-board')">清除筛选</a></div>
+
+    <div class="sec-head" style="margin:36px 0 14px"><div><div class="num">GIFT-02</div><div class="t" style="font-size:20px">免费答疑 · 私域社群</div><div class="d">加了就能进，全程免费</div></div></div>
+    <div class="grid2">
+      <div class="groupcard"><div class="ic">📗</div><div style="flex:1"><b style="font-size:14px">前沿资料分享群</b><div class="small muted">每周资料 / 工具 / 提示词第一时间发群</div><div class="num" style="margin-top:4px">已 380+ 人</div></div><a class="btn line sm" onclick="openModal('add','group-res')">加微信拉群</a></div>
+      <div class="groupcard"><div class="ic">📘</div><div style="flex:1"><b style="font-size:14px">AI 交流群</b><div class="small muted">免费答疑 · 实操交流 · 不定时直播拆解</div><div class="num" style="margin-top:4px">已 520+ 人</div></div><a class="btn line sm" onclick="openModal('add','group-chat')">加微信拉群</a></div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== 桥页 ==================== -->
+<div class="page" id="p-bridge">
+  <div class="wrap"><div class="detail-wrap">
+    <div class="crumb" data-go="p-media">/media <b>· 公众号文章导读</b></div>
+    <div class="num" style="margin-bottom:6px">2026-11-09 · 阿维AI实验室</div>
+    <div class="h1">我把周报写成了数据复盘，领导开始转发我的周报</div>
+    <div class="thumb" style="margin:14px 0">文章头图</div>
+    <div class="fade-mask" style="padding-bottom:20px">
+      <p class="muted" style="margin-bottom:12px">写周报这件事，我干了三年都是流水账：「本周完成了 A 项目，推进了 B 需求，参加了 C 会议」。直到有一次我无意间看到领导把我的周报复制进月度汇报里，又删掉了大半——我才发现，我写的不是周报，是日记。</p>
+      <p class="muted" style="margin-bottom:12px">流水账的问题不是「写得少」，而是「没有视角」。领导想看的从来不是你干了什么，而是：业务在往哪走、卡在哪、需要他拍什么板。想通这一点后，我把周报改成了四段结构……</p>
+      <p class="muted">第一段不是「本周完成」，而是「本周推进」——每一条必须带量化结果。第二条是数据表现……</p>
+    </div>
+    <div class="action-box" style="grid-template-columns:1fr auto auto;justify-items:center">
+      <div><b>全文在公众号</b><div class="small muted" style="margin-top:4px">微信搜「阿维AI实验室」或扫码</div></div>
+      <div class="qr" style="width:96px;height:96px">公众号<br>二维码</div>
+      <a class="btn primary" onclick="openModal('follow')">去公众号阅读全文 ↗</a>
+    </div>
+    <div class="sec-head" style="margin:24px 0 10px"><div class="t" style="font-size:20px">站内还能看</div></div>
+    <div class="grid2">
+      <a class="card" data-go="p-idea-detail"><span class="badge">灵感</span><b style="display:block;margin-top:8px;font-size:14px">用 AI 写周报：45 分钟 → 10 分钟（步骤+提示词）</b></a>
+      <a class="card" data-go="p-resource-detail"><span class="badge">资料</span><b style="display:block;margin-top:8px;font-size:14px">周报提示词包 ×20（领取）</b></a>
+    </div>
+    <div style="margin:30px 0 40px"><a class="btn primary" onclick="openModal('add','qa')">有 AI 问题？免费答疑 →</a></div>
+  </div></div>
+</div>
+
+<!-- ==================== 服务列表 ==================== -->
+<div class="page" id="p-services">
+  <div class="wrap sec">
+    <div class="sec-head"><div><div class="num">SRV-LIST</div><div class="t">不想自己折腾？我来帮你</div><div class="d">明码标价 · 微信直达 · 验收不通过不收尾款</div></div></div>
+    <div class="masonry" style="columns:2">
+      <a class="card topline" data-go="p-service-detail" style="margin-bottom:16px"><div style="display:flex;justify-content:space-between;align-items:center"><span class="badge">工具配置</span><span class="mono" style="font-size:18px;font-weight:700;color:var(--flare)">9.9-29.9元</span></div><b style="display:block;margin:10px 0 4px;font-size:16px">AI 工具配置服务</b><div class="small muted">远程帮你安装、配置、调试各种 AI 工具</div><div class="quote" style="margin:8px 0 0;padding:8px 12px;font-size:12.5px">痛点：买了一堆 AI 账号，员工不会用，沦为摆设</div></a>
+      <a class="card topline" data-go="p-service-detail" style="margin-bottom:16px"><div style="display:flex;justify-content:space-between;align-items:center"><span class="badge">代做</span><span class="mono" style="font-size:18px;font-weight:700;color:var(--flare)">9.9-99元/件</span></div><b style="display:block;margin:10px 0 4px;font-size:16px">AI 成品代做</b><div class="small muted">你说需求，我出成品：PPT / 文案 / 图表 / 数据整理</div><div class="quote" style="margin:8px 0 0;padding:8px 12px;font-size:12.5px">痛点：不想学工具，只要结果</div></a>
+      <a class="card topline" data-go="p-service-detail" style="margin-bottom:16px"><div style="display:flex;justify-content:space-between;align-items:center"><span class="badge">自动化</span><span class="mono" style="font-size:18px;font-weight:700;color:var(--flare)">99-999元</span></div><b style="display:block;margin:10px 0 4px;font-size:16px">AI 自动化工作流</b><div class="small muted">把重复性工作交给 AI 自动完成：内容生产、报表、回复</div><div class="quote" style="margin:8px 0 0;padding:8px 12px;font-size:12.5px">痛点：每天都在做同样的事，看不到头</div></a>
+      <a class="card topline" data-go="p-service-detail" style="margin-bottom:16px"><div style="display:flex;justify-content:space-between;align-items:center"><span class="badge">企业</span><span class="mono" style="font-size:18px;font-weight:700;color:var(--flare)">3000元起</span></div><b style="display:block;margin:10px 0 4px;font-size:16px">企业 AI 落地搭建</b><div class="small muted">帮企业把 AI 用起来：不是概念，是落到工位上的工具</div><div class="quote" style="margin:8px 0 0;padding:8px 12px;font-size:12.5px">痛点：看了很多案例，不知道从自己业务哪里入手</div></a>
+      <a class="card topline" data-go="p-service-detail" style="margin-bottom:16px"><div style="display:flex;justify-content:space-between;align-items:center"><span class="badge">定制</span><span class="mono" style="font-size:18px;font-weight:700;color:var(--flare)">29.9元起</span></div><b style="display:block;margin:10px 0 4px;font-size:16px">定制开发</b><div class="small muted">针对你的具体场景量身定制 AI 解决方案</div><div class="quote" style="margin:8px 0 0;padding:8px 12px;font-size:12.5px">痛点：通用模板用不顺手，想要自己的</div></a>
+      <div class="groupcard" style="margin-bottom:16px;border-color:var(--note-line)"><div class="ic">💬</div><div style="flex:1"><b style="font-size:14px">先加群问问再决定</b><div class="small muted">免费答疑 · 看看别人的案例</div></div><a class="btn line sm" onclick="openModal('add','qa')">免费咨询</a></div>
+    </div>
+    <div class="note-box" style="text-align:center"><b>验收不通过不收尾款 · 全程透明报价 · 免费维护期</b></div>
+  </div>
+</div>
+
+<!-- ==================== 服务详情 ==================== -->
+<div class="page" id="p-service-detail">
+  <div class="wrap"><div class="detail-wrap">
+    <div class="crumb" data-go="p-services">/services <b>· 工具配置服务</b></div>
+    <div class="h1">AI 工具配置服务</div>
+    <div class="quote">你是不是也这样：看了一堆教程装 AI 工具，不是网络问题就是版本报错，折腾一晚上没跑起来。</div>
+    <div class="grid3" style="margin:20px 0">
+      <div class="card" style="text-align:center;cursor:default"><span class="badge">基础档</span><div class="mono" style="font-size:22px;font-weight:700;color:var(--flare);margin:8px 0">9.9 元</div><div class="small muted">单工具安装 + 跑通</div><div class="small muted">当日交付</div></div>
+      <div class="card" style="text-align:center;cursor:default;border-color:var(--flare)"><span class="badge hot">常用</span><div class="mono" style="font-size:22px;font-weight:700;color:var(--flare);margin:8px 0">19.9 元</div><div class="small muted">工具 + 插件 + 调优</div><div class="small muted">含 1 次远程演示</div></div>
+      <div class="card" style="text-align:center;cursor:default"><span class="badge">全套档</span><div class="mono" style="font-size:22px;font-weight:700;color:var(--flare);margin:8px 0">29.9 元</div><div class="small muted">多工具联动配置</div><div class="small muted">含图文教程</div></div>
+    </div>
+    <div class="sec-head" style="margin:22px 0 6px"><div class="t" style="font-size:20px">服务流程</div></div>
+    <ol class="steps"><li>加微信说需求（免费评估，不收费）</li><li>确认环境与工具版本</li><li>远程配置，跑通给你看</li><li>验收：你自己操作一遍</li><li>7 天内问题免费处理</li></ol>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0">
+      <div class="card" style="cursor:default"><b>交付方式</b><div class="small muted" style="margin-top:6px">远程协助（腾讯会议/向日葵）<br>周期：当日<br>修改：不限次直到跑通</div></div>
+      <div class="card" style="cursor:default;border-color:var(--lab)"><b style="color:var(--lab-deep)">保障承诺</b><div class="small muted" style="margin-top:6px">验收不通过不收尾款<br>交付后 7 天免费答疑<br>全程透明，不玩套路</div></div>
+    </div>
+    <div class="faq"><summary>我不会电脑基础，能用吗？</summary><p>可以。全程远程我操作，你只需要看着学一遍，最后验收。</p></div>
+    <div class="faq"><summary>需要翻墙的工具能配吗？</summary><p>只配置国内可用的方案，或提供合规中转方案。具体加微信聊。</p></div>
+    <div class="action-box" style="margin-bottom:16px">
+      <div><b>微信直达</b><div class="small muted" style="margin-top:4px">添加时请备注「装工具」，看到更容易通过</div></div>
+      <div style="display:flex;gap:14px;align-items:center"><div class="qr" style="width:96px;height:96px">个人微信<br>二维码</div><a class="btn primary" onclick="openModal('add')">加微信咨询</a></div>
+    </div>
+    <div class="grid2" style="margin-bottom:40px">
+      <div class="groupcard"><div class="ic">📘</div><div style="flex:1"><b style="font-size:14px">还没想好？先进交流群问问</b><div class="small muted">免费答疑 · 看别人怎么配的</div></div><a class="btn line sm" onclick="openModal('add','group-chat')">加微信拉群</a></div>
+      <div class="groupcard"><div class="ic">📗</div><div style="flex:1"><b style="font-size:14px">前沿资料分享群</b><div class="small muted">每周资料第一时间发群</div></div><a class="btn line sm" onclick="openModal('add','group-res')">加微信拉群</a></div>
+    </div>
+  </div></div>
+</div>
+
+<!-- ==================== 关于 ==================== -->
+<div class="page" id="p-about">
+  <div class="wrap sec">
+    <div style="display:grid;grid-template-columns:auto 1fr;gap:30px;align-items:center;margin-bottom:40px">
+      <div class="qr" style="width:150px;height:150px;border-radius:16px">头像</div>
+      <div>
+        <div class="h1" style="margin-bottom:6px">阿维 <span class="badge">AI 实践者 · 全栈开发者</span></div>
+        <p class="muted">教普通人把 AI 真正用起来。软件工程专业在读，一个人一支队伍：自己做产品、自己写教程、自己接单交付。这里所有内容都是我的公开实验记录。</p>
+        <div class="stats" style="margin-top:14px"><div><div class="v">12+</div><div class="l">在线产品</div></div><div><div class="v">200+</div><div class="l">免费资料</div></div><div><div class="v">46期</div><div class="l">AI周报</div></div><div><div class="v">1.2w</div><div class="l">公众号读者</div></div></div>
+      </div>
+    </div>
+    <div class="sec-head"><div class="t" style="font-size:20px">我在做什么</div></div>
+    <div class="grid4">
+      <a class="card" data-go="p-ideas"><span class="num">01</span><b style="display:block;margin-top:6px">AI 提效场景</b><div class="small muted">灵感库：按身份×任务找场景</div></a>
+      <a class="card" data-go="p-resources"><span class="num">02</span><b style="display:block;margin-top:6px">提示词与工具</b><div class="small muted">资料库：亲测清单免费领</div></a>
+      <a class="card" data-go="p-hot"><span class="num">03</span><b style="display:block;margin-top:6px">AI 热点解读</b><div class="small muted">周报：只写值得跟的</div></a>
+      <a class="card" data-go="p-services"><span class="num">04</span><b style="display:block;margin-top:6px">AI 副业路径</b><div class="small muted">从第一单到自动化服务</div></a>
+    </div>
+    <div class="sec-head" style="margin-top:40px"><div class="t" style="font-size:20px">为什么可以听我的</div></div>
+    <div class="note-box" style="margin-bottom:16px"><b>我的原则：</b>只发亲测有效的 · 资料全部免费领 · 拒绝画饼和套壳。我不会吹「AI 替代一切」，我承认自己也在学——但我发的每一条，都是我自己先跑通、有截图有数据的。</div>
+    <div style="max-width:640px"><div class="row-item" style="cursor:default"><span class="num">2024</span><div>开始把 AI 接进真实工作流，踩完新手四坑</div></div><div class="row-item" style="cursor:default"><span class="num">2025</span><div>上线第一批自研小工具；公众号「阿维AI实验室」开更</div></div><div class="row-item" style="cursor:default"><span class="num">2026</span><div>AI 周报更新 46 期；闲鱼/私域跑通服务闭环；本站上线</div></div></div>
+    <div class="sec-head" style="margin-top:40px"><div class="t" style="font-size:20px">全平台找得到我</div></div>
+    <div class="grid4">
+      <a class="card" style="text-align:center"><b style="font-size:13px">💬 公众号</b><div class="small muted">阿维AI实验室（主阵地）</div></a>
+      <a class="card" style="text-align:center"><b style="font-size:13px">🎵 抖音 / 快手</b><div class="small muted">操作演示短视频</div></a>
+      <a class="card" style="text-align:center"><b style="font-size:13px">📕 小红书 / B站</b><div class="small muted">图文 / 长教程</div></a>
+      <a class="card" style="text-align:center"><b style="font-size:13px">💻 GitHub / 博客</b><div class="small muted">Person-HE · 全部开源</div></a>
+    </div>
+    <div class="sec-head" style="margin-top:36px"><div><div class="num">GIFT-02</div><div class="t" style="font-size:20px">免费答疑 · 私域社群</div></div></div>
+    <div class="grid2">
+      <div class="groupcard"><div class="ic">📗</div><div style="flex:1"><b style="font-size:14px">前沿资料分享群</b><div class="small muted">每周资料 / 工具 / 提示词第一时间发群</div></div><a class="btn line sm" onclick="openModal('add','group-res')">加微信拉群</a></div>
+      <div class="groupcard"><div class="ic">📘</div><div style="flex:1"><b style="font-size:14px">AI 交流群</b><div class="small muted">免费答疑 · 有问题群里直接问</div></div><a class="btn line sm" onclick="openModal('add','group-chat')">加微信拉群</a></div>
+    </div>
+    <div class="leadzone" style="margin-top:24px"><div><b style="font-size:18px">认识一下？</b><div class="small muted" style="margin-top:4px">提问题 / 谈合作 / 进群，都在微信</div></div><div style="display:flex;gap:14px;align-items:center"><div class="qr">个人微信二维码</div><div><div class="mono small" style="margin-bottom:6px">微信号：HH****2323</div><a class="btn primary sm" onclick="openModal('add','qa')">加微信</a></div></div></div>
+  </div>
+</div>
+
+<!-- ==================== FOOTER ==================== -->
+<footer><div class="wrap">
+  <div class="cols">
+    <div><div class="logo" style="color:#fff">阿维<em>.</em>AI实验室</div><p style="font-size:12.5px;color:#A8A29E;margin-top:10px">教普通人把 AI 真正用起来。<br>只发亲测有效的 · 资料全部免费领 · 拒绝画饼。</p></div>
+    <div><h5>站内</h5><a data-go="p-products">产品与作品</a><a data-go="p-hot">AI 热点</a><a data-go="p-ideas">灵感库</a><a data-go="p-resources">资料库</a><a data-go="p-media">内容矩阵</a><a data-go="p-services">服务</a><a data-go="p-about">关于阿维</a></div>
+    <div><h5>全平台</h5><a>公众号 · 阿维AI实验室</a><a>抖音 / 快手 · @阿维AI实验室</a><a>小红书 / B站 · @阿维AI实验室</a><a>GitHub · Person-HE</a><a>博客 · person-he.github.io</a><a onclick="openModal('add','group-res')">📗 进群 · 前沿资料分享群</a><a onclick="openModal('add','group-chat')">📘 进群 · AI 交流群</a></div>
+    <div><h5>免费答疑 · 进群</h5><div style="display:flex;gap:12px;align-items:center"><div class="qr" style="width:86px;height:86px;border-color:#57534E">个人微信二维码</div><div><div class="small" style="color:#fff">备注「答疑」免费问</div><div class="mono small" style="color:var(--flare);margin:4px 0">回复「进群」拉你进群</div><a class="btn primary sm" onclick="openModal('add','qa')">加微信</a></div></div></div>
+  </div>
+  <div class="copy">© 2026 阿维 · 阿维AI实验室 · 本站为高保真原型演示</div>
+</div></footer>
+
+<!-- ==================== 弹窗 ==================== -->
+<div id="mask" onclick="if(event.target===this)closeModal()">
+  <div class="modal" id="m-add" style="display:none">
+    <span class="x" onclick="closeModal()">✕</span>
+    <h3>添加阿维微信</h3>
+    <div style="display:flex;gap:16px;align-items:center;margin-top:10px">
+      <div class="qr" style="flex-shrink:0">个人微信二维码</div>
+      <div>
+        <div class="small muted">微信号</div>
+        <div class="mono" style="font-weight:700;margin:2px 0 8px">HHX****2323 <span class="badge">点击复制</span></div>
+        <div class="small muted">选择来意（自动生成备注）：</div>
+        <div class="scene-chips">
+          <span class="chip" data-note="答疑 · 有个问题想问">💬 免费答疑</span>
+          <span class="chip on" data-note="来自网站 · 想进「前沿资料分享群」">📗 进资料群</span>
+          <span class="chip" data-note="来自网站 · 想进「AI 交流群」">📘 进交流群</span>
+          <span class="chip" data-note="来自网站 · 想咨询服务">🛠 咨询服务</span>
+        </div>
+        <div class="small muted" style="margin-top:8px">添加时请备注：</div>
+        <div class="code" id="note-text" style="font-size:12.5px">来自网站 · 想进「前沿资料分享群」</div>
+      </div>
+    </div>
+    <div class="small muted" style="margin-top:12px">带备注的请求更容易通过 · 通常 2 小时内回复</div>
+  </div>
+  <div class="modal" id="m-follow" style="display:none">
+    <span class="x" onclick="closeModal()">✕</span>
+    <h3>关注公众号「阿维AI实验室」</h3>
+    <div style="display:flex;gap:16px;align-items:center;margin-top:12px">
+      <div class="qr" style="flex-shrink:0">公众号二维码</div>
+      <div class="small muted">每周更新：<br>· AI 周报（周一）<br>· 新灵感场景（周三/五）<br>· 资料上新通知</div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ===== 页面路由 =====
+function show(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.toggle('on',p.id===id));
+  document.querySelectorAll('#proto-nav a[data-go]').forEach(a=>a.classList.toggle('on',a.dataset.go===id));
+  const map={'p-home':'p-home','p-products':'p-products','p-product-detail':'p-products','p-hot':'p-hot','p-hot-detail':'p-hot','p-ideas':'p-ideas','p-idea-detail':'p-ideas','p-resources':'p-resources','p-resource-detail':'p-resources','p-media':'p-media','p-bridge':'p-media','p-services':'p-services','p-service-detail':'p-services','p-about':'p-about'};
+  document.querySelectorAll('#site-nav nav a').forEach(a=>a.classList.toggle('on',map[id]===a.dataset.go));
+  window.scrollTo({top:0});
+}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-go]');if(t)show(t.dataset.go);});
+// ===== 看板：实时搜索过滤（真实实现同思路） =====
+function boardFilter(boardId,input){
+  const q=(input.value||'').trim().toLowerCase();
+  const cards=document.querySelectorAll('#'+boardId+' .mcard');
+  let shown=0;
+  cards.forEach(c=>{
+    const hit=!q||(c.dataset.k||'').toLowerCase().includes(q);
+    c.style.display=hit?'':'none';if(hit)shown++;
+  });
+  const cnt=document.getElementById(boardId.split('-')[0]+'-count');
+  if(cnt)cnt.textContent=shown+' / '+cards.length+' 条';
+  const emp=document.getElementById(boardId.split('-')[0]+'-empty');
+  if(emp)emp.style.display=shown===0?'':'none';
+}
+function clearBoard(boardId){
+  const page=boardId==='media-board'?'media':boardId.split('-')[0];
+  const input=document.querySelector('#p-'+page+' .searchbar input');
+  if(input){input.value='';boardFilter(boardId,input);}
+}
+function chipOn(c){if(c.parentElement){c.parentElement.querySelectorAll('.chip').forEach(x=>x.classList.remove('on'));c.classList.add('on');}}
+// ===== 弹窗 =====
+function openModal(m,scene){document.querySelectorAll('.modal').forEach(x=>x.style.display='none');document.getElementById('m-'+m).style.display='block';document.getElementById('mask').classList.add('on');
+  if(m==='add'){const chips=document.querySelectorAll('#m-add .scene-chips .chip');const target=[...chips].find(c=>c.dataset.note.includes(scene==='group-chat'?'交流群':scene==='group-res'?'资料群':scene==='qa'?'答疑':''));
+    if(target){chips.forEach(c=>c.classList.remove('on'));target.classList.add('on');document.getElementById('note-text').textContent=target.dataset.note;}}}
+function switchModal(m){openModal(m);}
+function closeModal(){document.getElementById('mask').classList.remove('on');}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+// 备注场景 chips 切换
+document.querySelectorAll('#m-add .scene-chips .chip').forEach(c=>c.addEventListener('click',()=>{
+  document.querySelectorAll('#m-add .scene-chips .chip').forEach(x=>x.classList.remove('on'));c.classList.add('on');
+  document.getElementById('note-text').textContent=c.dataset.note;}));
+// ===== 复制演示 =====
+function copied(btn){btn.textContent='已复制 ✓';btn.style.color='#4ADE80';setTimeout(()=>{btn.textContent=btn.textContent.includes('提示词')?'复制提示词':'复制';btn.style.color=''},1600);}
+</script>
+</body>
+</html>

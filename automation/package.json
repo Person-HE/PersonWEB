@@ -1,0 +1,15 @@
+{
+  "name": "personweb-automation",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "阿维网站 · 自动化采集子系统：从一手源采集 AI 热点 / AI 灵感 / 资料库 并写入草稿（draft）。零依赖，Node 20+ 直接跑。",
+  "scripts": {
+    "collect": "node src/index.mjs",
+    "dry": "node src/index.mjs --dry",
+    "probe": "node src/index.mjs --probe"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

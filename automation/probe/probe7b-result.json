@@ -1,0 +1,34 @@
+{
+  "skillsSh": {
+    "status": 200,
+    "bytes": 907172,
+    "nextData": false,
+    "apiHits": [],
+    "repoHits": [
+      "github.com/vercel-labs/skills",
+      "github.com/vercel-labs/skills",
+      "github.com/vercel-labs/skills",
+      "github.com/vercel-labs/skills"
+    ],
+    "title": "The Agent Skills Directory"
+  },
+  "awesomeMcp": {
+    "status": 200,
+    "bytes": 1588699,
+    "repoLinks": [
+      "github.com/punkpeye/awesome-mcp-clients",
+      "github.com/punkpeye/awesome-remote-mcp-servers",
+      "github.com/glama-ai/tool-definition-quality-score",
+      "github.com/inth3shadows/terse",
+      "github.com/402signalhq/402signal",
+      "github.com/GarphenGate/moltline-mcp",
+      "github.com/team886/findagent-mcp",
+      "github.com/BotHireAgent/BotHireMCPServer",
+      "github.com/neoninnovationlab/neon-mcp-gateway",
+      "github.com/daedalusdevelopmentgroup/ddg-agent-payable-services",
+      "github.com/forgemeshlabs/coinopai-mcp",
+      "github.com/forgemeshlabs/anomaly-mcp"
+    ],
+    "bulletLines": 4634
+  }
+}

@@ -1,0 +1,181 @@
+{
+  "fetchedAt": "2026-11-13T00:59:26.674Z",
+  "sources": {
+    "OpenAI Blog": {
+      "tier": "official",
+      "url": "https://openai.com/blog/rss.xml",
+      "ok": true,
+      "total": 1385,
+      "in48h": 6,
+      "latest": "Thu, 12 Nov 2026 20:00:00 GMT (5h前)",
+      "top": [
+        {
+          "title": "How Amplitude ships product improvements in 1–2 days with OpenAI",
+          "when": "5h前",
+          "url": ""
+        },
+        {
+          "title": "Gondola doubles revenue as its team builds more with Codex",
+          "when": "13h前",
+          "url": ""
+        },
+        {
+          "title": "Holiday Extras is rethinking what it can build with Codex",
+          "when": "15h前",
+          "url": ""
+        },
+        {
+          "title": "Supporting research on AI and children’s safety",
+          "when": "1d前",
+          "url": ""
+        },
+        {
+          "title": "Gilbert + Tobin rethinks the business of law with AI",
+          "when": "1d前",
+          "url": ""
+        }
+      ]
+    },
+    "Anthropic News": {
+      "tier": "official",
+      "url": "https://www.anthropic.com/news/rss.xml",
+      "ok": false,
+      "error": "HTTP 404"
+    },
+    "Google DeepMind": {
+      "tier": "official",
+      "url": "https://deepmind.google/blog/rss.xml",
+      "ok": false,
+      "error": "fetch failed"
+    },
+    "Mistral AI": {
+      "tier": "official",
+      "url": "https://mistral.ai/news/feed.xml",
+      "ok": false,
+      "error": "fetch failed"
+    },
+    "Hugging Face Blog": {
+      "tier": "official",
+      "url": "https://huggingface.co/blog/feed.xml",
+      "ok": false,
+      "error": "fetch failed"
+    },
+    "Reddit LocalLLaMA": {
+      "tier": "community",
+      "url": "https://www.reddit.com/r/LocalLLaMA/.rss",
+      "ok": false,
+      "error": "fetch failed"
+    },
+    "Reddit artificial": {
+      "tier": "community",
+      "url": "https://www.reddit.com/r/artificial/.rss",
+      "ok": false,
+      "error": "fetch failed"
+    },
+    "Lobsters": {
+      "tier": "community",
+      "url": "https://lobste.rs/rss",
+      "ok": true,
+      "total": 25,
+      "in48h": 25,
+      "latest": "Thu, 12 Nov 2026 18:36:19 -0600 (1h前)",
+      "top": [
+        {
+          "title": "Building my own ADS-B receiver",
+          "when": "1h前",
+          "url": ""
+        },
+        {
+          "title": "Futhark-J Bridge",
+          "when": "1h前",
+          "url": ""
+        },
+        {
+          "title": "JIT bitmap text rendering for microcontrollers",
+          "when": "1h前",
+          "url": ""
+        },
+        {
+          "title": "Secure Exclaves and Ambient Sensing",
+          "when": "2h前",
+          "url": ""
+        },
+        {
+          "title": "Let’s Write a PostScript Interpreter",
+          "when": "3h前",
+          "url": ""
+        }
+      ]
+    },
+    "arXiv cs.AI/CL": {
+      "tier": "research",
+      "url": "http://export.arxiv.org/api/query?search_query=cat:cs.AI+OR+cat:cs.CL&sortBy=submittedDate&sortOrder=descending&max_results=15",
+      "ok": true,
+      "total": 15,
+      "in48h": 0,
+      "latest": "2026-11-10T18:59:54Z (2d前)",
+      "top": [
+        {
+          "title": "Medical Image Segmentation: Foundation Model Adaptation versus Task-Specific Training",
+          "when": "2d前",
+          "url": "https://arxiv.org/abs/2611.14519v1"
+        },
+        {
+          "title": "Toward Foundation Detection Models via Example-Based Grounding in EM-DETR",
+          "when": "2d前",
+          "url": "https://arxiv.org/abs/2611.14518v1"
+        },
+        {
+          "title": "AutoScaffold: AI-Guided Scaffolding for Reinforcement Learning of Language Models",
+          "when": "2d前",
+          "url": "https://arxiv.org/abs/2611.14515v1"
+        },
+        {
+          "title": "Contrastive Discovery: Open-Ended Scientific Discovery over Competing Explanations",
+          "when": "2d前",
+          "url": "https://arxiv.org/abs/2611.14514v1"
+        },
+        {
+          "title": "Comparative Analysis of Agent Evaluation Frameworks: Stability, Detection, and Discovery in Enterprise Analytics Agents",
+          "when": "2d前",
+          "url": "https://arxiv.org/abs/2611.14493v1"
+        }
+      ]
+    },
+    "量子位": {
+      "tier": "media",
+      "url": "https://www.qbitai.com/feed",
+      "ok": true,
+      "total": 10,
+      "in48h": 10,
+      "latest": "Thu, 12 Nov 2026 11:36:20 +0000 (13h前)",
+      "top": [
+        {
+          "title": "多模态“源神”！MiniMax开源SOTA生图模型，原生4K，一张两毛",
+          "when": "13h前",
+          "url": ""
+        },
+        {
+          "title": "从通用大模型到学习过程智能，AI如何真正进入课堂？",
+          "when": "14h前",
+          "url": ""
+        },
+        {
+          "title": "Anthropic启动IPO路演，估值已缩水6000亿美元",
+          "when": "15h前",
+          "url": ""
+        },
+        {
+          "title": "马斯克Grok泄露自家机密！SpaceX特斯拉工资绩效全曝光",
+          "when": "15h前",
+          "url": ""
+        },
+        {
+          "title": "让AI真正懂业务：璇玑如何成为企业AI的语义基础设施",
+          "when": "15h前",
+          "url": ""
+        }
+      ]
+    }
+  }
+}

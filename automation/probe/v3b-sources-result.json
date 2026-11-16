@@ -1,0 +1,115 @@
+[
+  {
+    "q": "SKILL.md in:path stars>500",
+    "ok": true,
+    "total": 32,
+    "n": 3,
+    "sample": [
+      {
+        "full_name": "microsoft/SkillOpt",
+        "stars": 19080,
+        "desc": "SkillOpt is a text-space optimizer that trains reu"
+      },
+      {
+        "full_name": "wasp-lang/open-saas",
+        "stars": 16319,
+        "desc": "A 100% free modern JS SaaS boilerplate (React, Nod"
+      },
+      {
+        "full_name": "SnailSploit/Claude-Red",
+        "stars": 10907,
+        "desc": "claude-red is a curated library of offensive secur"
+      }
+    ]
+  },
+  {
+    "q": "topic:claude-skills stars>1000",
+    "ok": true,
+    "total": 145,
+    "n": 3,
+    "sample": [
+      {
+        "full_name": "thedotmack/claude-mem",
+        "stars": 117125,
+        "desc": "Persistent Context Across Sessions for Every Agent"
+      },
+      {
+        "full_name": "paperclipai/paperclip",
+        "stars": 113937,
+        "desc": "The open-source app everyone uses to manage agents"
+      },
+      {
+        "full_name": "tt-a1i/archify",
+        "stars": 96448,
+        "desc": "Turn any idea, plan, or codebase into a beautiful "
+      }
+    ]
+  },
+  {
+    "q": "topic:prompt-engineering stars>1000",
+    "ok": true,
+    "total": 176,
+    "n": 3,
+    "sample": [
+      {
+        "full_name": "DietrichGebert/ponytail",
+        "stars": 190944,
+        "desc": "Makes your AI agent think like the laziest senior "
+      },
+      {
+        "full_name": "f/prompts.chat",
+        "stars": 177365,
+        "desc": "f.k.a. Awesome ChatGPT Prompts. Share, discover, a"
+      },
+      {
+        "full_name": "microsoft/generative-ai-for-beginners",
+        "stars": 123513,
+        "desc": "21 Lessons, Get Started Building with Generative A"
+      }
+    ]
+  },
+  {
+    "q": "topic:ai-agents created>2026-10-01",
+    "ok": true,
+    "total": 37476,
+    "n": 3,
+    "sample": [
+      {
+        "full_name": "KKKKhazix/agent-autoloop",
+        "stars": 5340,
+        "desc": "让你的命令行 Agent 在后台自己接活、自己跟进到底；平时不烦你，遇到拿不准的事才发卡片找你拍板。"
+      },
+      {
+        "full_name": "Leonxlnx/earshot",
+        "stars": 4831,
+        "desc": "Ears for coding agents: let AI hear, review and ma"
+      },
+      {
+        "full_name": "vAPI-Network/vapi-network",
+        "stars": 4599,
+        "desc": "Buyer-controlled client for x402 API payments in U"
+      }
+    ]
+  },
+  {
+    "q": "awesome-claude-skills README",
+    "ok": true,
+    "repoLinksFound": 8,
+    "sample": [
+      "github.com/anthropics/skills",
+      "github.com/anthropics/claude-plugins-official",
+      "github.com/anthropics/claude-plugins-community",
+      "github.com/anthropics/claude-code",
+      "github.com/anthropics/claude-code-action",
+      "github.com/anthropics/claude-agent-sdk-python",
+      "github.com/anthropics/claude-agent-sdk-typescript",
+      "github.com/wshobson/agents"
+    ]
+  },
+  {
+    "q": "anthropics/skills SKILL.md frontmatter",
+    "ok": true,
+    "fields": [],
+    "sample": {}
+  }
+]

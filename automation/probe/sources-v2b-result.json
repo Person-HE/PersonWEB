@@ -1,0 +1,524 @@
+{
+  "fetchedAt": "2026-11-14T04:03:36.867Z",
+  "retry": [
+    {
+      "name": "机器之心",
+      "url": "https://www.jiqizhixin.com/rss.xml",
+      "kind": "rss",
+      "ok": true,
+      "status": 200,
+      "ct": "text/html",
+      "bytes": 7251,
+      "error": "未解析到 item/entry（可能返回 HTML）",
+      "itemCount": 0,
+      "fields": [],
+      "sample": {
+        "title": "",
+        "link": "",
+        "date": ""
+      }
+    },
+    {
+      "name": "机器之心",
+      "url": "https://www.jiqizhixin.com/feed",
+      "kind": "rss",
+      "ok": false,
+      "status": 404,
+      "ct": "text/html",
+      "bytes": 408292,
+      "error": null,
+      "itemCount": null,
+      "fields": [],
+      "sample": null
+    },
+    {
+      "name": "36氪",
+      "url": "https://36kr.com/feed-newsflash",
+      "kind": "rss",
+      "ok": true,
+      "status": 200,
+      "ct": "text/html",
+      "bytes": 25258,
+      "error": "未解析到 item/entry（可能返回 HTML）",
+      "itemCount": 0,
+      "fields": [],
+      "sample": {
+        "title": "",
+        "link": "",
+        "date": ""
+      }
+    },
+    {
+      "name": "36氪",
+      "url": "https://36kr.com/feed-newsflash.xml",
+      "kind": "rss",
+      "ok": true,
+      "status": 200,
+      "ct": "text/html",
+      "bytes": 25258,
+      "error": "未解析到 item/entry（可能返回 HTML）",
+      "itemCount": 0,
+      "fields": [],
+      "sample": {
+        "title": "",
+        "link": "",
+        "date": ""
+      }
+    },
+    {
+      "name": "TLDR AI",
+      "url": "https://tldr.tech/rss/ai",
+      "kind": "rss",
+      "ok": true,
+      "status": 200,
+      "ct": "text/xml",
+      "bytes": 7843,
+      "error": null,
+      "itemCount": 20,
+      "fields": [
+        "category",
+        "dc:creator",
+        "guid",
+        "item",
+        "link",
+        "pubdate",
+        "title"
+      ],
+      "sample": {
+        "title": "Jensen Huang resigns 💼, SpaceX Tesla merger progress 🤝, state of slop 👨‍💻",
+        "link": "https://tldr.tech/tech/2026-11-13",
+        "date": "Fri, 13 Nov 2026 00:00:00 GMT"
+      }
+    },
+    {
+      "name": "TLDR AI",
+      "url": "https://tldr.tech/ai/rss.xml",
+      "kind": "rss",
+      "ok": false,
+      "status": 404,
+      "ct": "text/html",
+      "bytes": 25534,
+      "error": null,
+      "itemCount": null,
+      "fields": [],
+      "sample": null
+    },
+    {
+      "name": "LangChain Blog",
+      "url": "https://blog.langchain.com/rss/",
+      "kind": "rss",
+      "ok": true,
+      "status": 200,
+      "ct": "text/html",
+      "bytes": 224290,
+      "error": "未解析到 item/entry（可能返回 HTML）",
+      "itemCount": 0,
+      "fields": [],
+      "sample": {
+        "title": "",
+        "link": "",
+        "date": ""
+      }
+    },
+    {
+      "name": "LangChain Changelog",
+      "url": "https://changelog.langchain.com/rss",
+      "kind": "rss",
+      "ok": true,
+      "status": 200,
+      "ct": "text/html",
+      "bytes": 1137642,
+      "error": "未解析到 item/entry（可能返回 HTML）",
+      "itemCount": 0,
+      "fields": [],
+      "sample": {
+        "title": "",
+        "link": "",
+        "date": ""
+      }
+    },
+    {
+      "name": "Import AI",
+      "url": "https://importai.net/feed",
+      "kind": "rss",
+      "ok": true,
+      "status": 200,
+      "ct": "application/rss+xml",
+      "bytes": 253868,
+      "error": null,
+      "itemCount": 10,
+      "fields": [
+        "a",
+        "br",
+        "category",
+        "comments",
+        "content:encoded",
+        "dc:creator",
+        "description",
+        "em",
+        "guid",
+        "img",
+        "item",
+        "li",
+        "link",
+        "p",
+        "post-id",
+        "pubdate",
+        "slash:comments",
+        "span",
+        "strong",
+        "title",
+        "ul",
+        "wfw:commentrss"
+      ],
+      "sample": {
+        "title": "Import AI 480: Self-sustaining space economies; AI for science progress, and Meta builds perfect han",
+        "link": "https://jack-clark.net/2026/11/09/import-ai-480-self-sustaining-space-economies-ai-for-science-progr",
+        "date": "Mon, 09 Nov 2026 13:31:34 +0000"
+      }
+    },
+    {
+      "name": "Import AI",
+      "url": "https://importai.substack.com/feed/",
+      "kind": "rss",
+      "ok": false,
+      "status": null,
+      "error": "fetch failed",
+      "itemCount": null,
+      "fields": [],
+      "sample": null
+    },
+    {
+      "name": "Ben's Bites",
+      "url": "https://bensbites.com/feed",
+      "kind": "rss",
+      "ok": true,
+      "status": 200,
+      "ct": "application/xml",
+      "bytes": 576717,
+      "error": null,
+      "itemCount": 20,
+      "fields": [
+        "a",
+        "button",
+        "content:encoded",
+        "dc:creator",
+        "description",
+        "div",
+        "enclosure",
+        "figcaption",
+        "figure",
+        "form",
+        "g",
+        "guid",
+        "h4",
+        "hr",
+        "img",
+        "input",
+        "item",
+        "li",
+        "line",
+        "link",
+        "ol",
+        "p",
+        "path",
+        "picture",
+        "polyline",
+        "pubdate",
+        "source",
+        "strong",
+        "svg",
+        "title"
+      ],
+      "sample": {
+        "title": "To the man with AI, everything looks like a task",
+        "link": "https://www.bensbites.com/p/to-the-man-with-ai-everything-looks",
+        "date": "Thu, 12 Nov 2026 14:03:11 GMT"
+      }
+    },
+    {
+      "name": "The Neuron",
+      "url": "https://www.theneurondaily.com/rss",
+      "kind": "rss",
+      "ok": false,
+      "status": 403,
+      "ct": "text/html",
+      "bytes": 5880,
+      "error": null,
+      "itemCount": null,
+      "fields": [],
+      "sample": null
+    },
+    {
+      "name": "AlphaSignal",
+      "url": "https://alphasignal.ai/feed",
+      "kind": "rss",
+      "ok": false,
+      "status": 404,
+      "ct": "text/html",
+      "bytes": 22375,
+      "error": null,
+      "itemCount": null,
+      "fields": [],
+      "sample": null
+    },
+    {
+      "name": "Hugging Face Blog",
+      "url": "https://huggingface.co/blog/rss.xml",
+      "kind": "rss",
+      "ok": false,
+      "status": null,
+      "error": "fetch failed",
+      "itemCount": null,
+      "fields": [],
+      "sample": null
+    },
+    {
+      "name": "AIBase",
+      "url": "https://www.aibase.com/rss",
+      "kind": "rss",
+      "ok": false,
+      "status": 404,
+      "ct": "text/html",
+      "bytes": 17041,
+      "error": null,
+      "itemCount": null,
+      "fields": [],
+      "sample": null
+    },
+    {
+      "name": "AIBase",
+      "url": "https://www.aibase.com/zh/feed",
+      "kind": "rss",
+      "ok": false,
+      "status": 404,
+      "ct": "text/html",
+      "bytes": 14850,
+      "error": null,
+      "itemCount": null,
+      "fields": [],
+      "sample": null
+    },
+    {
+      "name": "Google Research",
+      "url": "https://research.google/blog/rss.xml",
+      "kind": "rss",
+      "ok": false,
+      "status": null,
+      "error": "fetch failed",
+      "itemCount": null,
+      "fields": [],
+      "sample": null
+    },
+    {
+      "name": "MCP servers README",
+      "url": "https://raw.githubusercontent.com/modelcontextprotocol/servers/main/README.md",
+      "kind": "raw",
+      "ok": false,
+      "status": null,
+      "error": "This operation was aborted",
+      "itemCount": null,
+      "fields": [],
+      "sample": null
+    },
+    {
+      "name": "anthropics/skills README",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/README.md",
+      "kind": "raw",
+      "ok": true,
+      "status": 200,
+      "ct": "text/plain",
+      "bytes": 5547,
+      "error": null,
+      "itemCount": 13,
+      "fields": [],
+      "sample": {
+        "head": "> **Note:** This repository contains Anthropic's implementation of skills for Claude. For information about the Agent Skills standard, see [agentskills.io](http"
+      }
+    }
+  ],
+  "deep": {
+    "n8n-template-detail-11807": {
+      "url": "https://api.n8n.io/api/templates/11807",
+      "ok": false,
+      "status": 404,
+      "error": null,
+      "topKeys": [],
+      "sub": {},
+      "sample": null
+    },
+    "n8n-template-workflow-11807": {
+      "url": "https://api.n8n.io/api/templates/11807/workflow",
+      "ok": false,
+      "status": 404,
+      "error": null,
+      "topKeys": [],
+      "sub": {},
+      "sample": null
+    },
+    "bilibili-view-aid170001": {
+      "url": "https://api.bilibili.com/x/web-interface/view?aid=170001",
+      "ok": true,
+      "status": 200,
+      "error": null,
+      "topKeys": [
+        "code",
+        "message",
+        "ttl",
+        "data"
+      ],
+      "sub": {
+        "data": [
+          "bvid",
+          "aid",
+          "videos",
+          "tid",
+          "tid_v2",
+          "tname",
+          "tname_v2",
+          "copyright",
+          "pic",
+          "title",
+          "pubdate",
+          "ctime",
+          "desc",
+          "desc_v2",
+          "state",
+          "duration",
+          "rights",
+          "owner",
+          "stat",
+          "argue_info",
+          "dynamic",
+          "cid",
+          "dimension",
+          "premiere",
+          "teenage_mode",
+          "is_chargeable_season",
+          "is_story",
+          "is_upower_exclusive",
+          "is_upower_play",
+          "is_upower_preview",
+          "enable_vt",
+          "vt_display",
+          "is_upower_exclusive_with_qa",
+          "is_hua_sheng",
+          "no_cache",
+          "pages",
+          "subtitle",
+          "is_season_display",
+          "user_garb",
+          "honor_reply",
+          "like_icon",
+          "need_jump_bv",
+          "disable_show_up_info",
+          "is_story_play",
+          "is_view_self"
+        ],
+        "data.desc_v2": "[array 1]",
+        "data.rights": [
+          "bp",
+          "elec",
+          "download",
+          "movie",
+          "pay",
+          "hd5",
+          "no_reprint",
+          "autoplay",
+          "ugc_pay",
+          "is_cooperation",
+          "ugc_pay_preview",
+          "no_background",
+          "clean_mode",
+          "is_stein_gate",
+          "is_360",
+          "no_share",
+          "arc_pay",
+          "free_watch"
+        ],
+        "data.owner": [
+          "mid",
+          "name",
+          "face"
+        ],
+        "data.stat": [
+          "aid",
+          "view",
+          "danmaku",
+          "reply",
+          "favorite",
+          "coin",
+          "share",
+          "now_rank",
+          "his_rank",
+          "like",
+          "dislike",
+          "evaluation",
+          "vt"
+        ],
+        "data.argue_info": [
+          "argue_msg",
+          "argue_type",
+          "argue_link"
+        ],
+        "data.dimension": [
+          "width",
+          "height",
+          "rotate"
+        ],
+        "data.pages": "[array 10]",
+        "data.subtitle": [
+          "allow_submit",
+          "list"
+        ],
+        "data.user_garb": [
+          "url_image_ani_cut"
+        ],
+        "data.honor_reply": [
+          "honor"
+        ]
+      },
+      "sample": "{\"code\":0,\"message\":\"OK\",\"ttl\":1,\"data\":{\"bvid\":\"BV17x411w7KC\",\"aid\":170001,\"videos\":10,\"tid\":193,\"tid_v2\":2017,\"tname\":\"\",\"tname_v2\":\"\",\"copyright\":2,\"pic\":\"http://i2.hdslb.com/bfs/archive/1ada8c32a9d168e4b2ee3e010f24789ba3353785.jpg\",\"title\":\"【MV】保加利亚妖王AZIS视频合辑\",\"pubdate\":1320850533,\"ctime\":149738"
+    },
+    "bilibili-stat-vmid2": {
+      "url": "https://api.bilibili.com/x/relation/stat?vmid=2",
+      "ok": true,
+      "status": 200,
+      "error": null,
+      "topKeys": [
+        "code",
+        "message",
+        "ttl",
+        "data"
+      ],
+      "sub": {
+        "data": [
+          "mid",
+          "following",
+          "whisper",
+          "black",
+          "follower",
+          "fans_medal_toast",
+          "fans_effect"
+        ]
+      },
+      "sample": "{\"code\":0,\"message\":\"OK\",\"ttl\":1,\"data\":{\"mid\":2,\"following\":430,\"whisper\":0,\"black\":0,\"follower\":1438087,\"fans_medal_toast\":null,\"fans_effect\":null}}"
+    },
+    "github-trees-anthropics-skills": {
+      "url": "https://api.github.com/repos/anthropics/skills/git/trees/main?recursive=1",
+      "ok": true,
+      "status": 200,
+      "error": null,
+      "topKeys": [
+        "sha",
+        "url",
+        "tree",
+        "truncated"
+      ],
+      "sub": {
+        "tree": "[array 542] firstKeys=path,mode,type,sha,url"
+      },
+      "sample": "{\"sha\":\"2c5958ecac7cee2b583967a2c4981d0f4a75c579\",\"url\":\"https://api.github.com/repos/anthropics/skills/git/trees/2c5958ecac7cee2b583967a2c4981d0f4a75c579\",\"tree\":[{\"path\":\".claude-plugin\",\"mode\":\"040000\",\"type\":\"tree\",\"sha\":\"3b43ef818bb86902fb0b95119dc089eed1f3aec2\",\"url\":\"https://api.github.com/re"
+    }
+  }
+}

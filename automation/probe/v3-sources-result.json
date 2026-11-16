@@ -1,0 +1,263 @@
+{
+  "probedAt": "2026-11-15T01:03:46.650Z",
+  "total": 15,
+  "ok": 9,
+  "failed": 6,
+  "results": [
+    {
+      "module": "hotspots",
+      "name": "arXiv API (cs.AI/new)",
+      "kind": "xml",
+      "ok": true,
+      "status": 200,
+      "itemCount": 2,
+      "fields": [
+        "id",
+        "title",
+        "summary",
+        "published",
+        "author",
+        "category",
+        "arxiv:doi",
+        "arxiv:primary_category"
+      ],
+      "sample": {
+        "title": "AgentSSL: Can MLE Agents Leverage Unlabeled Data?",
+        "note": "Atom XML，含 title/summary/published/author/category/arXiv id；无互动量"
+      }
+    },
+    {
+      "module": "hotspots",
+      "name": "HF Daily Papers API",
+      "kind": "json",
+      "ok": false,
+      "status": 0,
+      "error": "fetch failed"
+    },
+    {
+      "module": "inspiration",
+      "name": "HF Spaces API (likes)",
+      "kind": "json",
+      "ok": false,
+      "status": 0,
+      "error": "fetch failed"
+    },
+    {
+      "module": "inspiration",
+      "name": "HN Algolia (Show HN)",
+      "kind": "json",
+      "ok": true,
+      "status": 200,
+      "itemCount": 13341,
+      "fields": [
+        "objectID",
+        "title",
+        "url",
+        "points",
+        "num_comments",
+        "author",
+        "created_at",
+        "story_text"
+      ],
+      "sample": {
+        "title": "Show HN: DeepSeek V3 in ~200 lines of pure Jax",
+        "points": 163,
+        "num_comments": 8
+      }
+    },
+    {
+      "module": "inspiration",
+      "name": "Reddit r/aivideo",
+      "kind": "json",
+      "ok": false,
+      "status": 0,
+      "error": "fetch failed"
+    },
+    {
+      "module": "hotspots",
+      "name": "OpenAI News RSS",
+      "kind": "rss",
+      "ok": true,
+      "status": 200,
+      "itemCount": 1387,
+      "fields": [
+        "title",
+        "link",
+        "pubDate",
+        "description",
+        "guid",
+        "category"
+      ],
+      "sample": {
+        "title": "OpenAI News",
+        "link": "https://openai.com/news",
+        "pubDate": "Fri, 13 Nov 2026 15:00:00 GMT",
+        "description": "The OpenAI blog",
+        "guid": "https://openai.com/index/introducing-chatgpt-wallet",
+        "category": "Product"
+      }
+    },
+    {
+      "module": "hotspots",
+      "name": "Google DeepMind RSS",
+      "kind": "rss",
+      "ok": true,
+      "status": 200,
+      "itemCount": 100,
+      "fields": [
+        "title",
+        "link",
+        "pubDate",
+        "description",
+        "guid"
+      ],
+      "sample": {
+        "title": "Google DeepMind News",
+        "link": "https://deepmind.google/blog/",
+        "pubDate": "Thu, 12 Nov 2026 18:00:50 +0000",
+        "description": "Read the latest articles and stories from DeepMind and find out more about our latest breakthroughs in cutting-edge AI research.",
+        "guid": "https://deepmind.google/blog/introducing-gemini-4-hydrogen/"
+      }
+    },
+    {
+      "module": "hotspots",
+      "name": "Hugging Face Blog RSS",
+      "kind": "rss",
+      "ok": false,
+      "status": 0,
+      "error": "fetch failed"
+    },
+    {
+      "module": "inspiration",
+      "name": "B站 视频搜索 API",
+      "kind": "json",
+      "ok": true,
+      "status": 200,
+      "biliCode": 0,
+      "itemCount": 1000,
+      "fields": [
+        "bvid",
+        "title",
+        "author",
+        "play",
+        "duration",
+        "senddate",
+        "danmaku",
+        "like",
+        "arcurl",
+        "tag"
+      ],
+      "sample": {
+        "title": "《困兽之战》第16集【AI全民制作人】",
+        "author": "艺一111",
+        "play": 56680
+      }
+    },
+    {
+      "module": "resources",
+      "name": "GitHub Trending JSON API (lessx.xyz)",
+      "kind": "json",
+      "ok": true,
+      "status": 200,
+      "itemCount": 17,
+      "fields": [
+        "name",
+        "repository",
+        "description",
+        "language",
+        "stars",
+        "forks",
+        "increased",
+        "builders"
+      ],
+      "sample": {
+        "name": "tradermonty/claude-trading-skills",
+        "stars": "4823",
+        "increased": "553 stars today",
+        "desc": "Claude Code skills for equity investors and traders — market"
+      }
+    },
+    {
+      "module": "resources",
+      "name": "trending-collection (jsdelivr daily)",
+      "kind": "json",
+      "ok": true,
+      "status": 200,
+      "itemCount": 5,
+      "fields": [
+        "author",
+        "name",
+        "url",
+        "language",
+        "stars",
+        "forks",
+        "currentPeriodStars",
+        "description"
+      ],
+      "sample": {}
+    },
+    {
+      "module": "resources",
+      "name": "GitHub Search: SKILL.md repos",
+      "kind": "json",
+      "ok": true,
+      "status": 200,
+      "itemCount": 0,
+      "fields": [
+        "full_name",
+        "html_url",
+        "description",
+        "stargazers_count",
+        "language",
+        "topics",
+        "pushed_at",
+        "owner"
+      ],
+      "sample": {
+        "desc": ""
+      }
+    },
+    {
+      "module": "resources",
+      "name": "Anthropic 官方 skills 仓 (trees)",
+      "kind": "json",
+      "ok": true,
+      "status": 200,
+      "itemCount": 20,
+      "fields": [
+        "path",
+        "type",
+        "sha",
+        "url",
+        "size"
+      ],
+      "sample": {
+        "skillCount": 20,
+        "examples": [
+          "skills/academy-guide/SKILL.md",
+          "skills/algorithmic-art/SKILL.md",
+          "skills/brand-guidelines/SKILL.md",
+          "skills/canvas-design/SKILL.md",
+          "skills/claude-api/SKILL.md"
+        ]
+      }
+    },
+    {
+      "module": "resources",
+      "name": "SkillsMP API",
+      "kind": "json",
+      "ok": false,
+      "status": 0,
+      "error": "fetch failed",
+      "bodyHead": ""
+    },
+    {
+      "module": "resources",
+      "name": "HF Models API (trendingScore)",
+      "kind": "json",
+      "ok": false,
+      "status": 0,
+      "error": "fetch failed"
+    }
+  ]
+}

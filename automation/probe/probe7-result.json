@@ -1,0 +1,119 @@
+{
+  "fetchedAt": "2026-11-13T01:24:46.059Z",
+  "repos": {
+    "anthropics/skills": {
+      "status": 200,
+      "entries": 542,
+      "skillMd": 20,
+      "readme": 14,
+      "manifest": 0,
+      "sampleSkillMd": [
+        "skills/academy-guide/SKILL.md",
+        "skills/algorithmic-art/SKILL.md",
+        "skills/brand-guidelines/SKILL.md",
+        "skills/canvas-design/SKILL.md",
+        "skills/claude-api/SKILL.md",
+        "skills/discernment-nudge/SKILL.md",
+        "skills/doc-coauthoring/SKILL.md",
+        "skills/docx/SKILL.md"
+      ],
+      "sampleReadme": [
+        "README.md",
+        "skills/claude-api/csharp/claude-api/README.md",
+        "skills/claude-api/go/claude-api/README.md",
+        "skills/claude-api/go/managed-agents/README.md",
+        "skills/claude-api/java/claude-api/README.md",
+        "skills/claude-api/java/managed-agents/README.md",
+        "skills/claude-api/php/claude-api/README.md",
+        "skills/claude-api/php/managed-agents/README.md"
+      ]
+    },
+    "ComposioHQ/awesome-claude-skills": {
+      "status": 200,
+      "entries": 2048,
+      "skillMd": 864,
+      "readme": 2,
+      "manifest": 0,
+      "sampleSkillMd": [
+        "artifacts-builder/SKILL.md",
+        "brand-guidelines/SKILL.md",
+        "canvas-design/SKILL.md",
+        "changelog-generator/SKILL.md",
+        "competitive-ads-extractor/SKILL.md",
+        "composio-skills/-21risk-automation/SKILL.md",
+        "composio-skills/-2chat-automation/SKILL.md",
+        "composio-skills/ably-automation/SKILL.md"
+      ],
+      "sampleReadme": [
+        "README.md",
+        "connect-apps-plugin/README.md"
+      ]
+    },
+    "alirezarezvani/claude-skills": {
+      "status": 200,
+      "entries": 7364,
+      "skillMd": 486,
+      "readme": 127,
+      "manifest": 8,
+      "sampleSkillMd": [
+        ".gemini/skills/changelog/SKILL.md",
+        ".gemini/skills/chaos-experiment/SKILL.md",
+        ".gemini/skills/competitive-matrix/SKILL.md",
+        ".gemini/skills/content-strategist/SKILL.md",
+        ".gemini/skills/cs-aeo/SKILL.md",
+        ".gemini/skills/cs-agile-product-owner/SKILL.md",
+        ".gemini/skills/cs-backend-engineer/SKILL.md",
+        ".gemini/skills/cs-backend-review/SKILL.md"
+      ],
+      "sampleReadme": [
+        "README.md",
+        "agent-launcher/README.md",
+        "agent-launcher/skills/agent-launcher-orchestrator/README.md",
+        "agent-launcher/skills/grade-iterate/README.md",
+        "agent-launcher/skills/interview/README.md",
+        "agent-launcher/skills/run-without-you/README.md",
+        "agent-launcher/skills/stage-launch/README.md",
+        "agent-launcher/skills/wrap-up/README.md"
+      ]
+    },
+    "travisvn/awesome-claude-skills": {
+      "status": 200,
+      "entries": 3,
+      "skillMd": 0,
+      "readme": 1,
+      "manifest": 0,
+      "sampleSkillMd": [],
+      "sampleReadme": [
+        "README.md"
+      ]
+    },
+    "punkpeye/awesome-mcp-servers": {
+      "status": 200,
+      "entries": 14,
+      "skillMd": 0,
+      "readme": 1,
+      "manifest": 0,
+      "sampleSkillMd": [],
+      "sampleReadme": [
+        "README.md"
+      ]
+    }
+  },
+  "registries": {
+    "skills.sh": {
+      "status": 200,
+      "bytes": 907172,
+      "ct": "text/html; charset=utf-8",
+      "hasData": true
+    },
+    "LobeHub skills github": {
+      "error": "fetch failed"
+    },
+    "LobeHub skills api": {
+      "status": 404,
+      "bytes": 41914,
+      "ct": "text/html",
+      "hasData": true
+    }
+  }
+}
