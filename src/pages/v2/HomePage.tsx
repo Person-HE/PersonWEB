@@ -21,8 +21,10 @@ export default function HomePage() {
   useEffect(() => {
     let alive = true;
     Promise.all(
-      ['products', 'resources', 'hotspots', 'ideas'].map((c) =>
-        apiPublic<any[]>(`/api/${c}`).then((r) => ({ c, n: Array.isArray(r) ? r.length : 0 })).catch(() => ({ c, n: 0 })),
+      [['products', '/api/portfolio'], ['resources', '/api/resources'], ['hotspots', '/api/hotspots'], ['ideas', '/api/ideas']].map(([c, ep]) =>
+        apiPublic<any[]>(ep)
+          .then((r) => ({ c, n: Array.isArray(r) ? (c === 'products' ? r.filter((x: any) => x && x.demoUrl).length : r.length) : 0 }))
+          .catch(() => ({ c, n: 0 })),
       ),
     ).then((rs) => {
       if (!alive) return;

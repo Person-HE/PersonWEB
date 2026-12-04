@@ -235,7 +235,7 @@ export function SiteFooter() {
 type BoardKind = 'products' | 'hotspots' | 'ideas' | 'resources' | 'media' | 'services';
 
 const KIND_API: Record<BoardKind, string | null> = {
-  products: '/api/products',
+  products: '/api/portfolio',
   hotspots: '/api/hotspots',
   ideas: '/api/ideas',
   resources: '/api/resources',
@@ -244,25 +244,33 @@ const KIND_API: Record<BoardKind, string | null> = {
 };
 
 function toCard(raw: Record<string, any>): CardItem | null {
-  // 兼容两种真实 schema：ingest 管道契约（title/excerpt/why）与旧 manual 数据（name/description/price）
+  // 兼容三种真实 schema：portfolio（name/tagline/demoUrl/repo/techStack）、
+  // ingest 管道契约（title/excerpt/why）、旧 manual 数据（name/description/price）
+  if (!raw) return null;
   const title = raw.title || raw.name;
-  if (!raw || !title) return null;
-  if (raw.status && raw.status !== 'published') return null; // draft 永不出现前台
+  if (!title) return null;
+  // 只挡真正的草稿态；portfolio 用的是「已上线 / 已完成」这类中文状态，不能当 draft 丢掉
+  const st = typeof raw.status === 'string' ? raw.status.toLowerCase() : '';
+  if (raw.status && (st === 'draft' || st === 'pending' || st === '草稿' || st === '待审')) return null;
+  const demoUrl = typeof raw.demoUrl === 'string' && raw.demoUrl ? raw.demoUrl : undefined;
+  const repo = typeof raw.repo === 'string' && raw.repo ? raw.repo : undefined;
   const manual = raw.source === 'manual' || !raw.source;
+  const tech = Array.isArray(raw.techStack) ? raw.techStack.slice(0, 3).join(' / ') : '';
+  const isProduct = !!(demoUrl || repo);
   return {
-    id: String(raw.id),
-    url: typeof raw.url === 'string' ? raw.url : undefined,
+    id: String(raw.id || raw.slug || title),
+    url: demoUrl || (typeof raw.url === 'string' ? raw.url : undefined),
     prompt: typeof raw.prompt === 'string' ? raw.prompt : undefined,
-    cat: raw.cat || raw.category || raw.type || (manual ? '人工录入' : '自动采集'),
+    cat: raw.cat || raw.type || (isProduct ? '自研产品' : raw.category || (manual ? '人工录入' : '自动采集')),
     title: String(title),
-    desc: raw.excerpt || raw.description || raw.desc || raw.why || '',
-    badge: raw.badge || (manual ? '人工录入' : '自动采集'),
-    badgeCls: manual ? 'warm' : 'new',
-    src: raw.sourceName || raw.source || undefined,
+    desc: raw.tagline || raw.excerpt || raw.description || raw.desc || raw.why || '',
+    badge: raw.badge || (demoUrl ? '在线Demo' : repo ? '开源项目' : manual ? '人工录入' : '自动采集'),
+    badgeCls: isProduct || manual ? 'warm' : 'new',
+    src: raw.sourceName || (repo ? 'GitHub' : raw.source) || undefined,
     date: typeof raw.publishedAt === 'string' && raw.publishedAt.length >= 10 ? raw.publishedAt.slice(5, 10) : undefined,
-    effect: raw.why || raw.effect || raw.price || '',
+    effect: raw.why || raw.effect || raw.price || tech || '',
     sample: false,
-    demo: false,
+    demo: !!demoUrl,
     featured: !!raw.featured,
     heat: typeof raw.heat === 'number' ? raw.heat : undefined,
   };
@@ -291,7 +299,8 @@ export function useCards(kind: BoardKind): CardItem[] {
           if (c) mapped.push(c);
         }
       }
-      setCards(mapped);
+      // 产品板块只上前台「点开就能用」的：必须有在线部署地址
+      setCards(kind === 'products' ? mapped.filter((c) => c.demo) : mapped);
     });
     return () => { alive = false; };
     // eslint-disable-next-line react-hooks/exhaustive-deps
