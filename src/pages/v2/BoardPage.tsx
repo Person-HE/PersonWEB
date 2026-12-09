@@ -56,7 +56,11 @@ function Cards({ kind, q, chip, onReset }: { kind: BoardKind; q: string; chip: s
               <Badge text={c.cat} cls="ghost" />
               {c.badge && <Badge text={c.badge} cls={c.badgeCls} />}
             </div>
-            {(kind === 'media' || kind === 'products') && <div className="thumb">{c.cat} · 封面待补</div>}
+            {(kind === 'media' || kind === 'products') && (
+              c.cover
+                ? <img className="thumb-img" src={c.cover} alt={c.title} loading="lazy" />
+                : <div className="thumb">{c.cat} · 封面待补</div>
+            )}
             <h3>{c.title}</h3>
             <p>{c.desc}</p>
             <div className="eff">{c.effect}</div>

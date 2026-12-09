@@ -21,6 +21,8 @@ export interface CardItem {
   sample?: boolean;
   demo?: boolean;
   featured?: boolean;
+  /** 封面图（来自集合数据的 coverImage / cover），有就渲染真图，没有才显示占位 */
+  cover?: string;
   effect: string;
 }
 

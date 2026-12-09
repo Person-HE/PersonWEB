@@ -272,6 +272,10 @@ function toCard(raw: Record<string, any>): CardItem | null {
     sample: false,
     demo: !!demoUrl,
     featured: !!raw.featured,
+    cover: (typeof raw.coverImage === 'string' && raw.coverImage)
+      || (typeof raw.cover === 'string' && raw.cover)
+      || (typeof raw.image === 'string' && raw.image)
+      || undefined,
     heat: typeof raw.heat === 'number' ? raw.heat : undefined,
   };
 }

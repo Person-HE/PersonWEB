@@ -69,6 +69,7 @@ button{cursor:pointer}
 .sec-head .t{font-size:24px;font-weight:900;letter-spacing:-.5px}
 .sec-head .d{color:var(--ink-soft);font-size:13px;margin-top:3px}
 .thumb{aspect-ratio:16/9;background:linear-gradient(135deg,#F5F1E8 0%,#EDE6D6 60%,#E7E0D5 100%);border-radius:8px;display:flex;align-items:center;justify-content:center;color:var(--ink-mute);font-family:var(--mono);font-size:10.5px;border:1px solid var(--line);margin-bottom:11px;text-align:center;padding:8px}
+.thumb-img{width:100%;aspect-ratio:16/9;object-fit:cover;object-position:top center;border-radius:8px;border:1px solid var(--line);margin-bottom:11px;display:block;background:#EDE6D6}
 .note-box{background:var(--note);border:1.5px solid var(--note-line);border-radius:10px;padding:14px 16px}
 .term-box{background:var(--panel-warm);border:1.5px dashed var(--ink);border-radius:10px;padding:14px 16px}
 .copy-block{background:var(--term-bg);border-radius:10px;overflow:hidden;margin:12px 0}
