@@ -514,8 +514,10 @@
     "category": "desktop",
     "repo": "ai-editor",
     "demoUrl": "https://ai-editor-5j2.pages.dev",
-    "coverImage": "",
-    "screenshots": [],
+    "coverImage": "/showcase-real/ai-editor/editor.png",
+    "screenshots": [
+      "/showcase-real/ai-editor/editor.png"
+    ],
     "techStack": [
       "TypeScript",
       "React 19",
