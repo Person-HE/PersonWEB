@@ -64,7 +64,9 @@ export default function HomePage() {
               <div className="stack">
                 {latestProduct && (
                   <div className="stackcard a" style={{ cursor: 'pointer' }} onClick={() => navigate(`/products/${latestProduct.id}`)}>
-                    <div className="thumb">{latestProduct.cat} · 截图待补</div>
+                    {latestProduct.cover
+                      ? <img className="thumb-img" src={latestProduct.cover} alt={latestProduct.title} loading="lazy" />
+                      : <div className="thumb">{latestProduct.cat} · 截图待补</div>}
                     <div className="num">{latestProduct.id}</div>
                     <b>{latestProduct.title}</b>
                     <div className="small muted">{latestProduct.badge || ''}{latestProduct.url ? ' · 有在线地址' : ''}</div>

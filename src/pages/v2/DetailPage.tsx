@@ -94,7 +94,10 @@ export default function DetailPage({ kind }: { kind: BoardKind }) {
   } else if (kind === 'products') {
     body = (
       <>
-        <div className="thumb" style={{ aspectRatio: '16/8' }}>{card.cat} · 截图待补</div>
+        {card.cover
+          ? <img className="thumb-img" src={card.cover} alt={card.title}
+              style={{ width: '100%', aspectRatio: '16/8', height: 'auto', objectFit: 'cover', objectPosition: 'top center', borderRadius: 12 }} />
+          : <div className="thumb" style={{ aspectRatio: '16/8' }}>{card.cat} · 截图待补</div>}
         <div className="md" style={{ marginTop: 14 }}><h2>产品说明</h2><p>{card.desc || '（描述待人工补齐）'}</p></div>
         {card.url && (
           <div className="action-box">
