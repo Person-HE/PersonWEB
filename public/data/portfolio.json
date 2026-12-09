@@ -330,80 +330,75 @@
   {
     "id": "jimu-mg",
     "slug": "jimu-mg",
-    "name": "积木MG 渲染器",
-    "tagline": "确定性手绘 MG 动画引擎：LLM 只写剧本 JSON，74 项效果目录内逐帧由引擎计算——同输入永远同 SHA-256",
+    "name": "积木MG · 确定性 MG 效果编辑器",
+    "tagline": "LLM 只出工程 JSON，Remotion 逐帧渲染：28 种元素类型、44 个效果配方、27 种转场；渲染管线无随机与时钟，同输入逐帧一致",
     "status": "已上线",
     "category": "cli",
     "repo": "jimu-mg",
     "demoUrl": "https://jimu-mg.pages.dev",
-    "coverImage": "/showcase-real/jimu-mg/editor-spring.png",
+    "coverImage": "/showcase-real/jimu-mg/editor-workbench.png",
     "screenshots": [
-      "/showcase-real/jimu-mg/editor-spring.png",
-      "/showcase-real/jimu-mg/editor-overview.png"
+      "/showcase-real/jimu-mg/editor-workbench.png"
     ],
     "techStack": [
-      "Node.js",
-      "Electron",
-      "@napi-rs/canvas",
-      "perfect-freehand",
-      "rough.js",
-      "FFmpeg"
+      "TypeScript",
+      "React 18",
+      "Remotion 4.0",
+      "Electron 45",
+      "Express",
+      "Zod",
+      "esbuild"
     ],
     "role": "独立完成",
     "period": "2026",
-    "problem": "让 LLM 直接生成动画，每次结果都不一样、画面随机漂移——不可复现就不可测试，也不可用于生产。",
-    "solution": "**职责切分**：LLM 唯一职责是产出 MGProject JSON，输入是一份机器可读的效果目录——74 项手绘效果、17 种节点类型、11 色固定色板、7 条硬性视觉规则，`mg catalog` 一次导出。\n\n**渲染管线**：`mg validate` 校验，`mg render` 用 @napi-rs/canvas + perfect-freehand + rough.js 逐帧光栅化，FFmpeg 合成。\n\n**确定性可复现**：同一时间戳连续渲 3 帧，SHA-256 完全一致，一条命令（`node scripts/mg-metrics.mjs`）即可复现——渲染器回归是 diff 而不是感觉。\n\n**形态**：本地 CLI + Electron 桌面应用，无云端运行时。",
+    "problem": "让 LLM 直接生成动画，每次结果都飘、画面随机变化——不可复现就不可测试，也不可交付。",
+    "solution": "**职责切分**：LLM 只产出 MG 工程 JSON（场景 / 元素 / 效果槽 / 时间轴），像素级决定交给引擎；人要改也只改这份 JSON。\n\n**引擎侧**：Remotion 4 + React 18 的组件注册表提供 28 种元素类型，fx-kit 的 44 个效果配方（运镜 / 入场 / 强调 / 离场）与 27 种转场以数据卡形式被工程引用，参数由 Zod 校验——改配方惠及所有未来工程。\n\n**确定性**：物理量提前 bake 落盘，render-engine 里没有 Math.random / Date.now，帧只由「工程 + 帧号」决定，回归靠逐帧 diff。\n\n**形态**：Electron 桌面壳 + 内嵌 Express Studio Server，项目文件在本地磁盘；同一套 CLI 可批量渲染出片。",
     "highlights": [
       {
-        "title": "确定性可验证",
-        "desc": "同输入→同 SHA-256，含测量机器信息一起落盘 docs/metrics.json"
+        "title": "LLM 只出 JSON",
+        "desc": "工程结构可校验、可 diff，模型换版本不改变画面语法"
       },
       {
-        "title": "目录即 API",
-        "desc": "效果目录同时喂给模型和校验器，改引擎效果库惠及所有未来剧本"
+        "title": "效果即数据",
+        "desc": "44 个配方 / 27 种转场是卡片不是代码，新增效果不动渲染管线"
       },
       {
-        "title": "手绘线条保真回归",
-        "desc": "曾经「直线得完美、高解析出垃圾」的 bug 类，固化为审计脚本"
+        "title": "逐帧确定性",
+        "desc": "无随机、无时钟，物理先 bake；回归靠帧 diff 不靠肉眼"
       }
     ],
     "decisions": [
       {
-        "question": "LLM 输出画面参数还是输出剧本？",
-        "choice": "只输出剧本 JSON，像素级决定全部由引擎做",
-        "reason": "这是整个项目的核心命题：把不确定性关进最小笼子。提示词改布局是治标，效果目录修正才对每个未来剧本生效。也是我对「企业级 Agent 可靠性」方向的工程回答。"
+        "question": "LLM 输出画面参数还是输出工程？",
+        "choice": "只输出工程 JSON，像素级决定全部由引擎做",
+        "reason": "这是项目的核心命题：把不确定性关进最小笼子。改提示词只能治一帧，改效果卡才对每个未来工程生效。"
       },
       {
-        "question": "确定性基准怎么防止「为测试而通过」？",
-        "choice": "fixture 由 mg preset 运行时生成，采样早（1.5s）晚（30s）两个时间戳各渲 3 次",
-        "reason": "没有提交的输入可以漂移出针对性补丁；跨时间采样抓的是沿时间轴积累状态的 bug 类，单帧冻结测不出来。"
+        "question": "确定性怎么证明而不是「看起来一样」？",
+        "choice": "渲染链路去掉随机与时钟，物理量预 bake；同一工程跨时间点重复出帧做 diff",
+        "reason": "没有可漂移的输入，才谈得上可测试；跨时间采样抓的是沿时间轴累积状态的 bug 类，单帧冻结测不出来。"
       }
     ],
     "metrics": [
       {
-        "label": "效果目录 / 节点类型",
-        "value": "74 / 17",
-        "source": "mg catalog 输出（仓库 README 计数）"
+        "label": "元素类型 / 效果配方 / 转场",
+        "value": "28 / 44 / 27",
+        "source": "element-types.json、fx-kit/specs、fx-kit/transitions"
       },
       {
-        "label": "确定性验证",
-        "value": "2 时间戳 × 3 渲染，SHA-256 组内 1 种",
-        "source": "node scripts/mg-metrics.mjs → docs/metrics.json"
+        "label": "确定性实现",
+        "value": "render-engine 中 Math.random / Date.now 出现 0 次",
+        "source": "代码检索 + projects/demo/bake 预烘焙数据"
       },
       {
-        "label": "手绘线条 RMS 偏差",
-        "value": "4103.471 → 2.785",
-        "source": "scripts/audit_handline.mjs 修复前后实测"
+        "label": "品牌片规格",
+        "value": "1920×1080 / 30fps / 1395 帧 / 45s",
+        "source": "projects/fx-films/tpl-film-brand/project.json"
       },
       {
         "label": "云端依赖",
-        "value": "无（本地 CLI/Electron）",
-        "source": "仓库 README"
-      },
-      {
-        "label": "引擎实渲染证明",
-        "value": "22 个动效格 + Spring 循环依赖场景帧图",
-        "source": "app/scripts/render_proof.mjs（headless 跑引擎 bundle，输出 scripts/_render/，README 已展示）"
+        "value": "无（本地 Electron + Studio Server）",
+        "source": "package.json / gui/main/main.ts"
       }
     ],
     "relatedPosts": [
@@ -418,8 +413,8 @@
         "url": "https://github.com/Person-HE/jimu-mg"
       },
       {
-        "label": "37KB 浏览器演示（双击 prototype/index.html 即看）",
-        "url": "https://github.com/Person-HE/jimu-mg/tree/main/prototype"
+        "label": "在线展示（实机截图 + 渲染帧 + 成片）",
+        "url": "https://jimu-mg.pages.dev"
       }
     ],
     "ctaServiceId": null,
