@@ -1,0 +1,44 @@
+{
+  "name": "personweb-admin-desktop",
+  "version": "1.0.0",
+  "private": true,
+  "description": "PersonWEB 管理后台桌面端（打开即已登录）",
+  "main": "app/main.js",
+  "author": "Person-HE",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "pack": "electron-builder --win portable --x64",
+    "shortcut": "pwsh -NoProfile -ExecutionPolicy Bypass -File scripts/make-shortcut.ps1"
+  },
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.personhe.personweb.admin",
+    "productName": "PersonWEB后台",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "app/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "signAndEditExecutable": false
+    },
+    "portable": {
+      "artifactName": "PersonWEB后台.exe"
+    }
+  }
+}

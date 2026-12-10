@@ -1,8 +1,17 @@
 name: hourly-refresh
 
+# ⚠️ 2026-12-10 起定时任务停用：
+#   该 workflow 已被 GitHub 按「60 天无活动」自动停用（disabled_inactivity），
+#   且仓库未配置 secrets.CRON_SECRET，即便恢复也会 403。
+#   站点 /cron 现由本机调用（automation/.env 里的 CRON_SECRET）。
+#   注意：Cloudflare 端 CRON_SECRET 已轮换，旧的 secret 值已失效。
+#
+# 如需恢复云端刷新：配好 CRON_SECRET（与 Cloudflare Pages 同名 secret 一致），
+# 再把下面的 schedule 取消注释，并在 Actions 页面手动启用本 workflow。
+
 on:
-  schedule:
-    - cron: '0 * * * *'
+  # schedule:
+  #   - cron: '0 * * * *'
   workflow_dispatch:
 
 jobs:

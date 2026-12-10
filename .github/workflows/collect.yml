@@ -2,12 +2,20 @@ name: auto-collect
 
 # 自动化采集：CI runner 出口与本地沙箱不同，HF/Reddit/SkillsMP 等被沙箱屏蔽的源
 # 在 GitHub 出口通常可达。采集脚本在 runner 上执行，再 POST /api/ingest 写入线上 KV。
-# 与 hourly-refresh（ping /cron 刷新 GitHub/blog 快照）职责分离。
+#
+# ⚠️ 2026-12-10 起定时任务停用：
+#   本仓库长期未配置 secrets.INGEST_TOKEN，schedule 每 6 小时触发一次就失败一次
+#   （"校验写入凭据"步骤直接 exit 1），13 次运行 13 次失败。
+#   采集已改由本机 Windows 计划任务接管（automation/run-collect.ps1，每 6 小时），
+#   读本机 automation/.env 里的 SITE_URL / INGEST_TOKEN 写入线上 KV，跑通并验证过。
+#
+# 如需恢复云端采集：在仓库 Settings→Secrets 配好 INGEST_TOKEN（与 Cloudflare Pages 的
+# 同名 secret 一致），再把下面的 schedule 取消注释即可。
 
 on:
-  schedule:
-    - cron: '0 */6 * * *'   # 每 6 小时一次（UTC）；热点类时效性高，6h 是额度与时效的折中
-  workflow_dispatch:        # 支持手动触发
+  # schedule:
+  #   - cron: '0 */6 * * *'   # 每 6 小时一次（UTC）
+  workflow_dispatch:        # 仅保留手动触发
 
 concurrency:
   group: auto-collect
