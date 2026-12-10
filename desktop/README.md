@@ -51,6 +51,23 @@ npm install
 **不要用 rcedit 事后改 `dist/PersonWEB后台.exe` 的图标**：那是 NSIS 外壳，被改过资源段后会校验失败，双击秒退、不写运行日志。
 要换图标就改 `build/icon.ico` 后重新 `npm run pack`。
 
+## 图标
+
+图标不是手搓的 ICO，而是用脚本栅格化出来的：
+
+```powershell
+pwsh -File build/render-icon.ps1     # 生成 build/icon.ico（16/20/24/32/40/48/64/128/256 九个尺寸）
+npm run pack                          # NSIS 编译期把 icon.ico 嵌进 dist/PersonWEB后台.exe
+```
+
+- 每个尺寸都在 **8 倍超采样画布**上绘制再降采样，`P` 字标用 `GraphicsPath` 取轮廓后**描边加粗**，
+  所以 16/20/24 这些小尺寸不会糊成一团灰。
+- 生成后会读回 ICO 目录逐帧校验 PNG 头里的真实宽高与声明宽高一致（写错会让 Explorer 显示错误或退化）。
+- 桌面快捷方式的 `IconLocation` 指向 `dist/PersonWEB.ico`（独立图标文件），不依赖 exe 资源，
+  换图标后只需重新指向新的 ico 并清一次图标缓存（`ie4uinit.exe -ClearIconCache`）。
+- 坑：PowerShell 变量名**大小写不敏感**，脚本里同时用 `$s`（目标尺寸）和 `$S`（超采样画布）会互相覆盖，
+  导致所有帧都写成同一张 320px 大图。现在画布变量叫 `$canvas`。
+
 ## 自检（不碰真实登录态）
 
 ```powershell
