@@ -48,11 +48,43 @@ try {
   $env:LLM_BASE_URL = $cfg['LLM_BASE_URL']
   $env:LLM_API_KEY = $cfg['LLM_API_KEY']
   $env:LLM_MODEL = $cfg['LLM_MODEL']
+  $env:GH_USER = $cfg['GH_USER']
+  $env:BLOG_REPO = $cfg['BLOG_REPO']
+  $env:BLOG_BASE = $cfg['BLOG_BASE']
+  $env:CF_ACCOUNT_ID = $cfg['CF_ACCOUNT_ID']
+  $env:CF_KV_NAMESPACE_ID = $cfg['CF_KV_NAMESPACE_ID']
   $env:AUTOMATION_NO_ENV_LOG = '1'
 
+  # Cloudflare token 走 DPAPI 加密文件，只在进程内解密，不落明文
+  $encFile = Join-Path $automation '.cf-token.enc'
+  if (Test-Path -LiteralPath $encFile) {
+    try {
+      $blob = [System.IO.File]::ReadAllText($encFile).Trim()
+      $sec = ConvertTo-SecureString $blob
+      $ptr = [Runtime.InteropServices.Marshal]::SecureStringToBSTR($sec)
+      try { $env:CF_API_TOKEN = [Runtime.InteropServices.Marshal]::PtrToStringBSTR($ptr) }
+      finally { [Runtime.InteropServices.Marshal]::ZeroFreeBSTR($ptr) }
+    } catch {
+      "警告：无法解密 .cf-token.enc，跳过 live 刷新（$($_.Exception.Message)）" | Tee-Object -FilePath $logFile -Append -Encoding utf8
+    }
+  }
+
   "===== 采集开始 $(Get-Date -Format o) =====" | Tee-Object -FilePath $logFile -Encoding utf8
+
+  # 1) 刷新「GitHub 仓库快照 + 博客目录」（本机取数，直写 Pages KV）
+  $liveCode = 0
+  if ($env:CF_API_TOKEN) {
+    node src/refresh-live.mjs 2>&1 | Tee-Object -FilePath $logFile -Append -Encoding utf8
+    $liveCode = $LASTEXITCODE
+  } else {
+    "[live] 未配置 CF token，跳过 GitHub/博客快照刷新" | Tee-Object -FilePath $logFile -Append -Encoding utf8
+  }
+
+  # 2) 三条采集管道
   node src/index.mjs --pipeline=all 2>&1 | Tee-Object -FilePath $logFile -Append -Encoding utf8
   $code = $LASTEXITCODE
+  if ($code -eq 0 -and $liveCode -ne 0) { $code = $liveCode }
+
   "===== 采集结束 exit=$code $(Get-Date -Format o) =====" | Tee-Object -FilePath $logFile -Append -Encoding utf8
 } finally {
   Pop-Location
