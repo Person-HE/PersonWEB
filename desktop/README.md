@@ -43,8 +43,13 @@ $env:ELECTRON_BUILDER_BINARIES_MIRROR='https://npmmirror.com/mirrors/electron-bu
 npm install
 ```
 
-打包配置里 `win.signAndEditExecutable: false` 是为了绕开 winCodeSign 解压符号链接需要管理员权限的问题；
-代价是 exe 图标/版本信息用 Electron 默认值。
+打包配置里 `win.signAndEditExecutable: false` 是为了绕开 winCodeSign 解压符号链接需要管理员权限的问题。
+代价是 `dist/win-unpacked/PersonWEB后台.exe`（内部真正跑的那个）保留 Electron 默认图标和版本信息；
+但快捷方式指向的是外层免安装外壳 `dist/PersonWEB后台.exe`，它的图标由 NSIS 编译期用 `win.icon: build/icon.ico` 嵌入，
+所以桌面上看到的是自定义图标。窗口标题栏/任务栏图标由 `BrowserWindow({ icon })` 指定 `app/icon.png`，两者一致。
+
+**不要用 rcedit 事后改 `dist/PersonWEB后台.exe` 的图标**：那是 NSIS 外壳，被改过资源段后会校验失败，双击秒退、不写运行日志。
+要换图标就改 `build/icon.ico` 后重新 `npm run pack`。
 
 ## 自检（不碰真实登录态）
 

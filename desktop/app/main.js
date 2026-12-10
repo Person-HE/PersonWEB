@@ -18,10 +18,36 @@ const store = require('./store');
 const TOKEN_TTL = 28800 * 1000; // 服务端 JWT 8 小时
 const REFRESH_AHEAD = 30 * 60 * 1000; // 提前 30 分钟续期
 
+const APP_ICON = path.join(__dirname, 'icon.png');
+
+// 固定 userData 目录，避免打包后按 package.json 的 name 生成 personweb-admin-desktop
+// 这种看着像临时目录的路径；配置和运行日志都放在 %APPDATA%\PersonWEB后台 下。
+try {
+  app.setPath('userData', path.join(app.getPath('appData'), 'PersonWEB后台'));
+} catch { /* 失败就退回默认 */ }
+try {
+  app.setAppUserModelId('com.personhe.personweb.admin'); // 任务栏图标分组正确
+} catch { /* ignore */ }
+
+// ---------- 运行日志（排查用：%APPDATA%\PersonWEB后台\runtime.log） ----------
+function rlog(msg) {
+  try {
+    const fs = require('node:fs');
+    const file = path.join(app.getPath('userData'), 'runtime.log');
+    try {
+      if (fs.statSync(file).size > 512 * 1024) fs.renameSync(file, file + '.1');
+    } catch { /* 文件还不存在 */ }
+    fs.appendFileSync(file, `${new Date().toISOString()} ${msg}\n`);
+  } catch { /* 日志失败不影响主流程 */ }
+  console.log(msg);
+}
+
 let mainWin = null;
 let setupWin = null;
 let refreshTimer = null;
 let relogining = false;
+// 被服务端拒绝过的 token：不再往页面里注入，否则 /admin ↔ /admin/login 会来回跳死循环
+let badToken = '';
 
 const site = (u) => String(u || store.DEFAULT_SITE).replace(/\/+$/, '');
 const ADMIN_URL = () => `${site(store.read().siteUrl)}/admin`;
@@ -55,11 +81,12 @@ async function silentRelogin() {
   try {
     const auth = await apiLogin(cfg.siteUrl, cfg.username, password);
     store.saveAuth(auth);
-    console.log('[auth] 静默重登成功');
+    badToken = '';
+    rlog('[auth] 静默重登成功');
     broadcastAuth();
     return true;
   } catch (e) {
-    console.error('[auth] 静默重登失败:', e.message);
+    rlog(`[auth] 静默重登失败: ${e.message}`);
     return false;
   } finally {
     relogining = false;
@@ -99,6 +126,7 @@ function createSetupWindow(prefill = {}) {
     height: 640,
     resizable: false,
     title: 'PersonWEB 后台 · 登录设置',
+    icon: APP_ICON,
     autoHideMenuBar: true,
     backgroundColor: '#F7F5F0',
     webPreferences: {
@@ -128,12 +156,14 @@ function createSetupWindow(prefill = {}) {
 
 function createMainWindow() {
   const cfg = store.read();
+  rlog(`[window] 创建主窗口 → ${ADMIN_URL()}`);
   mainWin = new BrowserWindow({
     width: cfg.window?.width || 1440,
     height: cfg.window?.height || 900,
     minWidth: 1024,
     minHeight: 680,
     title: 'PersonWEB 管理后台',
+    icon: APP_ICON,
     backgroundColor: '#F7F5F0',
     show: false,
     webPreferences: {
@@ -172,22 +202,24 @@ function createMainWindow() {
     return { action: 'deny' };
   });
 
-  // 被踢回登录页 → 自动重登后刷新
-  mainWin.webContents.on('did-navigate-in-page', async (_e, url) => {
-    if (url.includes('/admin/login')) {
-      const ok = await silentRelogin();
-      if (ok) mainWin.loadURL(ADMIN_URL());
+  // 被踢回登录页 → 先把这个 token 记为失效（不再注入），再尝试静默重登
+  const onAuthPage = async (url) => {
+    if (!url.includes('/admin/login')) return;
+    const cfg = store.read();
+    if (cfg.token) badToken = cfg.token;
+    const ok = await silentRelogin();
+    if (ok) {
+      badToken = '';
+      mainWin.loadURL(ADMIN_URL());
     }
-  });
-  mainWin.webContents.on('did-navigate', async (_e, url) => {
-    if (url.includes('/admin/login')) {
-      const ok = await silentRelogin();
-      if (ok) mainWin.loadURL(ADMIN_URL());
-    }
-  });
+  };
+
+  mainWin.webContents.on('did-navigate-in-page', (_e, url) => { onAuthPage(url); });
+  mainWin.webContents.on('did-navigate', (_e, url) => { rlog(`[nav] ${url}`); onAuthPage(url); });
 
   mainWin.webContents.on('did-fail-load', (_e, code, desc, url, isMainFrame) => {
     if (!isMainFrame) return;
+    rlog(`[load-fail] ${code} ${desc} ${url}`);
     mainWin.webContents.executeJavaScript(
       `document.body.innerHTML = '<div style="font:14px/1.7 system-ui;padding:48px;color:#333">'
       + '<h2 style="margin:0 0 12px">打不开后台</h2>'
@@ -212,12 +244,15 @@ function createMainWindow() {
 
 async function bootToAdmin() {
   const cfg = store.read();
+  rlog(`[boot] config=${store.configPath()} user=${cfg.username || '-'} hasToken=${!!cfg.token}`);
   if (!cfg.token && !(cfg.username && store.loadPassword())) {
+    rlog('[boot] 无登录态 → 打开设置窗');
     createSetupWindow();
     return;
   }
   await ensureAuth();
   if (!store.validToken()) {
+    rlog('[boot] 登录取不到有效 token → 打开设置窗');
     createSetupWindow({ username: cfg.username, siteUrl: cfg.siteUrl });
     return;
   }
@@ -296,7 +331,8 @@ function buildMenu() {
 // ---------- IPC ----------
 ipcMain.on('auth:get', (event) => {
   const cfg = store.read();
-  event.returnValue = { token: cfg.token, user: cfg.user, username: cfg.username };
+  const token = cfg.token && cfg.token !== badToken ? cfg.token : '';
+  event.returnValue = { token, user: token ? cfg.user : null, username: cfg.username };
 });
 
 // 页面里手动登录成功后，把新 token 收回主进程，保证下次启动仍然有效
@@ -306,6 +342,7 @@ ipcMain.on('auth:capture', (_e, payload) => {
     if (!data?.token) return;
     const cfg = store.read();
     if (cfg.token === data.token) return;
+    badToken = '';
     store.saveAuth({ token: data.token, user: data.user || null, expiresAt: Date.now() + TOKEN_TTL });
   } catch { /* ignore */ }
 });
