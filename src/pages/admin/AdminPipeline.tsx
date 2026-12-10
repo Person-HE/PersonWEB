@@ -109,12 +109,12 @@ export default function AdminPipeline() {
 
       <div className="panel">
         <h3>调度与凭据</h3>
-        <div className="desc">cron：0 */6 * * * hotspots+media · 0 3 * * * resources · 0 4 * * 1 ideas · 每日 sync-static</div>
+        <div className="desc">调度：本机 Windows 计划任务「PersonWEB采集」，每 6 小时跑一次（refresh-live → hotspots → ideas → resources），日志在 automation/logs/</div>
         <div className="grid3">
           {([
             ['Cloudflare vars', 'JWT_SECRET · INGEST_TOKEN'],
-            ['GitHub Secrets', 'SITE_URL · INGEST_TOKEN · LLM_BASE_URL / LLM_API_KEY / LLM_MODEL'],
-            ['可选', 'GH_TOKEN · RSSHUB_COOKIE · DOUYIN_COOKIE · DATAXAPI_KEY · 平台 cookie'],
+            ['本机 automation/.env', 'SITE_URL · INGEST_TOKEN · 源开关'],
+            ['可选', 'GH_TOKEN · DATAXAPI_KEY · LLM_* · 平台 cookie'],
           ] as [string, string][]).map((x) => (
             <div key={x[0]} className="card">
               <b style={{ fontSize: 13 }}>{x[0]}</b>
