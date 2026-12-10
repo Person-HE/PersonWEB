@@ -6,6 +6,11 @@
 # 手动跑一次：pwsh -File automation\run-collect.ps1
 
 $ErrorActionPreference = 'Stop'
+# 让 node 的中文输出按 UTF-8 落地，日志不乱码；同时关掉 ANSI 颜色码
+try { [Console]::OutputEncoding = [System.Text.Encoding]::UTF8 } catch { }
+$OutputEncoding = [System.Text.UTF8Encoding]::new($false)
+$env:NO_COLOR = '1'
+$env:FORCE_COLOR = '0'
 $root = Split-Path $PSScriptRoot -Parent          # 仓库根目录
 $automation = Join-Path $root 'automation'
 $envFile = Join-Path $automation '.env'
@@ -45,10 +50,10 @@ try {
   $env:LLM_MODEL = $cfg['LLM_MODEL']
   $env:AUTOMATION_NO_ENV_LOG = '1'
 
-  "===== 采集开始 $(Get-Date -Format o) =====" | Tee-Object -FilePath $logFile
-  node src/index.mjs --pipeline=all 2>&1 | Tee-Object -FilePath $logFile -Append
+  "===== 采集开始 $(Get-Date -Format o) =====" | Tee-Object -FilePath $logFile -Encoding utf8
+  node src/index.mjs --pipeline=all 2>&1 | Tee-Object -FilePath $logFile -Append -Encoding utf8
   $code = $LASTEXITCODE
-  "===== 采集结束 exit=$code $(Get-Date -Format o) =====" | Tee-Object -FilePath $logFile -Append
+  "===== 采集结束 exit=$code $(Get-Date -Format o) =====" | Tee-Object -FilePath $logFile -Append -Encoding utf8
 } finally {
   Pop-Location
 }
