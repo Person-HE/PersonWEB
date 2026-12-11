@@ -135,5 +135,8 @@ for (const n of names) results.push(await runPipeline(n, args));
 console.log('\n==== 采集汇总 ====');
 for (const r of results) {
   if (args.probe) console.log(`· ${r.pipeline}: 原始 ${r.raw} 条`);
-  else console.log(`· ${r.pipeline}: +${r.added} / 跳过${r.skipped} / 失败${r.failed}`);
+  else {
+    const extra = r.queued ? `（${r.queued} 条已入待补传队列，下轮重试）` : '';
+    console.log(`· ${r.pipeline}: +${r.added} / 跳过${r.skipped} / 失败${r.failed}${extra}`);
+  }
 }

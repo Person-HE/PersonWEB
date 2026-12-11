@@ -86,6 +86,18 @@ try {
   if ($code -eq 0 -and $liveCode -ne 0) { $code = $liveCode }
 
   "===== 采集结束 exit=$code $(Get-Date -Format o) =====" | Tee-Object -FilePath $logFile -Append -Encoding utf8
+
+  # 有补传队列说明这轮没写全，单独在汇总里点出来
+  $spoolDir = Join-Path $automation '.cache\spool'
+  if (Test-Path -LiteralPath $spoolDir) {
+    $pending = 0
+    Get-ChildItem -LiteralPath $spoolDir -Filter '*.json' -ErrorAction SilentlyContinue | ForEach-Object {
+      try { $pending += @(Get-Content -LiteralPath $_.FullName -Raw | ConvertFrom-Json).Count } catch { }
+    }
+    if ($pending -gt 0) {
+      "提示：待补传队列还有 $pending 条，下次运行会自动重试" | Tee-Object -FilePath $logFile -Append -Encoding utf8
+    }
+  }
 } finally {
   Pop-Location
 }

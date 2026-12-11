@@ -67,9 +67,27 @@ function ghHeaders() {
 }
 
 async function ghJson(url) {
-  const resp = await fetch(url, { headers: ghHeaders(), signal: AbortSignal.timeout(30000) });
-  if (!resp.ok) throw new Error(`GitHub API ${resp.status}: ${url}`);
-  return resp.json();
+  // GitHub API 偶发 5xx 或连接重置，重试 3 次
+  const delays = [1500, 4000, 9000];
+  let last;
+  for (let i = 0; i <= delays.length; i++) {
+    try {
+      const resp = await fetch(url, { headers: ghHeaders(), signal: AbortSignal.timeout(30000) });
+      if (resp.status >= 500 || resp.status === 429) {
+        last = new Error(`GitHub API ${resp.status}: ${url}`);
+        if (i < delays.length) { await new Promise((r) => setTimeout(r, delays[i])); continue; }
+        throw last;
+      }
+      if (!resp.ok) throw new Error(`GitHub API ${resp.status}: ${url}`);
+      return resp.json();
+    } catch (e) {
+      last = e;
+      const retriable = !/GitHub API (4\d\d)/.test(e.message);
+      if (!retriable || i >= delays.length) throw e;
+      await new Promise((r) => setTimeout(r, delays[i]));
+    }
+  }
+  throw last;
 }
 
 // ---------- 与 functions/_live.ts 逐字对齐的口径 ----------
