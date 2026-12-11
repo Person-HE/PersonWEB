@@ -7,6 +7,46 @@ import { useAuthStore } from '@/store/useAuthStore';
 
 export const API_BASE = import.meta.env.VITE_API_BASE || '';
 
+/**
+ * 带超时与重试的 fetch。
+ * 这台机器到 Cloudflare 的链路会偶发握手/传输卡死（实测单次可达 70s），
+ * 之前没有超时 → 页面一直挂在「加载中」。GET 幂等，失败换连接重试一次通常就通了；
+ * POST/PUT/DELETE 不自动重试，避免重复写入。
+ */
+async function fetchWithRetry(url: string, opts: RequestInit = {}, timeout?: number): Promise<Response> {
+  const method = String(opts.method || 'GET').toUpperCase();
+  const retriable = method === 'GET' || method === 'HEAD';
+  const attempts = retriable ? 3 : 1;
+  // 读要快（走缓存兜底），写要慢一点：这条链路一个 PUT 实测要 20 秒以上，
+  // 15 秒掐断会出现「提示失败、其实服务端已经写进去了」的错乱。
+  const ms = timeout ?? (retriable ? 15000 : 60000);
+  let last: unknown;
+  for (let i = 0; i < attempts; i++) {
+    try {
+      return await fetch(url, { ...opts, signal: AbortSignal.timeout(ms) });
+    } catch (e) {
+      last = e;
+      if (i < attempts - 1) await new Promise((r) => setTimeout(r, 400 * (i + 1)));
+    }
+  }
+  throw last;
+}
+
+/**
+ * 桌面壳的反代会带 x-cache: stale（这次给的是本地缓存，网络还在后台刷新）。
+ * 页面据此在顶部提示「显示的是本地缓存」，避免把旧数据当实时数据。
+ */
+function noteCacheState(resp: Response) {
+  if (typeof window === 'undefined') return;
+  const stale = resp.headers.get('x-cache');
+  if (stale === 'stale') {
+    const age = Number(resp.headers.get('x-cache-age') || '0');
+    window.dispatchEvent(new CustomEvent('personweb:cache', { detail: { stale: true, age } }));
+  } else if (stale === null) {
+    window.dispatchEvent(new CustomEvent('personweb:cache', { detail: { stale: false, age: 0 } }));
+  }
+}
+
 /** 鉴权失败时清理本地状态并跳转登录 */
 function handleAuthFail() {
   useAuthStore.getState().clear();
@@ -29,13 +69,14 @@ export async function api<T = any>(
 
   let resp: Response;
   try {
-    resp = await fetch(`${API_BASE}${path}`, {
+    resp = await fetchWithRetry(`${API_BASE}${path}`, {
       ...opts,
       headers,
     });
   } catch (e) {
-    throw new Error('网络错误：无法连接到服务器');
+    throw new Error('网络错误：连不上服务器（已重试）');
   }
+  noteCacheState(resp);
 
   // 401 鉴权失败
   if (resp.status === 401) {
@@ -71,9 +112,9 @@ export async function apiPublic<T = any>(
   };
   let resp: Response;
   try {
-    resp = await fetch(`${API_BASE}${path}`, { ...opts, headers });
+    resp = await fetchWithRetry(`${API_BASE}${path}`, { ...opts, headers });
   } catch (e) {
-    throw new Error('网络错误：无法连接到服务器');
+    throw new Error('网络错误：连不上服务器（已重试）');
   }
   let data: any = null;
   const ct = resp.headers.get('content-type') || '';
@@ -150,4 +191,33 @@ export const quoteSubmitApi = {
 
 export const logsApi = {
   list: (limit = 100) => api<any[]>(`/api/logs?limit=${limit}`),
+};
+
+/** 后台审核队列：一次请求拿 5 个集合的精简行（含草稿），见 functions/api/admin/queue.ts */
+export interface QueueRow {
+  id: string;
+  title: string;
+  src: string;
+  status: 'draft' | 'published';
+  ct: string;
+  ai: boolean;
+  why: string;
+  hasBody: boolean;
+  note: string;
+}
+
+export const adminQueueApi = {
+  list: () => api<{ fetchedAt: string; cols: Record<string, QueueRow[]> }>('/api/admin/queue'),
+};
+
+/** 仪表盘聚合计数（几百字节）：见 functions/api/admin/overview.ts */
+export interface OverviewCount {
+  total: number;
+  draft: number;
+  published: number;
+  latestAt: string;
+}
+
+export const adminOverviewApi = {
+  get: () => api<{ fetchedAt: string; cols: Record<string, OverviewCount> }>('/api/admin/overview'),
 };

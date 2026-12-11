@@ -72,3 +72,7 @@ docs/
 
 # 图标渲染过程中的自检预览图
 desktop/build/_diag/
+
+desktop/app/web/
+desktop/dist/
+desktop/node_modules/

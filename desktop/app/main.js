@@ -11,14 +11,31 @@
  *   4. token 8 小时过期：主进程在过期前静默重登（用存的密码），再推给页面
  *   5. 页面被踢回 /admin/login 时（例如改密码、token 失效），自动重登并刷新
  */
-const { app, BrowserWindow, Menu, shell, ipcMain, dialog } = require('electron');
+const { app, BrowserWindow, Menu, shell, ipcMain, dialog, protocol, net } = require('electron');
 const path = require('node:path');
+const fs = require('node:fs');
+const crypto = require('node:crypto');
 const store = require('./store');
 
 const TOKEN_TTL = 28800 * 1000; // 服务端 JWT 8 小时
 const REFRESH_AHEAD = 30 * 60 * 1000; // 提前 30 分钟续期
 
 const APP_ICON = path.join(__dirname, 'icon.png');
+
+// 把打包好的前端（站点 dist）放进 app/web，用自定义协议从本地加载。
+// 为什么要这样：这台机器到 pages.dev 的链路经常卡在握手/传静态包上，
+// 直接 loadURL 远端时经常白屏，用户看到的就是“点都不能点”。改成
+// 本地渲染外壳 + 只有 /api/* 走远端，界面秒开，网络问题最多只影响数据。
+const WEB_DIR = path.join(__dirname, 'web');
+const HAS_LOCAL_WEB = fs.existsSync(path.join(WEB_DIR, 'index.html'));
+const LOCAL_ORIGIN = 'app://personweb';
+
+protocol.registerSchemesAsPrivileged([
+  {
+    scheme: 'app',
+    privileges: { standard: true, secure: true, supportFetchAPI: true, corsEnabled: true, stream: true },
+  },
+]);
 
 // 固定 userData 目录，避免打包后按 package.json 的 name 生成 personweb-admin-desktop
 // 这种看着像临时目录的路径；配置和运行日志都放在 %APPDATA%\PersonWEB后台 下。
@@ -50,7 +67,210 @@ let relogining = false;
 let badToken = '';
 
 const site = (u) => String(u || store.DEFAULT_SITE).replace(/\/+$/, '');
-const ADMIN_URL = () => `${site(store.read().siteUrl)}/admin`;
+const REMOTE_ADMIN_URL = () => `${site(store.read().siteUrl)}/admin`;
+// 有本地前端就用 app:// 加载，否则退回远端
+const ADMIN_URL = () => (HAS_LOCAL_WEB ? `${LOCAL_ORIGIN}/admin` : REMOTE_ADMIN_URL());
+
+const MIME = {
+  '.html': 'text/html; charset=utf-8',
+  '.js': 'text/javascript; charset=utf-8',
+  '.mjs': 'text/javascript; charset=utf-8',
+  '.css': 'text/css; charset=utf-8',
+  '.json': 'application/json; charset=utf-8',
+  '.svg': 'image/svg+xml',
+  '.png': 'image/png',
+  '.jpg': 'image/jpeg',
+  '.jpeg': 'image/jpeg',
+  '.webp': 'image/webp',
+  '.gif': 'image/gif',
+  '.ico': 'image/x-icon',
+  '.woff': 'font/woff',
+  '.woff2': 'font/woff2',
+  '.ttf': 'font/ttf',
+  '.map': 'application/json',
+  '.txt': 'text/plain; charset=utf-8',
+};
+
+/** 只转发必要的请求头：Chromium 的 Origin: app://personweb 等头对服务端无意义且可能触发额外校验 */
+function pickHeaders(headers) {
+  const out = {};
+  const list = typeof headers?.forEach === 'function' ? null : Object.entries(headers || {});
+  const get = (k) => {
+    if (list) {
+      const hit = list.find(([n]) => n.toLowerCase() === k);
+      return hit ? hit[1] : undefined;
+    }
+    return headers.get(k) || undefined;
+  };
+  for (const k of ['authorization', 'content-type', 'accept']) {
+    const v = get(k);
+    if (v) out[k] = v;
+  }
+  if (!out.accept) out.accept = 'application/json, text/plain, */*';
+  return out;
+}
+
+/**
+ * GET 接口的磁盘缓存。
+ * 为什么需要：这台机器到 Cloudflare 的链路会间歇性把响应体卡死（实测同一个 154KB 接口
+ * 在 1s / 15s / 158s / 永远不返回 之间随机），纯靠“等”没有可用性。成功一次就落盘，
+ * 下次先给你上次的数据 + 后台继续刷新，界面永远不会因为网络变成空白。
+ */
+const CACHE_DIR = path.join(app.getPath('userData'), 'apicache');
+const CACHE_MAX_BYTES = 3 * 1024 * 1024;
+
+function cacheFile(url) {
+  const h = crypto.createHash('sha1').update(url).digest('hex');
+  return path.join(CACHE_DIR, `${h}.json`);
+}
+
+async function writeCache(url, status, ct, buf) {
+  if (status !== 200 || buf.length > CACHE_MAX_BYTES) return;
+  try {
+    await fs.promises.mkdir(CACHE_DIR, { recursive: true });
+    await fs.promises.writeFile(
+      cacheFile(url),
+      JSON.stringify({ at: Date.now(), status, ct, body: buf.toString('base64') }),
+    );
+  } catch (e) {
+    rlog(`[cache] 写缓存失败: ${e.message}`);
+  }
+}
+
+async function readCache(url) {
+  try {
+    const raw = JSON.parse(await fs.promises.readFile(cacheFile(url), 'utf8'));
+    if (!raw || !raw.body) return null;
+    return { at: raw.at, status: raw.status, ct: raw.ct, body: Buffer.from(raw.body, 'base64') };
+  } catch {
+    return null;
+  }
+}
+
+/** 把远端响应包成前端可用的 Response；stale 时带 x-cache 头，前端据此提示「本地缓存」 */
+function makeResponse(buf, status, ct, extra = {}) {
+  return new Response(buf, {
+    status,
+    headers: {
+      'content-type': ct || 'application/json; charset=utf-8',
+      'cache-control': 'no-store',
+      ...extra,
+    },
+  });
+}
+
+async function fetchOnce(target, request, headers, body, tag, t0) {
+  const isGet = request.method === 'GET' || request.method === 'HEAD';
+  const limit = isGet ? 20000 : 75000; // 写操作这条链路实测 20s+，给足时间，别掐断造成「假失败」
+  try {
+    const r = await fetch(target, {
+      method: request.method,
+      headers,
+      body,
+      redirect: 'follow',
+      signal: AbortSignal.timeout(limit),
+    });
+    const buf = Buffer.from(await r.arrayBuffer());
+    rlog(`[proxy] ${tag} → ${r.status} ${buf.length}B ${Date.now() - t0}ms (node)`);
+    const ct = r.headers.get('content-type') || 'application/json; charset=utf-8';
+    writeCache(target, r.status, ct, buf);
+    return makeResponse(buf, r.status, ct);
+  } catch (e) {
+    rlog(`[proxy] ${tag} node 通道失败 ${Date.now() - t0}ms: ${e.message}`);
+  }
+  try {
+    const init = { method: request.method, headers, redirect: 'follow' };
+    if (body) init.body = body;
+    const r = await net.fetch(target, init);
+    const buf = Buffer.from(await r.arrayBuffer());
+    rlog(`[proxy] ${tag} → ${r.status} ${buf.length}B ${Date.now() - t0}ms (net)`);
+    const ct = r.headers.get('content-type') || 'application/json; charset=utf-8';
+    writeCache(target, r.status, ct, buf);
+    return makeResponse(buf, r.status, ct);
+  } catch (e) {
+    rlog(`[proxy] ${tag} 两条通道都失败 ${Date.now() - t0}ms: ${e.message}`);
+  }
+  return null;
+}
+
+/**
+ * /api/* 反代到线上站点。
+ * - 优先 Node 的 fetch（Electron net.fetch 在这条链路上会假死几十秒到几分钟）
+ * - GET：有本地缓存时与网络抢跑，2.5 秒还没回就先给缓存，网络继续在后台刷新缓存
+ */
+async function proxyToSite(target, request) {
+  const headers = pickHeaders(request.headers);
+  let body;
+  if (request.method !== 'GET' && request.method !== 'HEAD') {
+    const buf = Buffer.from(await request.arrayBuffer());
+    if (buf.length) body = buf;
+  }
+  const tag = `${request.method} ${new URL(target).pathname}`;
+  const t0 = Date.now();
+  const isGet = request.method === 'GET';
+
+  if (isGet) {
+    const cached = await readCache(target);
+    const netP = fetchOnce(target, request, headers, body, tag, t0); // 无论前端是否等它，都跑完并写缓存
+    if (cached) {
+      const winner = await Promise.race([netP, new Promise((r) => setTimeout(() => r(null), 2500))]);
+      if (winner) return winner;
+      const mins = Math.max(1, Math.round((Date.now() - cached.at) / 60000));
+      rlog(`[proxy] ${tag} 网络未及时返回，先用本地缓存（${mins} 分钟前）`);
+      return makeResponse(cached.body, cached.status, cached.ct, {
+        'x-cache': 'stale',
+        'x-cache-age': String(mins),
+      });
+    }
+    const r = await netP;
+    if (r) return r;
+    return makeResponse(
+      Buffer.from(JSON.stringify({ error: '连接站点失败（本机到 Cloudflare 的链路异常）' })),
+      502,
+      'application/json; charset=utf-8',
+    );
+  }
+
+  const r = await fetchOnce(target, request, headers, body, tag, t0);
+  if (r) return r;
+  return makeResponse(
+    Buffer.from(JSON.stringify({ error: '连接站点失败（本机到 Cloudflare 的链路异常）' })),
+    502,
+    'application/json; charset=utf-8',
+  );
+}
+
+/** app:// 协议：静态文件读本地，/api/* 与 /cron 反向代理到站点 */
+function registerAppProtocol() {
+  protocol.handle('app', async (request) => {
+    const u = new URL(request.url);
+    const p = decodeURIComponent(u.pathname);
+
+    // 数据接口走远端（鉴权头、方法、请求体原样转发）
+    if (p.startsWith('/api/') || p === '/cron' || p.startsWith('/cron/')) {
+      const target = site(store.read().siteUrl) + p + (u.search || '');
+      return proxyToSite(target, request);
+    }
+
+    // 静态资源；路由路径（无扩展名）一律回 index.html 交给 SPA
+    let rel = p === '/' ? 'index.html' : p.replace(/^\/+/, '');
+    let file = path.join(WEB_DIR, rel);
+    if (!file.startsWith(WEB_DIR)) return new Response('forbidden', { status: 403 });
+    const knownExt = path.extname(file).toLowerCase() !== '';
+    if (!fs.existsSync(file) || fs.statSync(file).isDirectory()) {
+      if (knownExt) return new Response('not found', { status: 404 });
+      file = path.join(WEB_DIR, 'index.html');
+    }
+    try {
+      const data = await fs.promises.readFile(file);
+      return new Response(data, {
+        headers: { 'content-type': MIME[path.extname(file).toLowerCase()] || 'application/octet-stream' },
+      });
+    } catch (e) {
+      return new Response(`读取本地页面失败：${e.message}`, { status: 500 });
+    }
+  });
+}
 
 // ---------- 登录 ----------
 async function apiLogin(rawSite, username, password) {
@@ -170,6 +390,9 @@ function createMainWindow() {
       preload: path.join(__dirname, 'preload-main.js'),
       contextIsolation: true,
       nodeIntegration: false,
+      // 窗口不在前台时 Chromium 会把定时器节流到 1 次/分钟，请求超时和重试都被拖住，
+      // 表现出来就是“切回来才发现一直卡在加载中”。后台管理页不需要省这点电。
+      backgroundThrottling: false,
     },
   });
 
@@ -297,10 +520,9 @@ function buildMenu() {
     {
       label: '查看',
       submenu: [
-        { label: '前台站点', click: () => {
+        { label: '前台站点（浏览器）', click: () => {
           const base = site(store.read().siteUrl);
-          if (mainWin && !mainWin.isDestroyed()) mainWin.loadURL(base + '/');
-          else shell.openExternal(base + '/');
+          shell.openExternal(base + '/');
         } },
         { label: '回到后台', click: () => mainWin?.loadURL(ADMIN_URL()) },
         { type: 'separator' },
@@ -314,7 +536,7 @@ function buildMenu() {
     {
       label: '帮助',
       submenu: [
-        { label: '打开后台网页版（浏览器）', click: () => shell.openExternal(ADMIN_URL()) },
+        { label: '打开后台网页版（浏览器）', click: () => shell.openExternal(REMOTE_ADMIN_URL()) },
         { label: '配置文件位置', click: () => shell.showItemInFolder(store.configPath()) },
         { label: '关于', click: () => dialog.showMessageBox(mainWin, {
           type: 'info',
@@ -406,6 +628,12 @@ if (!gotLock) {
   });
 
   app.whenReady().then(() => {
+    if (HAS_LOCAL_WEB) {
+      registerAppProtocol();
+      rlog(`[shell] 本地前端已挂载（${WEB_DIR}），数据走 ${site(store.read().siteUrl)}`);
+    } else {
+      rlog('[shell] 未找到本地前端 web/index.html，回退为直接加载远端站点');
+    }
     buildMenu();
     bootToAdmin();
     app.on('activate', () => {

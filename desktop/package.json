@@ -8,7 +8,8 @@
   "license": "MIT",
   "scripts": {
     "start": "electron .",
-    "pack": "electron-builder --win portable --x64",
+    "sync-web": "pwsh -NoProfile -ExecutionPolicy Bypass -File scripts/sync-web.ps1",
+    "pack": "npm run sync-web && electron-builder --win portable --x64",
     "shortcut": "pwsh -NoProfile -ExecutionPolicy Bypass -File scripts/make-shortcut.ps1"
   },
   "devDependencies": {

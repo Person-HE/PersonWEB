@@ -2,6 +2,7 @@
  * 后台外壳 —— 一比一复刻原型 adminShell（深色侧栏 + admin-top）
  */
 import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { useEffect, useState } from 'react';
 import { Badge } from '@/components/v2/shared';
 import { useAuthStore } from '@/store/useAuthStore';
 
@@ -25,6 +26,17 @@ export function AdminShell({ active, title, sub, children }: {
   const navigate = useNavigate();
   const location = useLocation();
   const clear = useAuthStore((s) => s.clear);
+
+  // 桌面壳给的是本地缓存时（网络还没回），在顶部明说，别让人以为看到的是实时数据
+  const [stale, setStale] = useState<{ age: number } | null>(null);
+  useEffect(() => {
+    const onCache = (e: Event) => {
+      const d = (e as CustomEvent).detail || {};
+      setStale(d.stale ? { age: Number(d.age || 0) } : null);
+    };
+    window.addEventListener('personweb:cache', onCache);
+    return () => window.removeEventListener('personweb:cache', onCache);
+  }, []);
 
   const navClick = (to: string) => {
     if (to === '/admin/login') {
@@ -60,6 +72,15 @@ export function AdminShell({ active, title, sub, children }: {
             <div className="sub">{sub}</div>
           </div>
           <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}>
+            {stale && (
+              <span
+                className="badge hot"
+                title="桌面端自动使用了本地缓存（上一次成功拿到的数据），网络恢复后会自己刷新"
+                style={{ cursor: 'help' }}
+              >
+                本地缓存 · {stale.age} 分钟前
+              </span>
+            )}
             <Badge text="数据只来自真实 KV" cls="ghost" />
             <Link className="btn line sm" to="/">看前台 →</Link>
           </div>

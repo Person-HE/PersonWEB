@@ -8,7 +8,7 @@ import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { AdminShell } from '@/components/v2/AdminShell';
 import { Badge, EmptyBox } from '@/components/v2/shared';
-import { apiPublic, logsApi } from '@/lib/api';
+import { apiPublic, logsApi, adminOverviewApi } from '@/lib/api';
 import { SOURCES } from '@/data/demo';
 
 const COLLECTIONS = ['products', 'hotspots', 'ideas', 'resources', 'articles', 'videos', 'services'];
@@ -18,37 +18,34 @@ interface DraftRow { id: string; col: string; title: string; src: string; miss: 
 export default function AdminDashboard() {
   const navigate = useNavigate();
   const [counts, setCounts] = useState<Record<string, number> | null>(null);
-  const [drafts, setDrafts] = useState<DraftRow[]>([]);
+  const [draftTotal, setDraftTotal] = useState(0);
   const [published, setPublished] = useState<number>(0);
   const [logLines, setLogLines] = useState<{ cls: string; text: string }[]>([]);
   const [health, setHealth] = useState<[string, string, string][]>([]);
 
   useEffect(() => {
     let alive = true;
-    Promise.all(
-      COLLECTIONS.map((c) => apiPublic<any[]>(`/api/${c}`).then((r) => ({ c, r: Array.isArray(r) ? r : null })).catch(() => ({ c, r: null }))),
-    ).then((results) => {
-      if (!alive) return;
-      const m: Record<string, number> = {};
-      const ds: DraftRow[] = [];
-      let pub = 0;
-      for (const { c, r } of results) {
-        m[c] = r ? r.length : -1;
-        if (!r) continue;
-        for (const it of r) {
-          if (it.status === 'draft') {
-            ds.push({
-              id: String(it.id), col: c, title: String(it.title || ''),
-              src: String(it.sourceName || it.source || ''),
-              miss: it.why ? '人工核验字段' : 'why 定稿 · 观点正文 · 人工核验',
-            });
-          } else if (it.status === 'published') pub += 1;
+    // 只打一个几百字节的聚合接口，不再并行拉 7 个整集合（链路一抖就全超时、被误显示成 0 条）
+    adminOverviewApi
+      .get()
+      .then((data) => {
+        if (!alive) return;
+        const m: Record<string, number> = {};
+        let draftSum = 0;
+        let pub = 0;
+        for (const c of COLLECTIONS) {
+          const o = data?.cols?.[c];
+          m[c] = o ? o.total : -1;
+          if (o && o.draft > 0) draftSum += o.draft;
+          if (o && o.published > 0) pub += o.published;
         }
-      }
-      setCounts(m);
-      setDrafts(ds);
-      setPublished(pub);
-    });
+        setCounts(m);
+        setPublished(pub);
+        setDraftTotal(draftSum);
+      })
+      .catch(() => {
+        if (alive) setCounts(null);
+      });
     logsApi.list(50).then((rows) => {
       if (!alive || !Array.isArray(rows)) return;
       const lines = rows.slice(0, 8).map((r: any) => ({
@@ -68,17 +65,18 @@ export default function AdminDashboard() {
   }, []);
 
   const val = (n: number) => (n < 0 ? '—' : String(n));
-  const draftCount = counts ? drafts.length : 0;
+  const draftCount = draftTotal;
   const pubCount = counts ? published : 0;
   const okCount = counts ? COLLECTIONS.filter((c) => counts[c] >= 0).length : 0;
+  const pending = counts === null; // 还没拿到计数：显示「读取中」而不是 0，避免把慢当成空
 
   return (
     <AdminShell active="/admin" title="仪表盘" sub="集合计数 · 待审核草稿 · 采集健康 · 系统拓扑（全部来自真实 KV 与日志）">
       <div className="grid4" style={{ marginBottom: 16 }}>
         {([
-          ['API 端点正常', `${okCount}/${COLLECTIONS.length}`, '集合读取可用数'],
-          ['DRAFT QUEUE', String(draftCount), '待人工审核'],
-          ['PUBLISHED', String(pubCount), '已发布计数'],
+          ['API 端点正常', pending ? '读取中…' : `${okCount}/${COLLECTIONS.length}`, '集合读取可用数'],
+          ['DRAFT QUEUE', pending ? '读取中…' : String(draftCount), '待人工审核'],
+          ['PUBLISHED', pending ? '读取中…' : String(pubCount), '已发布计数'],
           ['SOURCES', String(SOURCES.length), '实测注册源（probe 实跑）'],
         ] as [string, string, string][]).map((x, i) => (
           <div key={x[0]} className={`stat${i === 1 ? ' green' : ''}`}>
@@ -92,7 +90,7 @@ export default function AdminDashboard() {
       <div className="grid2">
         <div className="panel">
           <h3>集合计数（真实）</h3>
-          <div className="desc">GET /api/{'{collection}'} · — 表示端点异常</div>
+          <div className="desc">GET /api/admin/overview · 读失败显示「—」（不是 0 条）</div>
           <table>
             <thead><tr><th>集合</th><th>条数</th><th>集合</th><th>条数</th></tr></thead>
             <tbody>
@@ -149,20 +147,22 @@ export default function AdminDashboard() {
       <div className="panel">
         <h3>待审核草稿（真实）</h3>
         <div className="desc">外部源 100% 落 draft；draft 永不出现在前台</div>
-        {drafts.length ? (
+        {draftCount > 0 ? (
           <>
-            <div className="grid2">
-              {drafts.slice(0, 4).map((d) => (
-                <div key={d.id} className="card">
-                  <div className="row"><span className="num">{d.id}</span><Badge text={d.col} cls="ghost" /></div>
-                  <div style={{ fontSize: 12.5, fontWeight: 700, marginTop: 7 }}>{d.title}</div>
-                  <div className="small muted">{d.src} · 待补：{d.miss.split(' · ')[0]}</div>
+            <div className="grid4">
+              {COLLECTIONS.filter((c) => (counts?.[c] ?? 0) >= 0).slice(0, 4).map((c) => (
+                <div key={c} className="card">
+                  <div className="row"><Badge text={c} cls="ghost" /></div>
+                  <div style={{ fontSize: 22, fontWeight: 800, marginTop: 6 }}>{val(counts?.[c] ?? -1)}</div>
+                  <div className="small muted">总条数（含草稿）</div>
                 </div>
               ))}
             </div>
-            <button className="btn dark sm" style={{ marginTop: 12 }} onClick={() => navigate('/admin/review')}>去审核队列 →</button>
+            <button className="btn dark sm" style={{ marginTop: 12 }} onClick={() => navigate('/admin/review')}>
+              去审核队列（{draftCount} 条待审）→
+            </button>
           </>
-        ) : <EmptyBox text="当前没有待审核草稿" />}
+        ) : <EmptyBox text={counts ? '当前没有待审核草稿' : '计数读取失败，点这里重试或稍后再看'} />}
       </div>
     </AdminShell>
   );
